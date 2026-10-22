@@ -5,7 +5,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 : "${BENCH_PEER_IP:?Set the host IPv4 address on the test network}"
 [[ "$(cat "$ZEPHYR_SDK_INSTALL_DIR/sdk_version")" == 1.0.1 ]]
 gcc="$ZEPHYR_SDK_INSTALL_DIR/gnu/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gcc"
-[[ "$($gcc -dumpfullversion)" == 14.3.0 ]]
+[[ "$("$gcc" -dumpfullversion)" == 14.3.0 ]]
 export ZEPHYR_BASE="$root/deps/zephyr" ZEPHYR_TOOLCHAIN_VARIANT=zephyr
 export ROS2_ZEPHYR_ROS_DISTRO=kilted
 lib="$root/deps/ros2_zephyr"
