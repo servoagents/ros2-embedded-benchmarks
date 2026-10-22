@@ -20,3 +20,12 @@ actual = {
 if actual != set(manifest["files"]):
     raise SystemExit("Unexpected or missing evidence files")
 print(f"Verified {len(actual)} public evidence files")
+
+for report in sorted(
+    (root.parents[1] / "reports").glob("release-check-*/manifest.json")
+):
+    records = json.loads(report.read_text())["files"]
+    for name, expected in records.items():
+        if hashlib.sha256((report.parent / name).read_bytes()).hexdigest() != expected:
+            raise SystemExit("Release report hash mismatch: " + name)
+    print(f"Verified {len(records)} release-check records")

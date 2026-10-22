@@ -1,0 +1,60 @@
+{
+  "status": "CLEAN_CHECKOUT_BUILD_AND_STATIC_ADMISSION_PASS",
+  "hardware_qualification": "not_run_for_this_image",
+  "benchmark_commit": "3c7b035e671af672418767c5e16830affca2f3ed",
+  "library_release": {
+    "base": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
+    "commit": "fd1b2079fdccab956454a8fd46728ce002d6f8fd",
+    "tree": "80b27cfd662cdc8010cfbb7bb4984ca954204d84"
+  },
+  "source_lock_sha256": "f729025712e23e3e7a45772214df2dac71d69a6919181df94ad3ce8ef0e799f8",
+  "python_lock_sha256": "d922725fe38a825873fd3d5861586877abfd985558f8a8e0c916511334ee0401",
+  "image_sha256": "f34d30b893c7e893084b8fb392120d16d1a6ab99bcf998115004bf0cf2bad34a",
+  "elf_sha256": "383757e1f34f4fcf004e2c25bb2208a38b8a89cd0ecf4458d74397880591b719",
+  "host_smoke": {
+    "peer_cycles": 3,
+    "successful_echoes": 300,
+    "scope": "Functional host smoke only; no cache-plateau qualification claim"
+  },
+  "tools": {
+    "python": "3.14.4",
+    "cmake": "4.2.3",
+    "ninja": "1.13.2",
+    "host_gcc": "15.2.0",
+    "zephyr_sdk": "1.0.1",
+    "riscv_gcc": "14.3.0",
+    "clang_format": "18.1.8"
+  },
+  "checks": {
+    "library_unit_tests": 25,
+    "summary_tests": 2,
+    "tracker_test": "PASS",
+    "freelist_control": "expected failure without repair",
+    "freelist_repaired": "PASS, including ASan/UBSan",
+    "logging_capacities_bytes": [
+      64,
+      512,
+      2048
+    ],
+    "logging_upstream_tests": 27,
+    "logging_boundary_harnesses": 3,
+    "historical_public_files": 960,
+    "original_pilot_file_hashes": 562,
+    "original_a4_file_hashes": 608
+  },
+  "limitations": [
+    "No hardware qualification of the new image",
+    "ShellCheck unavailable; shell syntax checks passed",
+    "No upstream branch, PR, ThreadSanitizer campaign or website publication in this task",
+    "Original radio-state gate is not satisfied by current laptop power settings; frozen artifact hashes were verified independently"
+  ],
+  "files": {
+    "admission.json": "5d32b8d0552ecf675c34733285e6a67941e326231db56ebd1cf10cbe9da57bc7",
+    "configuration.conf": "f95e385f77e07e4a1257a999cb23c81ba2c64b72d5b38231dcd8324a2bb35b31",
+    "firmware-build.log": "adec88826f8e2ce1174f263ca7d4d4452b970c645d907f6cdd2eee3aefd3861f",
+    "freelist-tests.log": "29c97564c04bf13dbf77a5ac779550b57bcb9248364e212ffa5b036649c05ece",
+    "host-smoke.log": "8f09fd89ca13f0d03ca94d884c1c9ba590e3b1f83f5e211e798d8c5201cac4d0",
+    "logging-tests.log": "6f84edcd8e0d0f101298d662b3747d0d69d010e770eac9a211fe6ccb0eae7046",
+    "resources.json": "b0bc933f635be707188987369d28b22f2c6c97eddeba21332c084058f1b03f78"
+  }
+}

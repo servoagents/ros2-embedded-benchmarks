@@ -1,0 +1,434 @@
+{
+  "board": "esp32c6_devkitc/esp32c6/hpcore",
+  "image_bytes": 1158320,
+  "image_sha256": "f34d30b893c7e893084b8fb392120d16d1a6ab99bcf998115004bf0cf2bad34a",
+  "ram_regions": {
+    "sram0_0_seg": {
+      "origin": 1082130432,
+      "capacity_bytes": 509456,
+      "sections": [
+        {
+          "name": ".iram0.text",
+          "address": 1082130432,
+          "bytes": 58064,
+          "nobits": false
+        },
+        {
+          "name": ".loader.text",
+          "address": 1082188496,
+          "bytes": 2044,
+          "nobits": false
+        },
+        {
+          "name": ".iram0.text_end",
+          "address": 1082190540,
+          "bytes": 4,
+          "nobits": true
+        },
+        {
+          "name": ".iram0.bss",
+          "address": 1082190544,
+          "bytes": 16,
+          "nobits": true
+        },
+        {
+          "name": ".dram0.data",
+          "address": 1082190560,
+          "bytes": 27360,
+          "nobits": false
+        },
+        {
+          "name": ".loader.data",
+          "address": 1082217920,
+          "bytes": 816,
+          "nobits": false
+        },
+        {
+          "name": "sw_isr_table",
+          "address": 1082218736,
+          "bytes": 256,
+          "nobits": false
+        },
+        {
+          "name": "device_states",
+          "address": 1082218992,
+          "bytes": 12,
+          "nobits": false
+        },
+        {
+          "name": "log_mpsc_pbuf_area",
+          "address": 1082219004,
+          "bytes": 68,
+          "nobits": false
+        },
+        {
+          "name": "log_msg_ptr_area",
+          "address": 1082219072,
+          "bytes": 4,
+          "nobits": false
+        },
+        {
+          "name": "k_mem_slab_area",
+          "address": 1082219076,
+          "bytes": 128,
+          "nobits": false
+        },
+        {
+          "name": "k_heap_area",
+          "address": 1082219204,
+          "bytes": 24,
+          "nobits": false
+        },
+        {
+          "name": "k_mutex_area",
+          "address": 1082219228,
+          "bytes": 260,
+          "nobits": false
+        },
+        {
+          "name": "k_msgq_area",
+          "address": 1082219488,
+          "bytes": 52,
+          "nobits": false
+        },
+        {
+          "name": "k_sem_area",
+          "address": 1082219540,
+          "bytes": 192,
+          "nobits": false
+        },
+        {
+          "name": "k_condvar_area",
+          "address": 1082219732,
+          "bytes": 8,
+          "nobits": false
+        },
+        {
+          "name": "net_buf_pool_area",
+          "address": 1082219740,
+          "bytes": 96,
+          "nobits": false
+        },
+        {
+          "name": "net_if_area",
+          "address": 1082219840,
+          "bytes": 144,
+          "nobits": false
+        },
+        {
+          "name": "net_if_dev_area",
+          "address": 1082219984,
+          "bytes": 40,
+          "nobits": false
+        },
+        {
+          "name": "net_l2_area",
+          "address": 1082220024,
+          "bytes": 20,
+          "nobits": false
+        },
+        {
+          "name": "log_const_area",
+          "address": 1082220044,
+          "bytes": 216,
+          "nobits": false
+        },
+        {
+          "name": "log_backend_area",
+          "address": 1082220260,
+          "bytes": 16,
+          "nobits": false
+        },
+        {
+          "name": ".dram0.noinit",
+          "address": 1082220288,
+          "bytes": 302296,
+          "nobits": true
+        },
+        {
+          "name": ".dram0.bss",
+          "address": 1082522592,
+          "bytes": 41328,
+          "nobits": true
+        }
+      ],
+      "linked_span_bytes": 433488,
+      "section_bytes": 433464
+    },
+    "lp_ram_seg": {
+      "origin": 1342177280,
+      "capacity_bytes": 15608,
+      "sections": [],
+      "linked_span_bytes": 0,
+      "section_bytes": 0
+    }
+  },
+  "linked_ram_span_bytes": 433488,
+  "malloc_arena_config_bytes": 119808,
+  "additional_dynamic_tail_commitment_bytes": 0,
+  "ram_committed_bytes": 433488,
+  "tls": {
+    "__tdata_size": 8,
+    "__tbss_size": 2568,
+    "__tdata_align": 8,
+    "__tbss_align": 8,
+    "emulated_tls_present": false
+  },
+  "allocated_sections": [
+    {
+      "name": ".iram0.text",
+      "address": 1082130432,
+      "bytes": 58064,
+      "nobits": false
+    },
+    {
+      "name": ".loader.text",
+      "address": 1082188496,
+      "bytes": 2044,
+      "nobits": false
+    },
+    {
+      "name": ".iram0.text_end",
+      "address": 1082190540,
+      "bytes": 4,
+      "nobits": true
+    },
+    {
+      "name": ".iram0.bss",
+      "address": 1082190544,
+      "bytes": 16,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.data",
+      "address": 1082190560,
+      "bytes": 27360,
+      "nobits": false
+    },
+    {
+      "name": ".loader.data",
+      "address": 1082217920,
+      "bytes": 816,
+      "nobits": false
+    },
+    {
+      "name": "sw_isr_table",
+      "address": 1082218736,
+      "bytes": 256,
+      "nobits": false
+    },
+    {
+      "name": "device_states",
+      "address": 1082218992,
+      "bytes": 12,
+      "nobits": false
+    },
+    {
+      "name": "log_mpsc_pbuf_area",
+      "address": 1082219004,
+      "bytes": 68,
+      "nobits": false
+    },
+    {
+      "name": "log_msg_ptr_area",
+      "address": 1082219072,
+      "bytes": 4,
+      "nobits": false
+    },
+    {
+      "name": "k_mem_slab_area",
+      "address": 1082219076,
+      "bytes": 128,
+      "nobits": false
+    },
+    {
+      "name": "k_heap_area",
+      "address": 1082219204,
+      "bytes": 24,
+      "nobits": false
+    },
+    {
+      "name": "k_mutex_area",
+      "address": 1082219228,
+      "bytes": 260,
+      "nobits": false
+    },
+    {
+      "name": "k_msgq_area",
+      "address": 1082219488,
+      "bytes": 52,
+      "nobits": false
+    },
+    {
+      "name": "k_sem_area",
+      "address": 1082219540,
+      "bytes": 192,
+      "nobits": false
+    },
+    {
+      "name": "k_condvar_area",
+      "address": 1082219732,
+      "bytes": 8,
+      "nobits": false
+    },
+    {
+      "name": "net_buf_pool_area",
+      "address": 1082219740,
+      "bytes": 96,
+      "nobits": false
+    },
+    {
+      "name": "net_if_area",
+      "address": 1082219840,
+      "bytes": 144,
+      "nobits": false
+    },
+    {
+      "name": "net_if_dev_area",
+      "address": 1082219984,
+      "bytes": 40,
+      "nobits": false
+    },
+    {
+      "name": "net_l2_area",
+      "address": 1082220024,
+      "bytes": 20,
+      "nobits": false
+    },
+    {
+      "name": "log_const_area",
+      "address": 1082220044,
+      "bytes": 216,
+      "nobits": false
+    },
+    {
+      "name": "log_backend_area",
+      "address": 1082220260,
+      "bytes": 16,
+      "nobits": false
+    },
+    {
+      "name": ".dram0.noinit",
+      "address": 1082220288,
+      "bytes": 302296,
+      "nobits": true
+    },
+    {
+      "name": ".dram0.bss",
+      "address": 1082522592,
+      "bytes": 41328,
+      "nobits": true
+    },
+    {
+      "name": ".flash.align_text",
+      "address": 89824,
+      "bytes": 41248,
+      "nobits": true
+    },
+    {
+      "name": ".text",
+      "address": 1107296256,
+      "bytes": 830640,
+      "nobits": false
+    },
+    {
+      "name": ".flash.align_rom",
+      "address": 961712,
+      "bytes": 21328,
+      "nobits": true
+    },
+    {
+      "name": ".flash.rodata",
+      "address": 1115684864,
+      "bytes": 173972,
+      "nobits": false
+    },
+    {
+      "name": "init_array",
+      "address": 1115858836,
+      "bytes": 8,
+      "nobits": false
+    },
+    {
+      "name": "initlevel",
+      "address": 1115858844,
+      "bytes": 184,
+      "nobits": false
+    },
+    {
+      "name": "device_area",
+      "address": 1115859028,
+      "bytes": 140,
+      "nobits": false
+    },
+    {
+      "name": "entropy_driver_api_area",
+      "address": 1115859168,
+      "bytes": 8,
+      "nobits": false
+    },
+    {
+      "name": "gpio_driver_api_area",
+      "address": 1115859176,
+      "bytes": 36,
+      "nobits": false
+    },
+    {
+      "name": "clock_control_driver_api_area",
+      "address": 1115859212,
+      "bytes": 28,
+      "nobits": false
+    },
+    {
+      "name": "uart_driver_api_area",
+      "address": 1115859240,
+      "bytes": 20,
+      "nobits": false
+    },
+    {
+      "name": "net_l3_register_area",
+      "address": 1115859260,
+      "bytes": 32,
+      "nobits": false
+    },
+    {
+      "name": "net_socket_register_area",
+      "address": 1115859292,
+      "bytes": 16,
+      "nobits": false
+    },
+    {
+      "name": "pmp_soc_region_area",
+      "address": 1115859308,
+      "bytes": 24,
+      "nobits": false
+    },
+    {
+      "name": "tdata",
+      "address": 1115859336,
+      "bytes": 4,
+      "nobits": false
+    },
+    {
+      "name": "tbss",
+      "address": 1115859344,
+      "bytes": 2562,
+      "nobits": true
+    },
+    {
+      "name": ".flash.rodata_end",
+      "address": 1115859344,
+      "bytes": 4,
+      "nobits": false
+    }
+  ],
+  "observed_stack_margins": null,
+  "qualification": "inventory only; not a full candidate stack-budget admission",
+  "notes": [
+    "RAM spans count alignment holes and .noinit; flash aliases are excluded.",
+    "Stacks, static heaps and network pools already in these regions are counted once.",
+    "TLS copies consume stack reservations; TLS template sections are not multiplied here.",
+    "Image bytes are the actual zephyr.bin programmed by the simple-boot runner.",
+    "No claim of minimum RAM or measured stack margin."
+  ]
+}

@@ -1,0 +1,450 @@
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Warning at ${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/CMakeLists.txt:51 (message):
+  It is probably best to build a static library as-if cross compiling (e.g.,
+  use -DCMAKE_CROSSCOMPILING=1 -DCMAKE_SYSTEM_NAME=Linux
+  -DCMAKE_PREFIX_PATH=<path to shared-library build>)
+
+
+-- Exporting all symbols from library
+-- Looking for getopt.h
+-- Looking for getopt.h - found
+-- Building without OMG DDS Security support
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Failed
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for inet_ntop
+-- Looking for inet_ntop - found
+-- Looking for inet_pton
+-- Looking for inet_pton - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for gethostbyname_r
+-- Looking for gethostbyname_r - found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of struct sockaddr_in6
+-- Check size of struct sockaddr_in6 - done
+-- Building with IPv6 support
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP - found
+-- Looking for MCAST_JOIN_SOURCE_GROUP
+-- Looking for MCAST_JOIN_SOURCE_GROUP - found
+-- Building with source-specific multicast support
+-- Building with support for cond_timewait using different clocks
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Configuring done (4.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: ${CHECKOUT}/build/log-test-2048
+[1/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/atomics.c.o
+[2/69] Building C object cyclone/src/ucunit/CMakeFiles/ucunit.dir/src/ucunit.c.o
+[3/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib.c.o
+[4/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bits.c.o
+[5/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bswap.c.o
+[6/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/io.c.o
+[7/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/log.c.o
+[8/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/retcode.c.o
+[9/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtod.c.o
+[10/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtol.c.o
+[11/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/machineid.c.o
+[12/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/avl.c.o
+[13/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/mh3.c.o
+[14/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ.c.o
+[15/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/expand_vars.c.o
+[16/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/fibheap.c.o
+[17/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/circlist.c.o
+[18/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads.c.o
+[19/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/string.c.o
+[20/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/hopscotch.c.o
+[21/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets.c.o
+[22/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/md5.c.o
+[23/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs.c.o
+[24/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/cdtors.c.o
+[25/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/xmlparser.c.o
+[26/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random.c.o
+[27/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time.c.o
+[28/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/regex.c.o
+[29/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/gethostname.c.o
+[30/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/socket.c.o
+[31/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/heap/posix/heap.c.o
+[32/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs/posix/ifaddrs.c.o
+[33/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib/posix/dynlib.c.o
+[34/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ/posix/environ.c.o
+[35/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/filesystem/posix/filesystem.c.o
+[36/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/process/posix/process.c.o
+[37/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random/posix/random.c.o
+[38/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sync/posix/sync.c.o
+[39/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads/posix/threads.c.o
+[40/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/netstat/linux/netstat.c.o
+[41/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time/posix/time.c.o
+[42/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/rusage/posix/rusage.c.o
+[43/69] Linking C static library cyclone/lib/libucunit.a
+[44/69] Linking C static library cyclone/lib/libddsrt-internal.a
+[45/69] Building C object CMakeFiles/bench_log_profile.dir${CHECKOUT}/tests/cyclone_log_profile.c.o
+[46/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/cunit_ddsrt.c.o
+[47/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bswap.c.o
+[48/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/atomics.c.o
+[49/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bits.c.o
+[50/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/heap.c.o
+[51/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/environ.c.o
+[52/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/ifaddrs.c.o
+[53/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/sync.c.o
+[54/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtod.c.o
+[55/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread.c.o
+[56/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread_cleanup.c.o
+[57/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtoll.c.o
+[58/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/string.c.o
+[59/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/log.c.o
+[60/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/mh3.c.o
+[61/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/random.c.o
+[62/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/hopscotch.c.o
+[63/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/retcode.c.o
+[64/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/regex.c.o
+[65/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strlcpy.c.o
+[66/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/socket.c.o
+[67/69] Linking C executable bench_log_profile
+[68/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/select.c.o
+[69/69] Linking C executable cyclone/bin/cunit_ddsrt
+PASS capacity=2048 boundaries/long/partial/concurrent/reentrant/fatal
+Test project ${CHECKOUT}/build/log-test-2048/cyclone
+    Start 68: dds_log_only_log_file
+1/9 Test #68: dds_log_only_log_file ...................   Passed    0.01 sec
+    Start 69: dds_log_same_file
+2/9 Test #69: dds_log_same_file .......................   Passed    0.01 sec
+    Start 70: dds_log_same_sink_function
+3/9 Test #70: dds_log_same_sink_function ..............   Passed    0.01 sec
+    Start 71: dds_log_exact_same_sink
+4/9 Test #71: dds_log_exact_same_sink .................   Passed    0.02 sec
+    Start 72: dds_log_no_sink
+5/9 Test #72: dds_log_no_sink .........................   Passed    0.02 sec
+    Start 73: dds_log_newline_terminates
+6/9 Test #73: dds_log_newline_terminates ..............   Passed    0.02 sec
+    Start 74: dds_log_truncated_record_terminated
+7/9 Test #74: dds_log_truncated_record_terminated .....   Passed    0.02 sec
+    Start 75: dds_log_disabled_categories_discarded
+8/9 Test #75: dds_log_disabled_categories_discarded ...   Passed    0.01 sec
+    Start 76: dds_log_synchronous_sink_changes
+9/9 Test #76: dds_log_synchronous_sink_changes ........   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   0.15 sec
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Warning at ${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/CMakeLists.txt:51 (message):
+  It is probably best to build a static library as-if cross compiling (e.g.,
+  use -DCMAKE_CROSSCOMPILING=1 -DCMAKE_SYSTEM_NAME=Linux
+  -DCMAKE_PREFIX_PATH=<path to shared-library build>)
+
+
+-- Exporting all symbols from library
+-- Looking for getopt.h
+-- Looking for getopt.h - found
+-- Building without OMG DDS Security support
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Failed
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for inet_ntop
+-- Looking for inet_ntop - found
+-- Looking for inet_pton
+-- Looking for inet_pton - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for gethostbyname_r
+-- Looking for gethostbyname_r - found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of struct sockaddr_in6
+-- Check size of struct sockaddr_in6 - done
+-- Building with IPv6 support
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP - found
+-- Looking for MCAST_JOIN_SOURCE_GROUP
+-- Looking for MCAST_JOIN_SOURCE_GROUP - found
+-- Building with source-specific multicast support
+-- Building with support for cond_timewait using different clocks
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Configuring done (4.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: ${CHECKOUT}/build/log-test-512
+[1/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/atomics.c.o
+[2/69] Building C object cyclone/src/ucunit/CMakeFiles/ucunit.dir/src/ucunit.c.o
+[3/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib.c.o
+[4/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bits.c.o
+[5/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bswap.c.o
+[6/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/io.c.o
+[7/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/avl.c.o
+[8/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/log.c.o
+[9/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/retcode.c.o
+[10/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtod.c.o
+[11/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtol.c.o
+[12/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/machineid.c.o
+[13/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ.c.o
+[14/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/mh3.c.o
+[15/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/fibheap.c.o
+[16/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/expand_vars.c.o
+[17/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/circlist.c.o
+[18/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads.c.o
+[19/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/string.c.o
+[20/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets.c.o
+[21/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/hopscotch.c.o
+[22/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/md5.c.o
+[23/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs.c.o
+[24/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/cdtors.c.o
+[25/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random.c.o
+[26/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/xmlparser.c.o
+[27/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time.c.o
+[28/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/regex.c.o
+[29/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/gethostname.c.o
+[30/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/socket.c.o
+[31/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/heap/posix/heap.c.o
+[32/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib/posix/dynlib.c.o
+[33/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs/posix/ifaddrs.c.o
+[34/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ/posix/environ.c.o
+[35/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/filesystem/posix/filesystem.c.o
+[36/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/process/posix/process.c.o
+[37/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random/posix/random.c.o
+[38/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sync/posix/sync.c.o
+[39/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/netstat/linux/netstat.c.o
+[40/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads/posix/threads.c.o
+[41/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time/posix/time.c.o
+[42/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/rusage/posix/rusage.c.o
+[43/69] Linking C static library cyclone/lib/libucunit.a
+[44/69] Linking C static library cyclone/lib/libddsrt-internal.a
+[45/69] Building C object CMakeFiles/bench_log_profile.dir${CHECKOUT}/tests/cyclone_log_profile.c.o
+[46/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/cunit_ddsrt.c.o
+[47/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bswap.c.o
+[48/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/atomics.c.o
+[49/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bits.c.o
+[50/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/heap.c.o
+[51/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/environ.c.o
+[52/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/ifaddrs.c.o
+[53/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/sync.c.o
+[54/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtod.c.o
+[55/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread.c.o
+[56/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtoll.c.o
+[57/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread_cleanup.c.o
+[58/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/string.c.o
+[59/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/mh3.c.o
+[60/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/log.c.o
+[61/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/random.c.o
+[62/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/hopscotch.c.o
+[63/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/regex.c.o
+[64/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/retcode.c.o
+[65/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strlcpy.c.o
+[66/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/socket.c.o
+[67/69] Linking C executable bench_log_profile
+[68/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/select.c.o
+[69/69] Linking C executable cyclone/bin/cunit_ddsrt
+PASS capacity=512 boundaries/long/partial/concurrent/reentrant/fatal
+Test project ${CHECKOUT}/build/log-test-512/cyclone
+    Start 68: dds_log_only_log_file
+1/9 Test #68: dds_log_only_log_file ...................   Passed    0.02 sec
+    Start 69: dds_log_same_file
+2/9 Test #69: dds_log_same_file .......................   Passed    0.03 sec
+    Start 70: dds_log_same_sink_function
+3/9 Test #70: dds_log_same_sink_function ..............   Passed    0.02 sec
+    Start 71: dds_log_exact_same_sink
+4/9 Test #71: dds_log_exact_same_sink .................   Passed    0.02 sec
+    Start 72: dds_log_no_sink
+5/9 Test #72: dds_log_no_sink .........................   Passed    0.02 sec
+    Start 73: dds_log_newline_terminates
+6/9 Test #73: dds_log_newline_terminates ..............   Passed    0.01 sec
+    Start 74: dds_log_truncated_record_terminated
+7/9 Test #74: dds_log_truncated_record_terminated .....   Passed    0.02 sec
+    Start 75: dds_log_disabled_categories_discarded
+8/9 Test #75: dds_log_disabled_categories_discarded ...   Passed    0.02 sec
+    Start 76: dds_log_synchronous_sink_changes
+9/9 Test #76: dds_log_synchronous_sink_changes ........   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   0.19 sec
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+CMake Warning at ${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/CMakeLists.txt:51 (message):
+  It is probably best to build a static library as-if cross compiling (e.g.,
+  use -DCMAKE_CROSSCOMPILING=1 -DCMAKE_SYSTEM_NAME=Linux
+  -DCMAKE_PREFIX_PATH=<path to shared-library build>)
+
+
+-- Exporting all symbols from library
+-- Looking for getopt.h
+-- Looking for getopt.h - found
+-- Building without OMG DDS Security support
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Failed
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for inet_ntop
+-- Looking for inet_ntop - found
+-- Looking for inet_pton
+-- Looking for inet_pton - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for gethostbyname_r
+-- Looking for gethostbyname_r - found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of struct sockaddr_in6
+-- Check size of struct sockaddr_in6 - done
+-- Building with IPv6 support
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP
+-- Looking for IP_ADD_SOURCE_MEMBERSHIP - found
+-- Looking for MCAST_JOIN_SOURCE_GROUP
+-- Looking for MCAST_JOIN_SOURCE_GROUP - found
+-- Building with source-specific multicast support
+-- Building with support for cond_timewait using different clocks
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Configuring done (4.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: ${CHECKOUT}/build/log-test-64
+[1/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/atomics.c.o
+[2/69] Building C object cyclone/src/ucunit/CMakeFiles/ucunit.dir/src/ucunit.c.o
+[3/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib.c.o
+[4/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bits.c.o
+[5/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bswap.c.o
+[6/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/io.c.o
+[7/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/log.c.o
+[8/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/retcode.c.o
+[9/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtod.c.o
+[10/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtol.c.o
+[11/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/avl.c.o
+[12/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/machineid.c.o
+[13/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/mh3.c.o
+[14/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ.c.o
+[15/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/fibheap.c.o
+[16/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/expand_vars.c.o
+[17/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/circlist.c.o
+[18/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads.c.o
+[19/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/string.c.o
+[20/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets.c.o
+[21/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/hopscotch.c.o
+[22/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/md5.c.o
+[23/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs.c.o
+[24/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/cdtors.c.o
+[25/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/xmlparser.c.o
+[26/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random.c.o
+[27/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time.c.o
+[28/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/regex.c.o
+[29/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/socket.c.o
+[30/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/gethostname.c.o
+[31/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/heap/posix/heap.c.o
+[32/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib/posix/dynlib.c.o
+[33/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs/posix/ifaddrs.c.o
+[34/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ/posix/environ.c.o
+[35/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/process/posix/process.c.o
+[36/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random/posix/random.c.o
+[37/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/filesystem/posix/filesystem.c.o
+[38/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sync/posix/sync.c.o
+[39/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads/posix/threads.c.o
+[40/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/netstat/linux/netstat.c.o
+[41/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time/posix/time.c.o
+[42/69] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/rusage/posix/rusage.c.o
+[43/69] Linking C static library cyclone/lib/libucunit.a
+[44/69] Building C object CMakeFiles/bench_log_profile.dir${CHECKOUT}/tests/cyclone_log_profile.c.o
+[45/69] Linking C static library cyclone/lib/libddsrt-internal.a
+[46/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/cunit_ddsrt.c.o
+[47/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/atomics.c.o
+[48/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bswap.c.o
+[49/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/bits.c.o
+[50/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/heap.c.o
+[51/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/environ.c.o
+[52/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/ifaddrs.c.o
+[53/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/sync.c.o
+[54/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtod.c.o
+[55/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread.c.o
+[56/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strtoll.c.o
+[57/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/thread_cleanup.c.o
+[58/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/string.c.o
+[59/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/mh3.c.o
+[60/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/log.c.o
+[61/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/random.c.o
+[62/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/hopscotch.c.o
+[63/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/regex.c.o
+[64/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/retcode.c.o
+[65/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/strlcpy.c.o
+[66/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/socket.c.o
+[67/69] Linking C executable bench_log_profile
+[68/69] Building C object cyclone/src/ddsrt/tests/CMakeFiles/cunit_ddsrt.dir/select.c.o
+[69/69] Linking C executable cyclone/bin/cunit_ddsrt
+PASS capacity=64 boundaries/long/partial/concurrent/reentrant/fatal
+Test project ${CHECKOUT}/build/log-test-64/cyclone
+    Start 68: dds_log_only_log_file
+1/9 Test #68: dds_log_only_log_file ...................   Passed    0.04 sec
+    Start 69: dds_log_same_file
+2/9 Test #69: dds_log_same_file .......................   Passed    0.18 sec
+    Start 70: dds_log_same_sink_function
+3/9 Test #70: dds_log_same_sink_function ..............   Passed    0.07 sec
+    Start 71: dds_log_exact_same_sink
+4/9 Test #71: dds_log_exact_same_sink .................   Passed    0.05 sec
+    Start 72: dds_log_no_sink
+5/9 Test #72: dds_log_no_sink .........................   Passed    0.07 sec
+    Start 73: dds_log_newline_terminates
+6/9 Test #73: dds_log_newline_terminates ..............   Passed    0.03 sec
+    Start 74: dds_log_truncated_record_terminated
+7/9 Test #74: dds_log_truncated_record_terminated .....   Passed    0.09 sec
+    Start 75: dds_log_disabled_categories_discarded
+8/9 Test #75: dds_log_disabled_categories_discarded ...   Passed    0.07 sec
+    Start 76: dds_log_synchronous_sink_changes
+9/9 Test #76: dds_log_synchronous_sink_changes ........   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   0.69 sec

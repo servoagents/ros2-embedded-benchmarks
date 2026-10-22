@@ -1,0 +1,119 @@
+SNAPSHOT cycle=0 bytes=90072 blocks=329
+PROXY gen=1 kind=1 guid=01101755:c2cc1d28:4aca5f4e:000001c1
+PROXY gen=1 kind=4 guid=01101755:c2cc1d28:4aca5f4e:000003c2
+PROXY gen=1 kind=6 guid=01101755:c2cc1d28:4aca5f4e:000100c7
+PROXY gen=1 kind=6 guid=01101755:c2cc1d28:4aca5f4e:000003c7
+QUIESCENT cycle=1 proxies=0 gc_drained=1 echoes=100
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=7 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574001ae0 bytes=160 child=0x7bb574001c60 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740012a0 bytes=160 child=0x7bb574001420 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740015a0 bytes=160 child=0x7bb574001720 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840029c0 bytes=160 child=0x7bb584002b40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574000d60 bytes=160 child=0x7bb574000ee0 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002fc0 bytes=160 child=0x7bb584003140 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002cc0 bytes=160 child=0x7bb584002e40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=1 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840026c0 bytes=160 child=0x7bb584002840 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb5740044b0 bytes=256 refc=0
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb574004220 bytes=196 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+SNAPSHOT cycle=1 bytes=97380 blocks=351
+PROXY gen=2 kind=1 guid=01109e70:917dbadf:b695c74f:000001c1
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:000200c2
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:000003c2
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:000004c2
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:00000403
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:00000603
+PROXY gen=2 kind=4 guid=01109e70:917dbadf:b695c74f:00000803
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:000100c7
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:000200c7
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:000003c7
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:000004c7
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:00000504
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:00000704
+PROXY gen=2 kind=6 guid=01109e70:917dbadf:b695c74f:00000904
+QUIESCENT cycle=2 proxies=0 gc_drained=1 echoes=100
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=7 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574001ae0 bytes=160 child=0x7bb574001c60 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740012a0 bytes=160 child=0x7bb574001420 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740015a0 bytes=160 child=0x7bb574001720 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840029c0 bytes=160 child=0x7bb584002b40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574000d60 bytes=160 child=0x7bb574000ee0 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002cc0 bytes=160 child=0x7bb584002e40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002fc0 bytes=160 child=0x7bb584003140 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=1 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840026c0 bytes=160 child=0x7bb584002840 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb5740044b0 bytes=256 refc=0
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb574004220 bytes=196 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+SNAPSHOT cycle=2 bytes=97380 blocks=351
+PROXY gen=3 kind=1 guid=011091e8:966346fb:3a0b1d90:000001c1
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:000200c2
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:000003c2
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:000004c2
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:00000403
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:00000603
+PROXY gen=3 kind=4 guid=011091e8:966346fb:3a0b1d90:00000803
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:000100c7
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:000200c7
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:000003c7
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:000004c7
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:00000504
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:00000704
+PROXY gen=3 kind=6 guid=011091e8:966346fb:3a0b1d90:00000904
+QUIESCENT cycle=3 proxies=0 gc_drained=1 echoes=100
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=7 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574001ae0 bytes=160 child=0x7bb574001c60 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740012a0 bytes=160 child=0x7bb574001420 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5740015a0 bytes=160 child=0x7bb574001720 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840029c0 bytes=160 child=0x7bb584002b40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb574000d60 bytes=160 child=0x7bb574000ee0 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002cc0 bytes=160 child=0x7bb584002e40 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb584002fc0 bytes=160 child=0x7bb584003140 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=1 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x7bb5840026c0 bytes=160 child=0x7bb584002840 child_bytes=168 src=3ee61001:7240b360:96488f5e
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb5740044b0 bytes=256 refc=0
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x7bb574004220 bytes=196 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x7bb584002430 bytes=136
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+SNAPSHOT cycle=3 bytes=98012 blocks=352
+SNAPSHOT cycle=4 bytes=24 blocks=1

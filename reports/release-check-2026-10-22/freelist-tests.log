@@ -1,0 +1,499 @@
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Setting build type to 'RelWithDebInfo' as none was specified.
+CMake Warning at ${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/CMakeLists.txt:51 (message):
+  It is probably best to build a static library as-if cross compiling (e.g.,
+  use -DCMAKE_CROSSCOMPILING=1 -DCMAKE_SYSTEM_NAME=Linux
+  -DCMAKE_PREFIX_PATH=<path to shared-library build>)
+
+
+-- Looking for getopt.h
+-- Looking for getopt.h - found
+-- Building without OMG DDS Security support
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for inet_ntop
+-- Looking for inet_ntop - found
+-- Looking for inet_pton
+-- Looking for inet_pton - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for gethostbyname_r
+-- Looking for gethostbyname_r - found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Building without IPv6 support
+-- Building without source-specific multicast support
+-- Building with support for cond_timewait using different clocks
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Failed
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Configuring done (2.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: ${CHECKOUT}/build/freelist
+[1/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/atomics.c.o
+[2/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib.c.o
+[3/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bits.c.o
+[4/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/bswap.c.o
+[5/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/io.c.o
+[6/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/log.c.o
+[7/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/retcode.c.o
+[8/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/avl.c.o
+[9/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtod.c.o
+[10/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/machineid.c.o
+[11/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/mh3.c.o
+[12/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/strtol.c.o
+[13/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ.c.o
+[14/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/fibheap.c.o
+[15/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/expand_vars.c.o
+[16/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/circlist.c.o
+[17/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads.c.o
+[18/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/string.c.o
+[19/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/hopscotch.c.o
+[20/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets.c.o
+[21/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/md5.c.o
+[22/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs.c.o
+[23/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/cdtors.c.o
+[24/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/xmlparser.c.o
+[25/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random.c.o
+[26/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time.c.o
+[27/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/regex.c.o
+[28/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/gethostname.c.o
+[29/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sockets/posix/socket.c.o
+[30/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/heap/posix/heap.c.o
+[31/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/dynlib/posix/dynlib.c.o
+[32/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/ifaddrs/posix/ifaddrs.c.o
+[33/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/environ/posix/environ.c.o
+[34/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/filesystem/posix/filesystem.c.o
+[35/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/random/posix/random.c.o
+[36/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/process/posix/process.c.o
+[37/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/sync/posix/sync.c.o
+[38/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/netstat/linux/netstat.c.o
+[39/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/threads/posix/threads.c.o
+[40/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/time/posix/time.c.o
+[41/213] Building C object cyclone/src/ddsrt/CMakeFiles/ddsrt-internal.dir/src/rusage/posix/rusage.c.o
+[42/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_eth.c.o
+[43/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_ssl.c.o
+[44/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tcp.c.o
+[45/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tran.c.o
+[46/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_udp.c.o
+[47/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_raweth.c.o
+[48/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_vnet.c.o
+[49/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_ipaddr.c.o
+[50/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_mcgroup.c.o
+[51/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_nwpart.c.o
+[52/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_security_util.c.o
+[53/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_security_omg.c.o
+[54/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_portmapping.c.o
+[55/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_handshake.c.o
+[56/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata.c.o
+[57/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_cdr.c.o
+[58/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_pserop.c.o
+[59/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_plist.c.o
+[60/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype.c.o
+[61/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_cdr.c.o
+[62/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_pserop.c.o
+[63/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_plist.c.o
+[64/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_statistics.c.o
+[65/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_iid.c.o
+[66/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tkmap.c.o
+[67/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_vendor.c.o
+[68/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_threadmon.c.o
+[69/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_rhc.c.o
+[70/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_pmd.c.o
+[71/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_entity_index.c.o
+[72/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_deadline.c.o
+[73/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_deliver_locally.c.o
+[74/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/cdr/src/dds_cdrstream.c.o
+[75/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_plist.c.o
+[76/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_config.c.o
+[77/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_time.c.o
+[78/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_acknack.c.o
+[79/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_list_genptr.c.o
+[80/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_nwinterfaces.c.o
+[81/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_entity.c.o
+[82/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_endpoint_match.c.o
+[83/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_wraddrset.c.o
+[84/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_proxy_participant.c.o
+[85/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_participant.c.o
+[86/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_topic.c.o
+[87/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_proxy_endpoint.c.o
+[88/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_gc.c.o
+[89/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_endpoint.c.o
+[90/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_bitset.c.o
+[91/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_guid.c.o
+[92/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_addrset.c.o
+[93/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_bswap.c.o
+[94/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery.c.o
+[95/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_addrset.c.o
+[96/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_endpoint.c.o
+[97/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_spdp.c.o
+[98/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_debmon.c.o
+[99/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lat_estim.c.o
+[100/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lease.c.o
+[101/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_misc.c.o
+[102/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_pcap.c.o
+[103/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_qosmatch.c.o
+[104/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_init.c.o
+[105/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_radmin.c.o
+[106/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sockwaitset.c.o
+[107/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_spdp_schedule.c.o
+[108/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sysdeps.c.o
+[109/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_thread.c.o
+[110/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_transmit.c.o
+[111/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_inverse_uint32_set.c.o
+[112/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_whc.c.o
+[113/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_xevent.c.o
+[114/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_receive.c.o
+[115/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_freelist.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsi/src/ddsi_freelist.c:303:6: warning: no previous prototype for ‘ddsi_lifecycle_freelist_report’ [-Wmissing-prototypes]
+  303 | void ddsi_lifecycle_freelist_report(struct ddsi_freelist *fl, const char *name,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[116/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_xmsg.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsi/src/ddsi_xmsg.c:1686:6: warning: no previous prototype for ‘ddsi_lifecycle_xmsg_report’ [-Wmissing-prototypes]
+ 1686 | void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *pool)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+[117/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_hbcontrol.c.o
+[118/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lifespan.c.o
+[119/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/defconfig.c.o
+[120/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_alloc.c.o
+[121/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_coherent.c.o
+[122/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_builtin.c.o
+[123/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_participant.c.o
+[124/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_reader.c.o
+[125/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_init.c.o
+[126/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_publisher.c.o
+[127/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_writer.c.o
+[128/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_rhc.c.o
+[129/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_domain.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsc/src/dds_domain.c:499:5: warning: no previous prototype for ‘dds_lifecycle_report’ [-Wmissing-prototypes]
+  499 | int dds_lifecycle_report(dds_entity_t handle)
+      |     ^~~~~~~~~~~~~~~~~~~~
+[130/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_instance.c.o
+[131/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_qos.c.o
+[132/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_rhc_default.c.o
+[133/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_handles.c.o
+[134/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_matched.c.o
+[135/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_querycond.c.o
+[136/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_entity.c.o
+[137/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_topic.c.o
+[138/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_listener.c.o
+[139/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_read.c.o
+[140/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_readcond.c.o
+[141/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_waitset.c.o
+[142/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_guardcond.c.o
+[143/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_statistics.c.o
+[144/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_subscriber.c.o
+[145/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_write.c.o
+[146/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_whc_builtintopic.c.o
+[147/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_serdata_builtintopic.c.o
+[148/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_whc.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsc/src/dds_whc.c:1454:6: warning: no previous prototype for ‘dds_lifecycle_whc_report’ [-Wmissing-prototypes]
+ 1454 | void dds_lifecycle_whc_report(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+[149/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_sertype_builtintopic.c.o
+[150/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_serdata_default.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsc/src/dds_serdata_default.c:1149:6: warning: no previous prototype for ‘dds_lifecycle_serdata_report’ [-Wmissing-prototypes]
+ 1149 | void dds_lifecycle_serdata_report(struct dds_serdatapool *pool)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[151/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_sertype_default.c.o
+[152/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_heap_loan.c.o
+[153/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_loaned_sample.c.o
+[154/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_guid.c.o
+[155/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_err_check.c.o
+[156/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/atomics.c.o
+[157/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_psmx.c.o
+[158/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/dynlib.c.o
+[159/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/bits.c.o
+[160/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/bswap.c.o
+[161/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/io.c.o
+[162/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/avl.c.o
+[163/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/retcode.c.o
+[164/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/strtod.c.o
+[165/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/log.c.o
+[166/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/strtol.c.o
+[167/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/machineid.c.o
+[168/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/mh3.c.o
+[169/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/environ.c.o
+[170/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/fibheap.c.o
+[171/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/expand_vars.c.o
+[172/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/circlist.c.o
+[173/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/threads.c.o
+[174/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/string.c.o
+[175/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/sockets.c.o
+[176/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/hopscotch.c.o
+[177/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/md5.c.o
+[178/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/ifaddrs.c.o
+[179/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/cdtors.c.o
+[180/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/xmlparser.c.o
+[181/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/random.c.o
+[182/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/time.c.o
+[183/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/sockets/posix/socket.c.o
+[184/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/regex.c.o
+[185/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/sockets/posix/gethostname.c.o
+[186/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/heap/posix/heap.c.o
+[187/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/dynlib/posix/dynlib.c.o
+[188/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/environ/posix/environ.c.o
+[189/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/ifaddrs/posix/ifaddrs.c.o
+[190/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/filesystem/posix/filesystem.c.o
+[191/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/random/posix/random.c.o
+[192/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/process/posix/process.c.o
+[193/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/sync/posix/sync.c.o
+[194/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/netstat/linux/netstat.c.o
+[195/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/rusage/posix/rusage.c.o
+[196/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/threads/posix/threads.c.o
+[197/213] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/ddsrt/src/time/posix/time.c.o
+[198/213] Building C object CMakeFiles/freelist_regression.dir/freelist_regression.c.o
+[199/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/_confgen.c.o
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/tools/_confgen/_confgen.c: In function ‘sanitize_names’:
+${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/tools/_confgen/_confgen.c:304:12: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  304 |   if ((end = strchr(elem->name, '|'))) {
+      |            ^
+[200/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/generate_rnc.c.o
+[201/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/generate_rst.c.o
+[202/213] Building C object CMakeFiles/freelist_regression_sanitized.dir/freelist_regression.c.o
+[203/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/generate_md.c.o
+[204/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/generate_defconfig.c.o
+[205/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir/generate_xsd.c.o
+[206/213] Linking C static library cyclone/lib/libddsrt-internal.a
+[207/213] Linking C static library cyclone/lib/libddsc.a
+[208/213] Building C object cyclone/src/core/xtests/symbol_export/CMakeFiles/symbol_export_test.dir/symbol_export.c.o
+[209/213] Linking C executable freelist_regression
+[210/213] Linking C executable freelist_regression_sanitized
+[211/213] Linking C executable cyclone/bin/symbol_export_test
+[212/213] Building C object cyclone/src/tools/_confgen/CMakeFiles/_confgen-exe.dir${CHECKOUT}/deps/ros/platform/src/eclipse/cyclonedds/src/core/ddsi/src/ddsi_config.c.o
+[213/213] Linking C executable cyclone/bin/_confgen-exe
+PASS: cross-thread reuse; 800000 concurrent operations; 32/32 conserved; full and partial magazines 600/600
+PASS: cross-thread reuse; 800000 concurrent operations; 32/32 conserved; full and partial magazines 600/600
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Setting build type to 'RelWithDebInfo' as none was specified.
+CMake Warning at ${CHECKOUT}/build/freelist-baseline-source/CMakeLists.txt:51 (message):
+  It is probably best to build a static library as-if cross compiling (e.g.,
+  use -DCMAKE_CROSSCOMPILING=1 -DCMAKE_SYSTEM_NAME=Linux
+  -DCMAKE_PREFIX_PATH=<path to shared-library build>)
+
+
+-- Looking for getopt.h
+-- Looking for getopt.h - found
+-- Building without OMG DDS Security support
+-- Looking for gethostname
+-- Looking for gethostname - found
+-- Looking for inet_ntop
+-- Looking for inet_ntop - found
+-- Looking for inet_pton
+-- Looking for inet_pton - found
+-- Looking for getaddrinfo
+-- Looking for getaddrinfo - found
+-- Looking for gethostbyname_r
+-- Looking for gethostbyname_r - found
+-- Looking for pthread_condattr_setclock
+-- Looking for pthread_condattr_setclock - found
+-- Building without IPv6 support
+-- Building without source-specific multicast support
+-- Building with support for cond_timewait using different clocks
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for clock_gettime in c
+-- Looking for clock_gettime in c - found
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Failed
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Configuring done (2.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: ${CHECKOUT}/build/freelist-baseline
+[1/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_eth.c.o
+[2/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_ssl.c.o
+[3/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tcp.c.o
+[4/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tran.c.o
+[5/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_udp.c.o
+[6/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_raweth.c.o
+[7/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_vnet.c.o
+[8/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_ipaddr.c.o
+[9/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_mcgroup.c.o
+[10/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_nwpart.c.o
+[11/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_security_util.c.o
+[12/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_security_omg.c.o
+[13/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_portmapping.c.o
+[14/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_handshake.c.o
+[15/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata.c.o
+[16/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_cdr.c.o
+[17/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_pserop.c.o
+[18/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_serdata_plist.c.o
+[19/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype.c.o
+[20/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_cdr.c.o
+[21/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_pserop.c.o
+[22/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sertype_plist.c.o
+[23/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_statistics.c.o
+[24/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_iid.c.o
+[25/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_tkmap.c.o
+[26/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_vendor.c.o
+[27/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_threadmon.c.o
+[28/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_rhc.c.o
+[29/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_pmd.c.o
+[30/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_entity_index.c.o
+[31/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_deadline.c.o
+[32/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_deliver_locally.c.o
+[33/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/cdr/src/dds_cdrstream.c.o
+[34/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_config.c.o
+[35/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_time.c.o
+[36/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_nwinterfaces.c.o
+[37/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_plist.c.o
+[38/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_list_genptr.c.o
+[39/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_acknack.c.o
+[40/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_wraddrset.c.o
+[41/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_entity.c.o
+[42/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_participant.c.o
+[43/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_endpoint_match.c.o
+[44/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_topic.c.o
+[45/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_proxy_participant.c.o
+[46/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_endpoint.c.o
+[47/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_proxy_endpoint.c.o
+[48/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_gc.c.o
+[49/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_bitset.c.o
+[50/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_guid.c.o
+[51/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_bswap.c.o
+[52/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_addrset.c.o
+[53/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_addrset.c.o
+[54/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery.c.o
+[55/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_spdp.c.o
+[56/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_discovery_endpoint.c.o
+[57/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_debmon.c.o
+[58/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lat_estim.c.o
+[59/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_init.c.o
+[60/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lease.c.o
+[61/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_misc.c.o
+[62/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_pcap.c.o
+[63/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_qosmatch.c.o
+[64/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_radmin.c.o
+[65/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sockwaitset.c.o
+[66/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_spdp_schedule.c.o
+[67/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_sysdeps.c.o
+[68/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_thread.c.o
+[69/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_transmit.c.o
+[70/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_receive.c.o
+[71/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_inverse_uint32_set.c.o
+[72/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_whc.c.o
+[73/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_xevent.c.o
+[74/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_freelist.c.o
+${CHECKOUT}/build/freelist-baseline-source/src/core/ddsi/src/ddsi_freelist.c:286:6: warning: no previous prototype for ‘ddsi_lifecycle_freelist_report’ [-Wmissing-prototypes]
+  286 | void ddsi_lifecycle_freelist_report(struct ddsi_freelist *fl, const char *name,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[75/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_xmsg.c.o
+${CHECKOUT}/build/freelist-baseline-source/src/core/ddsi/src/ddsi_xmsg.c:1686:6: warning: no previous prototype for ‘ddsi_lifecycle_xmsg_report’ [-Wmissing-prototypes]
+ 1686 | void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *pool)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+[76/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_hbcontrol.c.o
+[77/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/src/ddsi_lifespan.c.o
+[78/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsi/defconfig.c.o
+[79/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_alloc.c.o
+[80/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_coherent.c.o
+[81/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_participant.c.o
+[82/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_builtin.c.o
+[83/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_writer.c.o
+[84/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_init.c.o
+[85/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_publisher.c.o
+[86/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_reader.c.o
+[87/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_rhc.c.o
+[88/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_domain.c.o
+${CHECKOUT}/build/freelist-baseline-source/src/core/ddsc/src/dds_domain.c:499:5: warning: no previous prototype for ‘dds_lifecycle_report’ [-Wmissing-prototypes]
+  499 | int dds_lifecycle_report(dds_entity_t handle)
+      |     ^~~~~~~~~~~~~~~~~~~~
+[89/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_instance.c.o
+[90/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_qos.c.o
+[91/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_rhc_default.c.o
+[92/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_handles.c.o
+[93/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_matched.c.o
+[94/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_querycond.c.o
+[95/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_entity.c.o
+[96/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_topic.c.o
+[97/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_listener.c.o
+[98/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_read.c.o
+[99/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_readcond.c.o
+[100/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_waitset.c.o
+[101/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_guardcond.c.o
+[102/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_statistics.c.o
+[103/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_subscriber.c.o
+[104/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_write.c.o
+[105/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_whc_builtintopic.c.o
+[106/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_serdata_builtintopic.c.o
+[107/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_whc.c.o
+${CHECKOUT}/build/freelist-baseline-source/src/core/ddsc/src/dds_whc.c:1454:6: warning: no previous prototype for ‘dds_lifecycle_whc_report’ [-Wmissing-prototypes]
+ 1454 | void dds_lifecycle_whc_report(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+[108/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_sertype_builtintopic.c.o
+[109/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_sertype_default.c.o
+[110/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_loaned_sample.c.o
+[111/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_heap_loan.c.o
+[112/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_serdata_default.c.o
+${CHECKOUT}/build/freelist-baseline-source/src/core/ddsc/src/dds_serdata_default.c:1149:6: warning: no previous prototype for ‘dds_lifecycle_serdata_report’ [-Wmissing-prototypes]
+ 1149 | void dds_lifecycle_serdata_report(struct dds_serdatapool *pool)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[113/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_guid.c.o
+[114/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_err_check.c.o
+[115/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir/ddsc/src/dds_psmx.c.o
+[116/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/atomics.c.o
+[117/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/dynlib.c.o
+[118/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/bits.c.o
+[119/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/bswap.c.o
+[120/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/io.c.o
+[121/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/log.c.o
+[122/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/retcode.c.o
+[123/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/strtod.c.o
+[124/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/strtol.c.o
+[125/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/machineid.c.o
+[126/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/mh3.c.o
+[127/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/environ.c.o
+[128/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/avl.c.o
+[129/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/expand_vars.c.o
+[130/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/fibheap.c.o
+[131/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/circlist.c.o
+[132/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/threads.c.o
+[133/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/string.c.o
+[134/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/sockets.c.o
+[135/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/md5.c.o
+[136/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/hopscotch.c.o
+[137/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/ifaddrs.c.o
+[138/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/cdtors.c.o
+[139/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/xmlparser.c.o
+[140/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/random.c.o
+[141/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/time.c.o
+[142/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/sockets/posix/socket.c.o
+[143/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/sockets/posix/gethostname.c.o
+[144/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/regex.c.o
+[145/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/heap/posix/heap.c.o
+[146/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/ifaddrs/posix/ifaddrs.c.o
+[147/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/environ/posix/environ.c.o
+[148/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/dynlib/posix/dynlib.c.o
+[149/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/process/posix/process.c.o
+[150/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/filesystem/posix/filesystem.c.o
+[151/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/random/posix/random.c.o
+[152/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/sync/posix/sync.c.o
+[153/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/threads/posix/threads.c.o
+[154/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/netstat/linux/netstat.c.o
+[155/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/time/posix/time.c.o
+[156/159] Building C object cyclone/src/core/CMakeFiles/ddsc.dir${CHECKOUT}/build/freelist-baseline-source/src/ddsrt/src/rusage/posix/rusage.c.o
+[157/159] Linking C static library cyclone/lib/libddsc.a
+[158/159] Building C object CMakeFiles/freelist_regression.dir/freelist_regression.c.o
+[159/159] Linking C executable freelist_regression
+PASS: deterministic red control and repaired conservation/concurrency tests
