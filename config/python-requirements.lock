@@ -73,3 +73,5 @@ six==1.17.0
 tibs==0.5.7
 vcstool==0.3.0
 west==1.5.0
+
+websockets==17.1
