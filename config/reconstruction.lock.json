@@ -10,162 +10,194 @@
     "ros2_zephyr": {
       "url": "https://github.com/servoagents/ros2_zephyr.git",
       "revision": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
-      "path": "deps/ros2_zephyr"
+      "path": "deps/ros2_zephyr",
+      "effective_diff_sha256": "dacda1dac6487f5035fdd03760f3f7b9b81b4704fae6c3c01620a76f3ae43043"
     },
     "zephyr": {
       "url": "https://github.com/zephyrproject-rtos/zephyr.git",
       "revision": "e91e655557e622f052d091f18f9570b50e4c5a63",
-      "path": "deps/zephyr"
+      "path": "deps/zephyr",
+      "effective_diff_sha256": "cf9afeff91d4914e95e6c9b1e9e655214eb3801031d9dc9f3ad9e86ed10bc455"
     },
     "mbedtls": {
       "url": "https://github.com/zephyrproject-rtos/mbedtls.git",
       "revision": "098e120afb51877ed814bdc04443890ae12e0642",
-      "path": "deps/mbedtls"
+      "path": "deps/mbedtls",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "tf-psa-crypto": {
       "url": "https://github.com/zephyrproject-rtos/tf-psa-crypto.git",
       "revision": "fa92349590a54959ee2efc21b668e5afdb144726",
-      "path": "deps/tf-psa-crypto"
+      "path": "deps/tf-psa-crypto",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "picolibc": {
       "url": "https://github.com/zephyrproject-rtos/picolibc.git",
       "revision": "01254932e8e81085817ed61fd858648584ffe37c",
-      "path": "deps/picolibc"
+      "path": "deps/picolibc",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "hal_espressif": {
       "url": "https://github.com/zephyrproject-rtos/hal_espressif.git",
       "revision": "f07465053c0f24aa254d9fdfd559f06879221073",
-      "path": "deps/hal_espressif"
+      "path": "deps/hal_espressif",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ament/ament_cmake": {
       "url": "https://github.com/ament/ament_cmake.git",
       "revision": "49fb40f2d3878304901c7712c3d904848907709b",
-      "path": "deps/ros/host/src/ament/ament_cmake"
+      "path": "deps/ros/host/src/ament/ament_cmake",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ament/ament_lint": {
       "url": "https://github.com/ament/ament_lint.git",
       "revision": "52b0662f157e9d4de2df3ecb0b4ffef4fa46600d",
-      "path": "deps/ros/host/src/ament/ament_lint"
+      "path": "deps/ros/host/src/ament/ament_lint",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ament/ament_package": {
       "url": "https://github.com/ament/ament_package.git",
       "revision": "9c11780af11dd87e85c066f02c712071b684fd66",
-      "path": "deps/ros/host/src/ament/ament_package"
+      "path": "deps/ros/host/src/ament/ament_package",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ament/googletest": {
       "url": "https://github.com/ament/googletest.git",
       "revision": "34b288d677ee4ada82fada8994a8639d04afd377",
-      "path": "deps/ros/host/src/ament/googletest"
+      "path": "deps/ros/host/src/ament/googletest",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ros2/ament_cmake_ros": {
       "url": "https://github.com/ros2/ament_cmake_ros.git",
       "revision": "49369719b8f847eeebcf67d4ba8dfec61e8fff0e",
-      "path": "deps/ros/host/src/ros2/ament_cmake_ros"
+      "path": "deps/ros/host/src/ros2/ament_cmake_ros",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "host/ament/ament_index": {
       "url": "https://github.com/ament/ament_index.git",
       "revision": "b527a0c741b6069b7177d692351c10883b8e0aff",
-      "path": "deps/ros/host/src/ament/ament_index"
+      "path": "deps/ros/host/src/ament/ament_index",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/servoagents/rmw_cyclonedds_c": {
       "url": "https://github.com/servoagents/rmw_cyclonedds_c.git",
       "revision": "039e85860dc6032d51bd25dc552e5bdbbb0e686a",
-      "path": "deps/ros/target/src/servoagents/rmw_cyclonedds_c"
+      "path": "deps/ros/target/src/servoagents/rmw_cyclonedds_c",
+      "effective_diff_sha256": "0928d94331422d7e3cad1a65feeb6dd0efe0b51a73560d1aeb0cd4632d409ed9"
     },
     "target/micro_ros/rcl": {
       "url": "https://github.com/micro-ROS/rcl.git",
       "revision": "ec6ff3087d17d6022182123b5bcfeb1fb669596a",
-      "path": "deps/ros/target/src/micro_ros/rcl"
+      "path": "deps/ros/target/src/micro_ros/rcl",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rclc": {
       "url": "https://github.com/ros2/rclc.git",
       "revision": "17697156bb0eac0ada67b59c31674a0f94b8be20",
-      "path": "deps/ros/target/src/ros2/rclc"
+      "path": "deps/ros/target/src/ros2/rclc",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/micro_ros/rcutils": {
       "url": "https://github.com/micro-ROS/rcutils.git",
       "revision": "f40bb2973602f942b4849cdf25860eb9d1695daf",
-      "path": "deps/ros/target/src/micro_ros/rcutils"
+      "path": "deps/ros/target/src/micro_ros/rcutils",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/micro_ros/rosidl_typesupport": {
       "url": "https://github.com/micro-ROS/rosidl_typesupport.git",
       "revision": "d62781d7912b63c0bbc56c5f4ce9c04d6b4a030c",
-      "path": "deps/ros/target/src/micro_ros/rosidl_typesupport"
+      "path": "deps/ros/target/src/micro_ros/rosidl_typesupport",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rosidl": {
       "url": "https://github.com/ros2/rosidl.git",
       "revision": "76644923a5ce05e21c78dc629c7952e02f790731",
-      "path": "deps/ros/target/src/ros2/rosidl"
+      "path": "deps/ros/target/src/ros2/rosidl",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rosidl_dynamic_typesupport": {
       "url": "https://github.com/ros2/rosidl_dynamic_typesupport.git",
       "revision": "9de4742020d772c420ebda0c0cb33d561deae7d9",
-      "path": "deps/ros/target/src/ros2/rosidl_dynamic_typesupport"
+      "path": "deps/ros/target/src/ros2/rosidl_dynamic_typesupport",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rmw": {
       "url": "https://github.com/ros2/rmw.git",
       "revision": "66807f8eb607a8bd74371fa4256790aa09d76f4e",
-      "path": "deps/ros/target/src/ros2/rmw"
+      "path": "deps/ros/target/src/ros2/rmw",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rcl_interfaces": {
       "url": "https://github.com/ros2/rcl_interfaces.git",
       "revision": "45871bf69f1e5f281cd8684393b03412fe340aeb",
-      "path": "deps/ros/target/src/ros2/rcl_interfaces"
+      "path": "deps/ros/target/src/ros2/rcl_interfaces",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rosidl_defaults": {
       "url": "https://github.com/ros2/rosidl_defaults.git",
       "revision": "260080769b0954a131e120f9d60a82e9298c7342",
-      "path": "deps/ros/target/src/ros2/rosidl_defaults"
+      "path": "deps/ros/target/src/ros2/rosidl_defaults",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/unique_identifier_msgs": {
       "url": "https://github.com/ros2/unique_identifier_msgs.git",
       "revision": "21bb7a23157e5408db4a46d72dbf29980e6bb206",
-      "path": "deps/ros/target/src/ros2/unique_identifier_msgs"
+      "path": "deps/ros/target/src/ros2/unique_identifier_msgs",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/common_interfaces": {
       "url": "https://github.com/ros2/common_interfaces.git",
       "revision": "7532fccbc3538582c6c1d187c5a809a99d8937df",
-      "path": "deps/ros/target/src/ros2/common_interfaces"
+      "path": "deps/ros/target/src/ros2/common_interfaces",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/test_interface_files": {
       "url": "https://github.com/ros2/test_interface_files.git",
       "revision": "248c97013ebd2645048160a16e7297dc03c90996",
-      "path": "deps/ros/target/src/ros2/test_interface_files"
+      "path": "deps/ros/target/src/ros2/test_interface_files",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rmw_implementation": {
       "url": "https://github.com/ros2/rmw_implementation.git",
       "revision": "1a9b0e672a787af8c3a740d21dece9389d6b77ea",
-      "path": "deps/ros/target/src/ros2/rmw_implementation"
+      "path": "deps/ros/target/src/ros2/rmw_implementation",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rcl_logging": {
       "url": "https://github.com/ros2/rcl_logging.git",
       "revision": "ff75b3715fdb5cd48a510bf690acb1ae944a680b",
-      "path": "deps/ros/target/src/ros2/rcl_logging"
+      "path": "deps/ros/target/src/ros2/rcl_logging",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/ros2_tracing": {
       "url": "https://github.com/ros2/ros2_tracing.git",
       "revision": "888e17f1f93241d942519cb1fa93224cb0ae4b24",
-      "path": "deps/ros/target/src/ros2/ros2_tracing"
+      "path": "deps/ros/target/src/ros2/ros2_tracing",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/micro_ros/micro_ros_utilities": {
       "url": "https://github.com/micro-ROS/micro_ros_utilities.git",
       "revision": "62763fb71824d3b27cdc62f23dfb8af2a7290d51",
-      "path": "deps/ros/target/src/micro_ros/micro_ros_utilities"
+      "path": "deps/ros/target/src/micro_ros/micro_ros_utilities",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rosidl_core": {
       "url": "https://github.com/ros2/rosidl_core.git",
       "revision": "53bb29ee508fec0fddbc20bc793863b8c2f7063a",
-      "path": "deps/ros/target/src/ros2/rosidl_core"
+      "path": "deps/ros/target/src/ros2/rosidl_core",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "target/ros2/rosidl_dds": {
       "url": "https://github.com/ros2/rosidl_dds.git",
       "revision": "7540c3b361b9e75fb3bd36af3ecb112bf22891ff",
-      "path": "deps/ros/target/src/ros2/rosidl_dds"
+      "path": "deps/ros/target/src/ros2/rosidl_dds",
+      "effective_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "platform/eclipse/cyclonedds": {
       "url": "https://github.com/fj-blanco/cyclonedds.git",
       "revision": "31e9ea8a255092eab29cea6d3ee6505410c903a5",
-      "path": "deps/ros/platform/src/eclipse/cyclonedds"
+      "path": "deps/ros/platform/src/eclipse/cyclonedds",
+      "effective_diff_sha256": "4293ce6a7a8ed17d10da05512bc1fc4c63e283dbe4136b4e914e67507d18a323"
     }
   },
   "patches": {

@@ -21,6 +21,8 @@ def main():
     a = p.parse_args()
     os.chdir(ROOT)
     out = Path(a.output)
+    if not out.resolve().is_relative_to(ROOT / "results"):
+        raise SystemExit("Output must be under results/")
     firmware = ROOT / "build" / a.profile / "zephyr/zephyr.bin"
     if out.exists():
         raise SystemExit("Use a new output path")
@@ -78,7 +80,11 @@ def main():
         "-e",
         "CYCLONEDDS_URI=file:///bench/.local/host-cyclone-A.xml",
         "-v",
-        f"{ROOT}:/bench",
+        f"{ROOT}/build/install64:/bench/build/install64:ro",
+        "-v",
+        f"{ROOT}/results:/bench/results",
+        "-v",
+        f"{ROOT}/.local/host-cyclone-A.xml:/bench/.local/host-cyclone-A.xml:ro",
         "-w",
         "/bench",
         "--entrypoint",

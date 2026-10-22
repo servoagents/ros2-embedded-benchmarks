@@ -120,6 +120,18 @@ def main():
                 urllib.request.urlretrieve(blob["url"], destination)
         if hashlib.sha256(destination.read_bytes()).hexdigest() != blob["sha256"]:
             raise SystemExit("Blob hash mismatch: " + blob["path"])
+    for name, item in lock["repositories"].items():
+        path = ROOT / item["path"]
+        diff = subprocess.check_output(
+            ["git", "-C", str(path), "diff", "HEAD", "--binary"]
+        )
+        if hashlib.sha256(diff).hexdigest() != item["effective_diff_sha256"]:
+            raise SystemExit("Unexpected source changes: " + name)
+        untracked = subprocess.check_output(
+            ["git", "-C", str(path), "ls-files", "--others", "--exclude-standard"]
+        )
+        if untracked:
+            raise SystemExit("Unexpected untracked source files: " + name)
     print("Pinned sources, release tree, patches and C6 blobs verified.")
 
 

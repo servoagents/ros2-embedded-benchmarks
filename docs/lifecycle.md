@@ -20,8 +20,9 @@ These are host regression checks on the integration pin, not an upstream result.
 
 For the full ROS host harness, first run `scripts/build_host.sh`. Inside the
 locked host container, source `/opt/ros/kilted/setup.bash` and
-`build/install64/local_setup.bash`, then run `build/lifecycle-host/lifecycle_repro`
-from the repository root. See the harness arguments for output and cycle count.
+`build/install64/local_setup.bash`, then run `build/lifecycle-host/lifecycle_repro OUTPUT_DIRECTORY CYCLES`
+from the repository root. Mount only the host executables and output directory;
+keep credentials and firmware outside the container.
 The archival 100-cycle baseline/fixed observations are in `evidence/`.
 
 For a new C6 lifecycle qualification, build and admit the image, flash it using
