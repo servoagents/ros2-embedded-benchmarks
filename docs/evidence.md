@@ -1,7 +1,7 @@
 # Evidence and source provenance
 
 `evidence/2026-10-22/manifest.json` records the hash of every original record and
-its public copy. Wi-Fi credentials and SSIDs are redacted; personal absolute
+its public copy. Wi-Fi credentials, SSIDs and the access-point MAC are redacted; personal absolute
 paths use placeholders. Host observation archives are expanded into text files.
 Excluded archives/binaries are listed by hash. Sanitization does not remove
 warnings or unsuccessful trials. Nested historical manifests still describe

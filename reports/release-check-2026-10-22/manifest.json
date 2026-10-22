@@ -1,7 +1,7 @@
 {
   "status": "CLEAN_CHECKOUT_BUILD_AND_STATIC_ADMISSION_PASS",
   "hardware_qualification": "not_run_for_this_image",
-  "benchmark_commit": "3c7b035e671af672418767c5e16830affca2f3ed",
+  "benchmark_commit": "4d7b5decca916a588dde7328504884b6a9ecefdf",
   "library_release": {
     "base": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
     "commit": "fd1b2079fdccab956454a8fd46728ce002d6f8fd",

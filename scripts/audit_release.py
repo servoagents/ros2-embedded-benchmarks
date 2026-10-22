@@ -2,6 +2,7 @@
 """Audit staged files and all reachable Git blobs before publication."""
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -38,6 +39,9 @@ if (
         fields = line.split(" ", 1)
         if len(fields) == 2:
             objects[fields[0]] = fields[1]
+mac_pattern = re.compile(
+    rb"(?<![0-9A-Fa-f])(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f])"
+)
 count = 0
 for oid, name in objects.items():
     if git("cat-file", "-t", oid).strip() != b"blob":
@@ -46,6 +50,8 @@ for oid, name in objects.items():
     count += 1
     if b"\0" in data or data.startswith((b"\x7fELF", b"\x1f\x8b")):
         raise SystemExit("Binary in publishable history: " + name)
+    if mac_pattern.search(data):
+        raise SystemExit("Device MAC in publishable history: " + name)
     if any(secret in data for secret in secrets):
         raise SystemExit("Private credential in publishable history: " + name)
     if name.startswith((".local/", "deps/", "build/", "results/")):
