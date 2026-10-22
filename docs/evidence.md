@@ -55,5 +55,4 @@ the freelist repair. The fixed libc arena remains 119,808 bytes and kernel heap
 Vendor Wi-Fi send warnings and prior boot digest, filesystem and thread warnings
 remain in the logs. B0/C0 have not passed A4's full lifecycle procedure. A changed
 payload, tuning setting or middleware version creates a new profile and requires
-new admission and relevant qualification gates. Upstream contribution and website
-publication are deferred.
+new admission and relevant qualification gates.

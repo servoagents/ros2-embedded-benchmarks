@@ -36,5 +36,4 @@ logs. Personal build paths are replaced with placeholders; binaries and
 credentials are excluded. The original radio-state gate is not satisfied by the
 laptop's current power settings; no new radio campaign was run.
 
-The pilot tag packages source and evidence. Cyclone upstream work and the
-website remain deferred.
+The pilot tag packages source and evidence.
