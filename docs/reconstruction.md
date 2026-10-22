@@ -17,6 +17,7 @@ python3 -m venv .venv
 pip install -r config/python-requirements.lock
 python scripts/prepare.py
 # Optional SDK installation through the pinned west tool:
+pip install -r config/sdk-requirements.lock
 west init -l deps/zephyr
 (cd deps && west sdk install --version 1.0.1 --install-dir "$OLDPWD/.local/sdk" \
   --gnu-toolchains riscv64-zephyr-elf)
