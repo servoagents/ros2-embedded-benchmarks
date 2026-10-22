@@ -1,0 +1,4 @@
+Original benchmark source is provided under Apache-2.0.
+Dependency patches and archived source retain their upstream licenses, including
+Cyclone DDS's EPL-2.0 or EDL-1.0 terms and Zephyr's file-level notices.
+The dependencies themselves are fetched from the source URLs in the lock file.
