@@ -1,0 +1,2 @@
+mainmenu "ESP32-C6 A4 Ping64"
+source "Kconfig.zephyr"

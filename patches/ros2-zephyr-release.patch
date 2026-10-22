@@ -1,0 +1,1062 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c09e263..92f2048 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -12,5 +12,12 @@ if(CONFIG_ROS2_ZEPHYR)
+     message(FATAL_ERROR "No ROS 2 Zephyr RMW backend is selected")
+   endif()
+ 
++  if(ROS2_ZEPHYR_ESP32C6_TLS_STACKS)
++    if(NOT CONFIG_SOC_ESP32C6_HPCORE OR NOT ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC)
++      message(FATAL_ERROR "The C6 TLS stack profile requires ESP32-C6 HP and native DDSRT synchronization")
++    endif()
++    target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/platform/esp32c6_wifi_stack.c)
++    zephyr_ld_options(-Wl,--wrap=config_get_wifi_task_stack_size)
++  endif()
+   include(${CMAKE_CURRENT_LIST_DIR}/cmake/runtime.cmake)
+ endif()
+diff --git a/cmake/rmw/cyclonedds_c.cmake b/cmake/rmw/cyclonedds_c.cmake
+index fe6ac46..8da35f6 100644
+--- a/cmake/rmw/cyclonedds_c.cmake
++++ b/cmake/rmw/cyclonedds_c.cmake
+@@ -3,6 +3,7 @@
+ set(ros2_zephyr_backend_name "rmw_cyclonedds_c")
+ set(ros2_zephyr_middleware_name "cyclonedds")
+ set(ROS2_ZEPHYR_CYCLONEDDS_SOURCE "" CACHE PATH "Pinned Cyclone DDS source")
++set(ROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE 2048 CACHE STRING "DDSRT per-thread diagnostic capacity")
+ option(ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC
+        "Select experimental native Zephyr DDSRT synchronization" OFF)
+ if(ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC)
+@@ -126,6 +127,7 @@ ExternalProject_Add(
+              -DENABLE_LTO=OFF
+              -DWITH_ZEPHYR=ON
+              -DWITH_ZEPHYR_NATIVE_SYNC=${ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC}
++             -DDDSRT_LOG_BUFFER_SIZE=${ROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE}
+              -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
+              -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
+              -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+diff --git a/cmake/runtime.cmake b/cmake/runtime.cmake
+index a989848..6c3d544 100644
+--- a/cmake/runtime.cmake
++++ b/cmake/runtime.cmake
+@@ -84,6 +84,7 @@ ExternalProject_Add(
+     "ROS2_ZEPHYR_RANLIB=${CMAKE_RANLIB}"
+     "ROS2_ZEPHYR_DOMAIN_ID=${CONFIG_ROS2_ZEPHYR_DOMAIN_ID}"
+     "ROS2_ZEPHYR_RCLC_ENABLE_ACTIONS=${ROS2_ZEPHYR_RCLC_ENABLE_ACTIONS}"
++    "ROS2_ZEPHYR_EXTRA_PACKAGES=${ROS2_ZEPHYR_EXTRA_PACKAGES}"
+     ${ros2_zephyr_backend_build_environment}
+     bash "${CMAKE_CURRENT_LIST_DIR}/../build_static_ros.sh"
+   INSTALL_COMMAND ""
+diff --git a/docs/esp32c6-a4.md b/docs/esp32c6-a4.md
+new file mode 100644
+index 0000000..fff4442
+--- /dev/null
++++ b/docs/esp32c6-a4.md
+@@ -0,0 +1,55 @@
++# ESP32-C6 A4 profile
++
++A4 is an experimental fixed-size pub/sub profile for the ESP32-C6 HP core.
++It uses the C RMW, compiler TLS, five POSIX worker threads, native DDSRT
++synchronization and a 512-byte per-thread diagnostic buffer. Native
++synchronization was integrated earlier; this release does not replace threads.
++
++Include `profiles/esp32c6-a4.cmake` before `find_package(Zephyr)`. The application
++still supplies its deployment, messages, networking and credentials. Use the
++Kilted dependency manifests and Cyclone pin in `dependencies/platform.repos`.
++Apply `scripts/apply_cyclonedds_patches.sh SOURCE` before building; the script
++checks each patch and accepts an already applied patch. The logging and
++partial-magazine patches are separate. Neither has been submitted upstream by
++this release.
++
++The qualified Zephyr revision is `e91e655557e622f052d091f18f9570b50e4c5a63`, with
++`patches/zephyr-riscv-tls-alignment.patch`. Apply it with
++`scripts/apply_zephyr_c6_tls_patch.sh SOURCE`. Do not apply the older 4.4.0
++condition-variable patch to this revision. HAL/libc and toolchain pins are
++recorded with the benchmark reconstruction manifest.
++
++## Resource admission
++
++Main reserves 11,648 bytes: 8,704 bytes of execution budget plus TLS, alignment,
++architecture/sentinel allowance and a 256-byte margin. Cyclone workers reserve
++11,136 bytes each. The libc arena is 119,808 bytes; the kernel heap is 65,536.
++The vendor Wi-Fi provider reserves TLS inside its stack allocation. It does not
++intercept generic thread creation.
++
++```sh
++python3 -m pip install -r tools/requirements.txt
++python3 tools/admit_esp32c6.py BUILD report.json --objdump PATH_TO_RISCV_OBJDUMP
++```
++
++This verifier owns physical SRAM accounting and TLS-aware stack admission;
++benchmark runners invoke it at their locked source revision. Heap backing and
++stack backing are counted once. Runtime high-water marks are separate evidence.
++The historical A4 image committed 433,488 bytes; its 16,384-byte application
++reserve left 128 bytes under the 450,000-byte contract. This is contract
++headroom, not free runtime heap. New builds require their own admission.
++
++## Evidence and limits
++
++The original image passed 20 peer returns, three fresh boots and abrupt-loss
++recovery. Its frozen pilot returned 1,000/1,000 echoes. The smallest exercised
++stack margin was 552 bytes; main's error path retained 600. The cache repair
++reuses free objects from other partial magazines; it does not reduce the TLS
++buffer or increase main's stack. Existing warning logs remain in the evidence.
++
++These are finite exercised-path results for one Ping64 deployment, not a
++production guarantee or a performance ranking. A4 has little contract headroom;
++new endpoints or payloads require fresh admission. The benchmark owns radio
++metadata, host orchestration, raw observations and comparison policy. The
++original private source/image freezes remain separate from this formatted
++release and its new builds.
+diff --git a/patches/README.md b/patches/README.md
+index c76c9ea..46aa9a6 100644
+--- a/patches/README.md
++++ b/patches/README.md
+@@ -34,3 +34,15 @@ flags that would override the firmware profile.
+ 
+ These patches modify upstream projects and remain subject to their respective
+ upstream licenses.
++
++## ESP32-C6 A4 additions
++
++`cyclonedds-log-buffer.patch` adds a validated diagnostic-buffer capacity option
++(default 2048, A4 512). `cyclonedds-partial-magazines.patch` reuses free objects
++from another partial magazine on a local/shared miss. Both apply to the pinned
++native-sync fork after the existing Zephyr compatibility patch. Native sync
++remains at the already published dependency revision.
++
++`zephyr-riscv-tls-alignment.patch` aligns the per-thread TLS base on the pinned
++Zephyr 4.4.2 source and includes consumed alignment bytes in the stack delta.
++The C6 helper rejects other revisions. See `docs/esp32c6-a4.md` for scope.
+diff --git a/patches/cyclonedds-log-buffer.patch b/patches/cyclonedds-log-buffer.patch
+new file mode 100644
+index 0000000..dbb1f4b
+--- /dev/null
++++ b/patches/cyclonedds-log-buffer.patch
+@@ -0,0 +1,115 @@
++diff --git a/src/ddsrt/CMakeLists.txt b/src/ddsrt/CMakeLists.txt
++index 4acfe61d..fd9d843f 100644
++--- a/src/ddsrt/CMakeLists.txt
+++++ b/src/ddsrt/CMakeLists.txt
++@@ -27,6 +27,11 @@ if(WITH_ZEPHYR_NATIVE_SYNC AND NOT WITH_ZEPHYR)
++   message(FATAL_ERROR "WITH_ZEPHYR_NATIVE_SYNC requires WITH_ZEPHYR")
++ endif()
++ 
+++set(DDSRT_LOG_BUFFER_SIZE 2048 CACHE STRING "Per-thread DDSRT diagnostic buffer size in bytes")
+++if(NOT DDSRT_LOG_BUFFER_SIZE MATCHES "^[0-9]+$" OR DDSRT_LOG_BUFFER_SIZE LESS 64)
+++  message(FATAL_ERROR "DDSRT_LOG_BUFFER_SIZE must be an integer of at least 64 bytes")
+++endif()
+++
++ set(source_dir "${CMAKE_CURRENT_SOURCE_DIR}")
++ set(binary_dir "${CMAKE_CURRENT_BINARY_DIR}")
++ 
++diff --git a/src/ddsrt/include/dds/config.h.in b/src/ddsrt/include/dds/config.h.in
++index dbd286f3..1ab4f496 100644
++--- a/src/ddsrt/include/dds/config.h.in
+++++ b/src/ddsrt/include/dds/config.h.in
++@@ -13,6 +13,8 @@
++ 
++ #cmakedefine DDSRT_WITH_LWIP 1
++ #cmakedefine DDSRT_WITH_FREERTOS 1
+++#define DDSRT_LOG_BUFFER_SIZE @DDSRT_LOG_BUFFER_SIZE@
+++
++ #cmakedefine DDSRT_WITH_ZEPHYR_NATIVE_SYNC 1
++ 
++ #cmakedefine DDSRT_HAVE_DYNLIB 1
++diff --git a/src/ddsrt/src/log.c b/src/ddsrt/src/log.c
++index 4afb1dcb..001e26e2 100644
++--- a/src/ddsrt/src/log.c
+++++ b/src/ddsrt/src/log.c
++@@ -14,6 +14,7 @@
++ #include <stdlib.h>
++ #include <string.h>
++ 
+++#include "dds/config.h"
++ #include "dds/ddsrt/log.h"
++ #include "dds/ddsrt/sync.h"
++ #include "dds/ddsrt/threads.h"
++@@ -26,8 +27,10 @@
++ 
++ #define BUF_OFFSET HDR_LEN
++ 
+++DDSRT_STATIC_ASSERT (DDSRT_LOG_BUFFER_SIZE >= 64);
+++
++ typedef struct {
++-  char buf[2048];
+++  char buf[DDSRT_LOG_BUFFER_SIZE];
++   size_t pos;
++ } log_buffer_t;
++ 
++@@ -242,15 +245,17 @@ static void vlog1 (const struct ddsrt_log_cfg_impl *cfg, uint32_t cat, uint32_t
++     if (n >= 0 && (size_t) n < nrem) {
++       lb->pos += (size_t) n;
++     } else {
++-      lb->pos += nrem;
+++      /* Keep one byte for the terminator, including after truncation. */
+++      lb->pos += nrem - 1;
++       trunc = 1;
++     }
++     if (trunc) {
++       static const char msg[] = "(trunc)\n";
++       const size_t msglen = sizeof (msg) - 1;
++-      assert (lb->pos <= sizeof (lb->buf));
+++      assert (lb->pos < sizeof (lb->buf));
++       assert (lb->pos >= msglen);
++       memcpy (lb->buf + lb->pos - msglen, msg, msglen);
+++      lb->buf[lb->pos] = 0;
++     }
++   }
++ 
++diff --git a/src/ddsrt/tests/log.c b/src/ddsrt/tests/log.c
++index 58c424ff..462dba57 100644
++--- a/src/ddsrt/tests/log.c
+++++ b/src/ddsrt/tests/log.c
++@@ -19,6 +19,7 @@
++ #include <AvailabilityMacros.h>
++ #endif /* __APPLE__ */
++ 
+++#include "dds/config.h"
++ #include "CUnit/Test.h"
++ #include "CUnit/Theory.h"
++ #include "dds/ddsrt/heap.h"
++@@ -322,6 +323,29 @@ CU_Test(dds_log, newline_terminates, .fini=reset)
++ #endif
++ }
++ 
+++/* The truncated record must still be a terminated string for custom sinks. */
+++CU_Test(dds_log, truncated_record_terminated, .fini=reset)
+++{
+++#if HAVE_FMEMOPEN
+++  char *msg = NULL;
+++  const size_t input_size = (size_t) DDSRT_LOG_BUFFER_SIZE * 2;
+++  char *input = ddsrt_malloc(input_size);
+++  CU_ASSERT_NEQ_FATAL(input, NULL);
+++  memset(input, 'x', input_size - 1);
+++  input[input_size - 1] = 0;
+++
+++  dds_set_log_sink(&copy, &msg);
+++  DDS_ERROR("%s\n", input);
+++  CU_ASSERT_NEQ_FATAL(msg, NULL);
+++  size_t len = strlen(msg);
+++  CU_ASSERT_LT(len, (size_t) DDSRT_LOG_BUFFER_SIZE);
+++  CU_ASSERT_GT_FATAL(len, sizeof("(trunc)\n") - 2);
+++  CU_ASSERT_STREQ(msg + len - (sizeof("(trunc)\n") - 1), "(trunc)\n");
+++  ddsrt_free(input);
+++  ddsrt_free(msg);
+++#endif
+++}
+++
++ /* Nothing must be written unless a category is enabled. */
++ CU_Test(dds_log, disabled_categories_discarded, .fini=reset)
++ {
+diff --git a/patches/cyclonedds-partial-magazines.patch b/patches/cyclonedds-partial-magazines.patch
+new file mode 100644
+index 0000000..bed7e7a
+--- /dev/null
++++ b/patches/cyclonedds-partial-magazines.patch
+@@ -0,0 +1,26 @@
++--- a/src/core/ddsi/src/ddsi_freelist.c
+++++ b/src/core/ddsi/src/ddsi_freelist.c
++@@ -260,6 +260,23 @@
++     {
++       ddsrt_mutex_unlock (&fl->lock);
++       ddsrt_mutex_unlock (&fl->inner[k].lock);
+++      /* A producer and consumer may use different magazines. Waiting for a
+++         producer to fill an entire magazine strands reusable objects and can
+++         cause substantial heap growth in low-volume, long-lived domains.
+++         On this cold path, borrow one object from another partial magazine.
+++         Hold only one lock at a time, so concurrent borrowers cannot deadlock.
+++         The local and full-magazine fast paths above remain unchanged. */
+++      for (int i = 1; i < NN_FREELIST_NPAR; i++)
+++      {
+++        const int other = (k + i) % NN_FREELIST_NPAR;
+++        ddsrt_mutex_lock (&fl->inner[other].lock);
+++        void *e = NULL;
+++        if (fl->inner[other].count > 0)
+++          e = fl->inner[other].m->x[--fl->inner[other].count];
+++        ddsrt_mutex_unlock (&fl->inner[other].lock);
+++        if (e != NULL)
+++          return e;
+++      }
++       return NULL;
++     }
++     else
+diff --git a/patches/zephyr-riscv-tls-alignment.patch b/patches/zephyr-riscv-tls-alignment.patch
+new file mode 100644
+index 0000000..fd1a2ee
+--- /dev/null
++++ b/patches/zephyr-riscv-tls-alignment.patch
+@@ -0,0 +1,25 @@
++diff --git a/arch/riscv/core/tls.c b/arch/riscv/core/tls.c
++index e9760a5560c..5eb8b925175 100644
++--- a/arch/riscv/core/tls.c
+++++ b/arch/riscv/core/tls.c
++@@ -22,7 +22,12 @@ size_t arch_tls_stack_setup(struct k_thread *new_thread, char *stack_ptr)
++ 	 * Since we are populating things backwards,
++ 	 * setup the TLS data/bss area first.
++ 	 */
++-	stack_ptr -= z_tls_data_size();
+++	char *stack_end = stack_ptr;
+++	const size_t alignment = MAX((size_t)(uintptr_t)__tdata_align,
+++				     (size_t)(uintptr_t)__tbss_align);
+++
+++	stack_ptr = (char *)ROUND_DOWN((uintptr_t)stack_ptr - z_tls_data_size(),
+++				      alignment);
++ 	z_tls_copy(stack_ptr);
++ 
++ 	/*
++@@ -31,5 +36,5 @@ size_t arch_tls_stack_setup(struct k_thread *new_thread, char *stack_ptr)
++ 	 */
++ 	new_thread->tls = POINTER_TO_UINT(stack_ptr);
++ 
++-	return z_tls_data_size();
+++	return stack_end - stack_ptr;
++ }
+diff --git a/platform/allocator.c b/platform/allocator.c
+index 0d5dac1..49c1ddb 100644
+--- a/platform/allocator.c
++++ b/platform/allocator.c
+@@ -38,7 +38,7 @@ static allocation_state_t allocation_states[] = {
+     {ROS2_ZEPHYR_ALLOCATION_MIDDLEWARE, MIDDLEWARE_EXTERNAL_ALLOCATION_MIN, {0}},
+ };
+ static struct k_spinlock allocation_metrics_lock;
+-#if defined(CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT) && \
++#if defined(CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT) &&                                  \
+     CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT > 0
+ static size_t ros_allocation_attempts;
+ #endif
+@@ -68,8 +68,8 @@ static void metrics_add(allocation_state_t *state, size_t size)
+   k_spin_unlock(&allocation_metrics_lock, key);
+ }
+ 
+-ros2_zephyr_allocation_metrics_t ros2_zephyr_allocation_metrics(
+-    ros2_zephyr_allocation_domain_t domain)
++ros2_zephyr_allocation_metrics_t
++ros2_zephyr_allocation_metrics(ros2_zephyr_allocation_domain_t domain)
+ {
+   allocation_state_t *state = state_for_domain(domain);
+   k_spinlock_key_t key = k_spin_lock(&allocation_metrics_lock);
+@@ -80,19 +80,18 @@ ros2_zephyr_allocation_metrics_t ros2_zephyr_allocation_metrics(
+ 
+ static void report_allocation_failure(allocation_state_t *state, size_t requested)
+ {
+-  const ros2_zephyr_allocation_metrics_t snapshot =
+-      ros2_zephyr_allocation_metrics(state->domain);
++  const ros2_zephyr_allocation_metrics_t snapshot = ros2_zephyr_allocation_metrics(state->domain);
+   const char *domain = state->domain == ROS2_ZEPHYR_ALLOCATION_MIDDLEWARE ? "middleware" : "ros";
+ 
+-  printf("ROS2_ZEPHYR_ALLOC_FAILURE domain=%s requested=%zu live=%zu high_water=%zu\n", domain,
++  printk("ROS2_ZEPHYR_ALLOC_FAILURE domain=%s requested=%zu live=%zu high_water=%zu\n", domain,
+          requested, snapshot.live_bytes, snapshot.high_water_bytes);
+-#if defined(CONFIG_SYS_HEAP_RUNTIME_STATS) && defined(CONFIG_SYS_HEAP_ARRAY_SIZE)
++#if defined(CONFIG_SYS_HEAP_RUNTIME_STATS) && CONFIG_SYS_HEAP_ARRAY_SIZE > 0
+   struct sys_heap **heaps = NULL;
+   const int heap_count = sys_heap_array_get(&heaps);
+   for (int index = 0; index < heap_count; ++index) {
+     struct sys_memory_stats stats;
+     if (sys_heap_runtime_stats_get(heaps[index], &stats) == 0) {
+-      printf("ROS2_ZEPHYR_ALLOC_FAILURE_HEAP index=%d allocated=%zu free=%zu peak=%zu\n", index,
++      printk("ROS2_ZEPHYR_ALLOC_FAILURE_HEAP index=%d allocated=%zu free=%zu peak=%zu\n", index,
+              stats.allocated_bytes, stats.free_bytes, stats.max_allocated_bytes);
+     }
+   }
+@@ -101,7 +100,7 @@ static void report_allocation_failure(allocation_state_t *state, size_t requeste
+ 
+ static bool inject_allocation_failure(allocation_state_t *state)
+ {
+-#if defined(CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT) && \
++#if defined(CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT) &&                                  \
+     CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT > 0
+   if (state->domain == ROS2_ZEPHYR_ALLOCATION_ROS) {
+     k_spinlock_key_t key = k_spin_lock(&allocation_metrics_lock);
+@@ -185,8 +184,8 @@ void *ros2_zephyr_reallocate(void *pointer, size_t size, void *opaque_state)
+   const size_t old_size = old_header->size;
+   const uint32_t old_pool = old_header->pool;
+ #if defined(CONFIG_ESP_SPIRAM)
+-  const uint32_t new_pool = size >= state->external_threshold ? ALLOCATION_POOL_EXTERNAL
+-                                                              : ALLOCATION_POOL_INTERNAL;
++  const uint32_t new_pool =
++      size >= state->external_threshold ? ALLOCATION_POOL_EXTERNAL : ALLOCATION_POOL_INTERNAL;
+ #else
+   const uint32_t new_pool = ALLOCATION_POOL_INTERNAL;
+ #endif
+@@ -194,8 +193,8 @@ void *ros2_zephyr_reallocate(void *pointer, size_t size, void *opaque_state)
+ #if defined(CONFIG_ESP_SPIRAM)
+   if (old_pool == new_pool && new_pool == ALLOCATION_POOL_EXTERNAL) {
+     k_mutex_lock(&external_heap_mutex, K_FOREVER);
+-    new_header = shared_multi_heap_realloc(SMH_REG_ATTR_EXTERNAL, old_header,
+-                                           sizeof(*new_header) + size);
++    new_header =
++        shared_multi_heap_realloc(SMH_REG_ATTR_EXTERNAL, old_header, sizeof(*new_header) + size);
+     k_mutex_unlock(&external_heap_mutex);
+   } else if (old_pool != new_pool && new_pool == ALLOCATION_POOL_EXTERNAL) {
+     k_mutex_lock(&external_heap_mutex, K_FOREVER);
+diff --git a/platform/esp32c6_wifi_stack.c b/platform/esp32c6_wifi_stack.c
+new file mode 100644
+index 0000000..7572b49
+--- /dev/null
++++ b/platform/esp32c6_wifi_stack.c
+@@ -0,0 +1,13 @@
++/* ESP32-C6 Wi-Fi stack reservation for compiler TLS. Preserve the vendor execution budget
++ * and reserve the linked TLS image, arch frame/alignment/sentinel, and margin.
++ * The wrapper changes only the vendor size provider. */
++#include <stdint.h>
++#include <zephyr/sys/util.h>
++extern char __tdata_size[], __tbss_size[], __tdata_align[], __tbss_align[];
++extern unsigned __real_config_get_wifi_task_stack_size(void);
++unsigned __wrap_config_get_wifi_task_stack_size(void)
++{
++  unsigned tls = (uintptr_t)__tdata_size + (uintptr_t)__tbss_size;
++  unsigned align = MAX((uintptr_t)__tdata_align, (uintptr_t)__tbss_align);
++  return ROUND_UP(__real_config_get_wifi_task_stack_size() + tls + align - 1 + 99 + 256, 16);
++}
+diff --git a/profiles/esp32c6-a4.cmake b/profiles/esp32c6-a4.cmake
+new file mode 100644
+index 0000000..b6f9592
+--- /dev/null
++++ b/profiles/esp32c6-a4.cmake
+@@ -0,0 +1,5 @@
++# Include before find_package(Zephyr); networking and the deployment remain application-owned.
++set(ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC ON CACHE BOOL "A4 native synchronization" FORCE)
++set(ROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE 512 CACHE STRING "A4 log buffer" FORCE)
++set(ROS2_ZEPHYR_ESP32C6_TLS_STACKS ON CACHE BOOL "Reserve vendor Wi-Fi TLS backing" FORCE)
++list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_LIST_DIR}/esp32c6-a4.conf")
+diff --git a/profiles/esp32c6-a4.conf b/profiles/esp32c6-a4.conf
+new file mode 100644
+index 0000000..bc0b43d
+--- /dev/null
++++ b/profiles/esp32c6-a4.conf
+@@ -0,0 +1,18 @@
++# Experimental A4: 512-byte DDSRT log buffer, native sync, POSIX threads.
++# Main execution: 8704 bytes; worker execution: 8192; common margin: 256.
++CONFIG_MAIN_STACK_SIZE=11648
++CONFIG_IDLE_STACK_SIZE=3456
++CONFIG_LOG_PROCESS_THREAD_STACK_SIZE=3968
++CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE=6016
++CONFIG_ESP32_TIMER_TASK_STACK_SIZE=6016
++CONFIG_NET_RX_STACK_SIZE=4352
++CONFIG_NET_TCP_WORKQ_STACK_SIZE=4352
++CONFIG_NET_MGMT_EVENT_STACK_SIZE=4352
++CONFIG_ROS2_ZEPHYR_CYCLONEDDS_THREAD_STACK_SIZE=11136
++CONFIG_STACK_SENTINEL=y
++CONFIG_HEAP_MEM_POOL_SIZE=65536
++CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE=119808
++CONFIG_MAX_PTHREAD_MUTEX_COUNT=5
++CONFIG_MAX_PTHREAD_COND_COUNT=5
++CONFIG_MAX_PTHREAD_RWLOCK_COUNT=5
++CONFIG_ROS2_ZEPHYR_CYCLONEDDS_THREAD_COUNT=5
+diff --git a/rmw/cyclonedds_c/build_static_ros.sh b/rmw/cyclonedds_c/build_static_ros.sh
+index eb81025..0cb2ac2 100644
+--- a/rmw/cyclonedds_c/build_static_ros.sh
++++ b/rmw/cyclonedds_c/build_static_ros.sh
+@@ -55,6 +55,9 @@ host_idlc_library_directory="$(cd "${host_idlc_directory}/../lib" && pwd)"
+ export PATH="${host_idlc_directory}:${PATH}"
+ export LD_LIBRARY_PATH="${host_idlc_library_directory}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+ 
++read -r -a extra_packages <<< "${ROS2_ZEPHYR_EXTRA_PACKAGES:-}"
++type_packages=ros2_zephyr_test_msgs
++for package in "${extra_packages[@]}"; do type_packages+=";$package"; done
+ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --base-paths "${TARGET_SRC}" \
+   --build-base "${TARGET_BUILD}" \
+@@ -62,7 +65,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --merge-install \
+   --executor sequential \
+   --cmake-force-configure \
+-  --packages-up-to rclc ros2_zephyr_test_msgs rmw_cyclonedds_c \
++  --packages-up-to rclc ros2_zephyr_test_msgs rmw_cyclonedds_c "${extra_packages[@]}" \
+   --packages-skip-by-dep python_cmake_module \
+   --metas "${ROS2_ZEPHYR_MODULE_DIR}/colcon.meta" \
+   --cmake-args \
+@@ -81,7 +84,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   -DRMW_IMPLEMENTATION=rmw_cyclonedds_c \
+   -DRMW_IMPLEMENTATION_DISABLE_RUNTIME_SELECTION=ON \
+   -DRCL_LOGGING_IMPLEMENTATION=rcl_logging_noop \
+-  -DROSIDL_TYPESUPPORT_CYCLONEDDS_C_GENERATE_PACKAGES=ros2_zephyr_test_msgs \
++  -DROSIDL_TYPESUPPORT_CYCLONEDDS_C_GENERATE_PACKAGES="${type_packages}" \
+   -DRMW_CYCLONEDDS_C_DEFAULT_DOMAIN_ID="${ROS2_ZEPHYR_DOMAIN_ID}" \
+   -DRMW_CYCLONEDDS_C_GRAPH_MAX_NODES="${ROS2_ZEPHYR_GRAPH_MAX_LOCAL_NODES}" \
+   -DRMW_CYCLONEDDS_C_GRAPH_MAX_ENDPOINTS_PER_NODE="${ROS2_ZEPHYR_GRAPH_MAX_ENDPOINTS_PER_NODE}" \
+diff --git a/rmw/zenoh_pico/build_static_ros.sh b/rmw/zenoh_pico/build_static_ros.sh
+index 7ee5f66..c938628 100755
+--- a/rmw/zenoh_pico/build_static_ros.sh
++++ b/rmw/zenoh_pico/build_static_ros.sh
+@@ -45,6 +45,7 @@ for ignored_package in \
+   [[ ! -d "${ignored_package}" ]] || touch "${ignored_package}/COLCON_IGNORE"
+ done
+ 
++read -r -a extra_packages <<< "${ROS2_ZEPHYR_EXTRA_PACKAGES:-}"
+ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --base-paths "${TARGET_SRC}" \
+   --build-base "${TARGET_BUILD}" \
+@@ -52,7 +53,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --merge-install \
+   --executor sequential \
+   --cmake-force-configure \
+-  --packages-up-to rclc ros2_zephyr_test_msgs rmw_zenoh_pico \
++  --packages-up-to rclc ros2_zephyr_test_msgs rmw_zenoh_pico "${extra_packages[@]}" \
+   --packages-skip-by-dep python_cmake_module \
+   --metas "${ROS2_ZEPHYR_MODULE_DIR}/colcon.meta" \
+   --cmake-args \
+diff --git a/scripts/apply_cyclonedds_patches.sh b/scripts/apply_cyclonedds_patches.sh
+index d6c31f8..83f5b4d 100755
+--- a/scripts/apply_cyclonedds_patches.sh
++++ b/scripts/apply_cyclonedds_patches.sh
+@@ -4,16 +4,17 @@ set -euo pipefail
+ 
+ repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ source_dir="${1:-${ROS2_ZEPHYR_CYCLONEDDS_SOURCE:-}}"
+-patch_file="${repository_root}/patches/cyclonedds-zephyr-4.4.patch"
+-
+-if [[ ! -d "${source_dir}/.git" ]]; then
++if [[ ! -e "${source_dir}/.git" ]]; then
+   echo "Cyclone DDS source is not a Git checkout: ${source_dir:-<unset>}" >&2
+   exit 2
+ fi
+ 
+-if git -C "${source_dir}" apply --check "${patch_file}" 2>/dev/null; then
+-  git -C "${source_dir}" apply "${patch_file}"
+-elif ! git -C "${source_dir}" apply --reverse --check "${patch_file}" 2>/dev/null; then
+-  echo "Cyclone DDS compatibility patch does not match ${source_dir}" >&2
+-  exit 1
+-fi
++for patch in cyclonedds-zephyr-4.4 cyclonedds-log-buffer cyclonedds-partial-magazines; do
++  patch_file="${repository_root}/patches/${patch}.patch"
++  if git -C "${source_dir}" apply --check "${patch_file}" 2>/dev/null; then
++    git -C "${source_dir}" apply "${patch_file}"
++  elif ! git -C "${source_dir}" apply --reverse --check "${patch_file}" 2>/dev/null; then
++    echo "Cyclone DDS patch ${patch} does not match ${source_dir}" >&2
++    exit 1
++  fi
++done
+diff --git a/scripts/apply_zephyr_c6_tls_patch.sh b/scripts/apply_zephyr_c6_tls_patch.sh
+new file mode 100755
+index 0000000..69afcfb
+--- /dev/null
++++ b/scripts/apply_zephyr_c6_tls_patch.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: Apache-2.0
++set -euo pipefail
++root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++source_dir="${1:?Zephyr source directory required}"
++expected=e91e655557e622f052d091f18f9570b50e4c5a63
++[[ "$(git -C "$source_dir" rev-parse HEAD)" == "$expected" ]] || {
++  echo "The C6 TLS patch requires Zephyr $expected" >&2
++  exit 1
++}
++patch="$root/patches/zephyr-riscv-tls-alignment.patch"
++if git -C "$source_dir" apply --check "$patch" 2>/dev/null; then
++  git -C "$source_dir" apply "$patch"
++else
++  git -C "$source_dir" apply --reverse --check "$patch"
++fi
+diff --git a/tests/test_esp32c6_admission.py b/tests/test_esp32c6_admission.py
+new file mode 100644
+index 0000000..005605e
+--- /dev/null
++++ b/tests/test_esp32c6_admission.py
+@@ -0,0 +1,42 @@
++# SPDX-License-Identifier: Apache-2.0
++import sys
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
++from admit_esp32c6 import stack_budget
++from verify_resources import ElfSection, region_usage
++
++
++class C6StackAdmissionTest(unittest.TestCase):
++    def test_main_error_path_requires_the_extra_backing(self):
++        old = stack_budget(11136, 8704, 2576, 8, 99)
++        current = stack_budget(11648, 8704, 2576, 8, 99)
++        self.assertEqual(old["status"], "FAIL")
++        self.assertEqual(current["status"], "PASS")
++        self.assertEqual(current["remaining_after_budget_bytes"], 6)
++
++    def test_tls_alignment_and_isr_are_distinct(self):
++        task = stack_budget(2048, 1536, 2576, 8, 99)
++        interrupt = stack_budget(2048, 1536, 2576, 8, 99, isr=True)
++        self.assertEqual(task["status"], "FAIL")
++        self.assertEqual(interrupt["status"], "PASS")
++        self.assertEqual(interrupt["tls_upper_bytes"], 0)
++
++    def test_invalid_alignment_is_rejected(self):
++        with self.assertRaises(ValueError):
++            stack_budget(4096, 1024, 100, 0, 99)
++
++
++class C6PhysicalRamTest(unittest.TestCase):
++    def test_physical_span_counts_code_gaps_and_backing_once(self):
++        sections = [
++            ElfSection(".text", 0x1000, 0x100, 1, 2),
++            ElfSection(".data", 0x1200, 0x80, 1, 3),
++            ElfSection(".bss", 0x1280, 0x80, 8, 3),
++            ElfSection(".alias", 0x1280, 0x80, 8, 3),
++            ElfSection(".debug", 0x1400, 0x100, 1, 0),
++        ]
++        self.assertEqual(
++            region_usage(sections, {"origin": 0x1000, "length": 0x1000}), 0x300
++        )
+diff --git a/tools/admit_esp32c6.py b/tools/admit_esp32c6.py
+new file mode 100644
+index 0000000..7304128
+--- /dev/null
++++ b/tools/admit_esp32c6.py
+@@ -0,0 +1,282 @@
++#!/usr/bin/env python3
++"""Image-bound admission for controlled hardware qualification, not a safety proof.
++
++Execution budgets are explicit engineering allocations. Watermarks from startup,
++traffic, failure and shutdown must subsequently qualify the frozen image.
++"""
++import argparse, hashlib, json, re, subprocess
++from pathlib import Path
++from elftools.elf.elffile import ELFFile
++from esp32c6_resources import inventory
++
++ROOT = Path(__file__).resolve().parents[1]
++STATIC = {
++    "z_main_stack": ("main", 6144),
++    "z_idle_stacks": ("idle", 512),
++    "sys_work_q_stack": ("system workqueue", 3072),
++    "logging_stack": ("logger", 1024),
++    "mgmt_stack": ("network management", 1408),
++    "rx_stack": ("network RX", 1408),
++    "work_q_stack": ("TCP workqueue", 1408),
++    "timer_task_stack": ("ESP timer", 3072),
++    "z_interrupt_stacks": ("ISR (no TLS)", 1536),
++}
++BASE_CALLERS = {
++    "bg_thread_main",
++    "z_init_cpu",
++    "z_cstart",
++    "z_impl_k_thread_create",
++    "k_work_queue_start",
++    "k_sys_work_q_init",
++    "enable_logger",
++    "esp_timer_init",
++    "task_create_wrapper",
++    "task_create_pinned_to_core_wrapper",
++    "net_mgmt_event_init",
++    "net_tc_rx_init",
++    "net_tcp_init",
++}
++
++
++def stack_budget(
++    backing, execution, tls_size, tls_alignment, overhead, margin=256, isr=False
++):
++    """Account for a TLS copy inside each reserved stack, including alignment loss."""
++    if min(backing, execution, tls_size, overhead, margin) < 0 or tls_alignment < 1:
++        raise ValueError("Invalid stack budget")
++    reserve = 0 if isr else tls_size + tls_alignment - 1
++    required = reserve + overhead + execution + margin
++    return dict(
++        backing_bytes=backing,
++        tls_upper_bytes=reserve,
++        other_upper_bytes=overhead,
++        execution_budget_bytes=execution,
++        margin_bytes=margin,
++        required_bytes=required,
++        remaining_after_budget_bytes=backing - required,
++        status="PASS" if backing >= required else "FAIL",
++    )
++
++
++def admit(build, objdump, main_execution_bytes=8704):
++    b = Path(build)
++    r = inventory(b)
++    failures = []
++    cfg = dict(
++        re.findall(r"^(CONFIG_\w+)=(.*)$", (b / "zephyr/.config").read_text(), re.M)
++    )
++    elfpath = b / "zephyr/zephyr.elf"
++    with elfpath.open("rb") as f:
++        symbols = {
++            s.name: (int(s["st_value"]), int(s["st_size"]), s["st_info"]["type"])
++            for s in ELFFile(f).get_section_by_name(".symtab").iter_symbols()
++        }
++    tls = r["tls"]
++    t = (tls["__tdata_size"] or 0) + (tls["__tbss_size"] or 0)
++    ta = max(tls["__tdata_align"] or 1, tls["__tbss_align"] or 1)
++    # 80-byte arch_esf (generated offsets), up to 15-byte SP alignment, 4 sentinel.
++    offsets = (b / "zephyr/include/generated/zephyr/offsets.h").read_text()
++    esf = int(
++        re.search(r"#define __struct_arch_esf_SIZEOF (0x[0-9a-f]+)", offsets)[1], 16
++    )
++    other = esf + 15 + (4 if cfg.get("CONFIG_STACK_SENTINEL") == "y" else 0)
++    margin = 256
++    rows = []
++    a_profile = cfg.get("CONFIG_ROS2_ZEPHYR_RMW_CYCLONEDDS_C") == "y"
++    c_profile = cfg.get("CONFIG_NROS_C_API") == "y"
++    allowed_callers = set(BASE_CALLERS)
++    allowed_stacks = set(STATIC)
++
++    def add(name, backing, execution, source, isr=False):
++        row = stack_budget(backing, execution, t, ta, other, margin, isr)
++        row.update(thread=name, source=source)
++        rows.append(row)
++
++    for symbol, (name, budget) in STATIC.items():
++        if symbol in symbols:
++            add(
++                name,
++                symbols[symbol][1],
++                (
++                    (
++                        12288
++                        if c_profile
++                        else main_execution_bytes if a_profile else budget
++                    )
++                    if symbol == "z_main_stack"
++                    else budget
++                ),
++                "ELF:" + symbol,
++                symbol == "z_interrupt_stacks",
++            )
++    # Vendor function disassembly proves all four returns; no unknown stack argument.
++    objdump = Path(objdump)
++    dis = subprocess.check_output([str(objdump), "-d", str(elfpath)], text=True)
++    (b / "disassembly.txt").write_text(dis)
++    match = re.search(r"<config_get_wifi_task_stack_size>:\n(.*?)(?=\n\n)", dis, re.S)
++    vendor_known = bool(
++        match
++        and "0x2" in match[1]
++        and "-2048" in match[1]
++        and "-1024" in match[1]
++        and "512" in match[1]
++    )
++    if vendor_known:
++        if a_profile:
++            wrapped = "__wrap_config_get_wifi_task_stack_size" in symbols
++            pp = re.search(r"<pp_create_task>:\n(.*?)(?=\n\n)", dis, re.S)
++            if (
++                not wrapped
++                or not pp
++                or "<__wrap_config_get_wifi_task_stack_size>" not in pp[1]
++            ):
++                failures.append(
++                    "A vendor provider wrapper missing from actual pp_create_task call"
++                )
++            reserve = t + ta - 1
++            backing = ((3072 + reserve + 99 + 256 + 15) // 16) * 16 if wrapped else 3072
++            add(
++                "vendor Wi-Fi minimum (A explicit provider)",
++                backing,
++                3072,
++                "A vendor_stack.c and linked pp_create_task call",
++            )
++        else:
++            add(
++                "vendor Wi-Fi (minimum of 3072/3584/6144/6656)",
++                3072,
++                2048,
++                "config_get_wifi_task_stack_size -> pp_create_task -> OS adapter -> k_thread_stack_alloc (system heap)",
++            )
++    else:
++        failures.append("Unknown vendor Wi-Fi stack argument")
++    callers = set()
++    name = ""
++    for line in dis.splitlines():
++        m = re.match(r"^[0-9a-f]+ <(.+)>:", line)
++        if m:
++            name = m[1]
++            continue
++        if any(
++            "<" + x + ">" in line
++            for x in (
++                "z_impl_k_thread_create",
++                "k_work_queue_start",
++                "z_setup_new_thread",
++                "pthread_create",
++            )
++        ):
++            callers.add(name)
++    if a_profile:
++        report = b / "generated/deployment/qualification-resource-report.json"
++        command = [
++            str(ROOT / "tools/verify_resources.py"),
++            "verify",
++            "--resource-plan",
++            str(b / "generated/deployment/resource-plan.json"),
++            "--build-dir",
++            str(b),
++            "--json",
++            str(report),
++            "--markdown",
++            str(report.with_suffix(".md")),
++        ]
++        import sys
++
++        checked = subprocess.run(
++            [sys.executable, *command], capture_output=True, text=True
++        )
++        if checked.returncode:
++            failures.append(
++                "Deployment resource check failed: " + checked.stderr.strip()
++            )
++        allowed_callers.update(("ddsrt_thread_create", "pthread_create"))
++        allowed_stacks.add("zephyr_stacks")
++        slots = int(cfg["CONFIG_ROS2_ZEPHYR_CYCLONEDDS_THREAD_COUNT"])
++        each = int(cfg["CONFIG_ROS2_ZEPHYR_CYCLONEDDS_THREAD_STACK_SIZE"])
++        if symbols.get("zephyr_stacks", (0, 0))[1] != slots * each:
++            failures.append("Cyclone stack pool extent mismatch")
++        for i in range(slots):
++            add(
++                "Cyclone reserved slot " + str(i),
++                each,
++                8192,
++                "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
++            )
++    if c_profile:
++        allowed_callers.update(("nros_zephyr_task_create_prio", "pthread_create"))
++        allowed_stacks.add("nros_thread_stacks")
++        slots = int(cfg["CONFIG_NROS_ZEPHYR_TASK_SLOTS"])
++        each = int(cfg["CONFIG_NROS_ZEPHYR_TASK_STACK_SIZE"]) or int(
++            cfg["CONFIG_MAIN_STACK_SIZE"]
++        )
++        if symbols.get("nros_thread_stacks", (0, 0))[1] != slots * each:
++            failures.append("nano-ROS stack pool extent mismatch")
++        for i in range(slots):
++            add(
++                "nano-ROS reserved task slot " + str(i),
++                each,
++                6144,
++                "ELF nros_thread_stacks; official nros_zephyr_task_create_prio pthread_attr_setstack",
++            )
++    unknown = sorted(callers - allowed_callers)
++    if unknown:
++        failures.append(
++            "Unreviewed linked thread/workqueue callers: " + ", ".join(unknown)
++        )
++    # Catch newly linked static stack backing. Pools and ISR are reported separately.
++    unknown_stacks = [
++        n
++        for n, (_, size, typ) in symbols.items()
++        if typ == "STT_OBJECT"
++        and size >= 256
++        and ("stack" in n.lower())
++        and n not in allowed_stacks
++    ]
++    if unknown_stacks:
++        failures.append("Unreviewed stack backing: " + ", ".join(unknown_stacks))
++    if int(cfg.get("CONFIG_DYNAMIC_THREAD_POOL_SIZE", "0")):
++        failures.append("Reserved dynamic stack pool needs explicit review")
++    if tls["emulated_tls_present"]:
++        failures.append("Emulated TLS")
++    if any(x["status"] == "FAIL" for x in rows):
++        failures.append("TLS + overhead + execution + margin exceeds backing")
++    if r["ram_committed_bytes"] + 16384 > 450000:
++        failures.append(
++            "RAM plus 16384-byte application reserve exceeds 450000-byte contract"
++        )
++    if r["image_bytes"] > 2097152:
++        failures.append("Flash contract 2097152 bytes exceeded")
++    return dict(
++        status="NOT_ADMITTED" if failures else "ADMITTED_FOR_QUALIFICATION",
++        elf_sha256=hashlib.sha256(elfpath.read_bytes()).hexdigest(),
++        image_sha256=r["image_sha256"],
++        ram_committed_bytes=r["ram_committed_bytes"],
++        application_reserve_bytes=16384,
++        ram_contract_bytes=450000,
++        image_bytes=r["image_bytes"],
++        tls_template_bytes=t,
++        stack_checks=rows,
++        linked_thread_creation_callers=sorted(callers),
++        unreviewed_stack_symbols=unknown_stacks,
++        dynamic_stack_pool_count=int(cfg.get("CONFIG_DYNAMIC_THREAD_POOL_SIZE", "0")),
++        posix_thread_control_pool_bytes=symbols.get("posix_thread_pool", (0, 0))[1],
++        vendor_dynamic_stack_from_already_counted_system_heap=True,
++        failures=failures,
++        observed_margins_required=True,
++        note="Preflash qualification admission only. 256-byte common margin policy; per-thread execution budgets differ. Vendor dynamic allocation is inside the counted heap, never added twice. Dead POSIX create paths must be absent or reviewed. ISR has no TLS. Watermarks do not prove worst-case safety.",
++    )
++
++
++if __name__ == "__main__":
++    p = argparse.ArgumentParser()
++    p.add_argument("build")
++    p.add_argument("output")
++    p.add_argument("--objdump", required=True)
++    p.add_argument("--main-execution-bytes", type=int, default=8704)
++    a = p.parse_args()
++    d = admit(a.build, a.objdump, a.main_execution_bytes)
++    Path(a.output).write_text(json.dumps(d, indent=2) + "\n")
++    print(d["status"])
++    print("\n".join(d["failures"]))
++    raise SystemExit(bool(d["failures"]))
+diff --git a/tools/esp32c6_resources.py b/tools/esp32c6_resources.py
+new file mode 100644
+index 0000000..6b93da5
+--- /dev/null
++++ b/tools/esp32c6_resources.py
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++"""ESP32-C6 HP-core ELF/map inventory. Never add observed usage to backing reserves."""
++import argparse, hashlib, json, re
++from pathlib import Path
++from elftools.elf.elffile import ELFFile
++
++
++def inventory(build):
++    z = Path(build) / "zephyr"
++    config = dict(re.findall(r"^(CONFIG_\w+)=(.*)$", (z / ".config").read_text(), re.M))
++    if config.get("CONFIG_SOC_ESP32C6_HPCORE") != "y":
++        raise ValueError("C6 HP-core only")
++    memory = (
++        (z / "zephyr.map")
++        .read_text()
++        .split("Memory Configuration\n", 1)[1]
++        .split("Linker script", 1)[0]
++    )
++    regions = {}
++    for name, origin, length in re.findall(
++        r"^(sram0_0_seg|lp_ram_seg)\s+(0x\w+)\s+(0x\w+)", memory, re.M
++    ):
++        regions[name] = {
++            "origin": int(origin, 16),
++            "capacity_bytes": int(length, 16),
++            "sections": [],
++        }
++    if set(regions) != {"sram0_0_seg", "lp_ram_seg"}:
++        raise ValueError("Unrecognized C6 linker regions")
++    with (z / "zephyr.elf").open("rb") as f:
++        elf = ELFFile(f)
++        symbols = {
++            s.name: int(s["st_value"])
++            for s in elf.get_section_by_name(".symtab").iter_symbols()
++        }
++        alloc = []
++        for sec in elf.iter_sections():
++            if not int(sec["sh_flags"]) & 2 or not sec["sh_size"]:
++                continue
++            a, n = int(sec["sh_addr"]), int(sec["sh_size"])
++            item = {
++                "name": sec.name,
++                "address": a,
++                "bytes": n,
++                "nobits": sec["sh_type"] == "SHT_NOBITS",
++            }
++            alloc.append(item)
++            for region in regions.values():
++                o, c = region["origin"], region["capacity_bytes"]
++                if o <= a < o + c:
++                    if a + n > o + c:
++                        raise ValueError("Section crosses physical RAM boundary")
++                    region["sections"].append(item)
++        for region in regions.values():
++            end = max(
++                (s["address"] + s["bytes"] for s in region["sections"]),
++                default=region["origin"],
++            )
++            region["linked_span_bytes"] = end - region["origin"]
++            region["section_bytes"] = sum(s["bytes"] for s in region["sections"])
++        tls = {
++            k: symbols.get(k)
++            for k in ("__tdata_size", "__tbss_size", "__tdata_align", "__tbss_align")
++        }
++        tls["emulated_tls_present"] = any(s.startswith("__emutls") for s in symbols)
++    arena = int(config.get("CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE", "0"))
++    dynamic_tail = (
++        max(0, symbols.get("_heap_sentry", 0) - symbols.get("_end", 0))
++        if arena == -1
++        else 0
++    )
++    # _libc_heap_size is printed by the ESP loader even for a fixed malloc arena.
++    # Do not count it as an allocation when COMMON_LIBC_MALLOC_ARENA_SIZE >= 0.
++    return {
++        "board": config["CONFIG_BOARD_TARGET"].strip(chr(34)),
++        "image_bytes": (z / "zephyr.bin").stat().st_size,
++        "image_sha256": hashlib.sha256((z / "zephyr.bin").read_bytes()).hexdigest(),
++        "ram_regions": regions,
++        "linked_ram_span_bytes": sum(v["linked_span_bytes"] for v in regions.values()),
++        "malloc_arena_config_bytes": arena,
++        "additional_dynamic_tail_commitment_bytes": dynamic_tail,
++        "ram_committed_bytes": sum(v["linked_span_bytes"] for v in regions.values())
++        + dynamic_tail,
++        "tls": tls,
++        "allocated_sections": alloc,
++        "observed_stack_margins": None,
++        "qualification": "inventory only; not a full candidate stack-budget admission",
++        "notes": [
++            "RAM spans count alignment holes and .noinit; flash aliases are excluded.",
++            "Stacks, static heaps and network pools already in these regions are counted once.",
++            "TLS copies consume stack reservations; TLS template sections are not multiplied here.",
++            "Image bytes are the actual zephyr.bin programmed by the simple-boot runner.",
++            "No claim of minimum RAM or measured stack margin.",
++        ],
++    }
++
++
++if __name__ == "__main__":
++    p = argparse.ArgumentParser()
++    p.add_argument("build")
++    p.add_argument("output")
++    a = p.parse_args()
++    Path(a.output).write_text(json.dumps(inventory(a.build), indent=2) + "\n")
+diff --git a/tools/requirements.txt b/tools/requirements.txt
+new file mode 100644
+index 0000000..ab3c487
+--- /dev/null
++++ b/tools/requirements.txt
+@@ -0,0 +1 @@
++pyelftools==0.32
+diff --git a/tools/verify_resources.py b/tools/verify_resources.py
+index 5548cba..ec9a1ba 100755
+--- a/tools/verify_resources.py
++++ b/tools/verify_resources.py
+@@ -535,7 +535,21 @@ def measure_linked(build_dir: Path) -> dict[str, object]:
+     else:
+         flash_bytes = sum(section.size for section in sections if section.occupies_flash)
+         flash_source = "ELF allocated file-backed sections"
+-    if "dram0_0_seg" in regions:
++    if config.get("CONFIG_SOC_ESP32C6_HPCORE") == "y" and "sram0_0_seg" in regions:
++        # C6 aliases flash into writable-looking ELF sections. Count physical
++        # SRAM spans (including holes), not flags across address aliases.
++        ram_bytes = 0
++        for name in ("sram0_0_seg", "lp_ram_seg"):
++            region = regions.get(name)
++            if region is None:
++                continue
++            origin = region["origin"]
++            end = max((section.address + section.size for section in sections
++                       if section.alloc and origin <= section.address < origin + region["length"]),
++                      default=origin)
++            ram_bytes += end - origin
++        ram_source = "C6 physical SRAM spans including alignment holes"
++    elif "dram0_0_seg" in regions:
+         ram_bytes = region_usage(sections, regions["dram0_0_seg"])
+         ram_source = "map region dram0_0_seg"
+     else:
+@@ -545,7 +559,11 @@ def measure_linked(build_dir: Path) -> dict[str, object]:
+     libc_heap = None
+     libc_heap_source = "linker symbol"
+     match = re.search(r"0x([0-9a-fA-F]+)\s+_libc_heap_size\s*=", map_text)
+-    if match:
++    configured_libc_heap = integer_config(config, "CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE")
++    if configured_libc_heap is not None and configured_libc_heap >= 0:
++        libc_heap = configured_libc_heap
++        libc_heap_source = "CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE"
++    elif match:
+         libc_heap = int(match.group(1), 16)
+     else:
+         configured_libc_heap = integer_config(
+@@ -623,13 +641,14 @@ def build_postlink_report(
+                 "declared flash budget must fit the linked target region",
+             )
+         )
+-    if "dram0_0_seg" in regions:
++    ram_region = regions.get("sram0_0_seg") or regions.get("dram0_0_seg")
++    if ram_region is not None:
+         checks.append(
+             make_check(
+                 "ram_budget_within_target_region",
+                 "E_RESOURCE_TARGET_CAPACITY",
+                 budgets["ram_bytes"],
+-                regions["dram0_0_seg"]["length"],
++                ram_region["length"],
+                 "declared RAM budget must fit the linked target region",
+             )
+         )

@@ -1,0 +1,136 @@
+--- a/src/core/ddsc/src/dds_domain.c
++++ b/src/core/ddsc/src/dds_domain.c
+@@ -489,3 +489,44 @@
+ }
+ 
+ #endif /* DDS_HAS_TYPE_DISCOVERY */
++
++#include "dds/ddsi/ddsi_entity_index.h"
++#include <stdio.h>
++extern void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *);
++extern void dds_lifecycle_serdata_report(struct dds_serdatapool *);
++extern void dds_lifecycle_whc_report(void);
++extern void ddsi_gcreq_queue_drain(struct ddsi_gcreq_queue *);
++int dds_lifecycle_report(dds_entity_t handle)
++{
++  dds_entity *e;
++  if (dds_entity_pin(handle, &e) < 0)
++    return -1;
++  dds_domain *dom = e->m_domain;
++  struct ddsi_domaingv *gv = &dom->gv;
++  struct ddsi_thread_state *ts = ddsi_lookup_thread_state();
++  ddsi_thread_state_awake(ts, gv);
++  enum ddsi_entity_kind kinds[] = {DDSI_EK_PROXY_PARTICIPANT, DDSI_EK_PROXY_WRITER,
++                                   DDSI_EK_PROXY_READER};
++  int count = 0;
++  for (unsigned k = 0; k < 3; k++) {
++    struct ddsi_entity_enum it;
++    ddsi_entidx_enum_init(&it, gv->entity_index, kinds[k]);
++    struct ddsi_entity_common *proxy;
++    while ((proxy = ddsi_entidx_enum_next(&it))) {
++      count++;
++      printf("LIFECYCLE_PROXY kind=%d guid=%08x:%08x:%08x:%08x\n", kinds[k],
++             proxy->guid.prefix.u[0], proxy->guid.prefix.u[1], proxy->guid.prefix.u[2],
++             proxy->guid.entityid.u);
++    }
++    ddsi_entidx_enum_fini(&it);
++  }
++  ddsi_thread_state_asleep(ts);
++  if (count == 0)
++    ddsi_gcreq_queue_drain(gv->gcreq_queue);
++  printf("LIFECYCLE_STATE proxies=%d gc_drained=%d\n", count, count == 0);
++  ddsi_lifecycle_xmsg_report(gv->xmsgpool);
++  dds_lifecycle_serdata_report(dom->serpool);
++  dds_lifecycle_whc_report();
++  dds_entity_unpin(e);
++  return count;
++}
+--- a/src/core/ddsc/src/dds_serdata_default.c
++++ b/src/core/ddsc/src/dds_serdata_default.c
+@@ -1136,3 +1136,17 @@
+   .from_loaned_sample = serdata_default_from_loaned_sample,
+   .from_psmx = serdata_default_from_psmx
+ };
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *, const char *, void (*)(void *));
++static void lifecycle_serdata(void *p)
++{
++  struct dds_serdata_default *d = p;
++  printf("LIFECYCLE_OBJECT owner=serdata object=%p bytes=%u refc=%u\n", p,
++         (unsigned)(offsetof(struct dds_serdata_default, data) + d->size),
++         ddsrt_atomic_ld32(&d->c.refc));
++}
++void dds_lifecycle_serdata_report(struct dds_serdatapool *pool)
++{
++  ddsi_lifecycle_freelist_report(&pool->freelist, "serdata", lifecycle_serdata);
++}
+--- a/src/core/ddsc/src/dds_whc.c
++++ b/src/core/ddsc/src/dds_whc.c
+@@ -1443,3 +1443,15 @@
+   ddsrt_mutex_unlock (&whc->lock);
+   return valid;
+ }
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *, const char *, void (*)(void *));
++static void lifecycle_whc(void *p)
++{
++  printf("LIFECYCLE_OBJECT owner=whc object=%p bytes=%u\n", p,
++         (unsigned)sizeof(struct dds_whc_default_node));
++}
++void dds_lifecycle_whc_report(void)
++{
++  ddsi_lifecycle_freelist_report(&whc_node_freelist, "whc", lifecycle_whc);
++}
+--- a/src/core/ddsi/src/ddsi_freelist.c
++++ b/src/core/ddsi/src/ddsi_freelist.c
+@@ -297,3 +297,26 @@
+ }
+ 
+ #endif /* DDSI_FREELIST_TYPE */
++
++/* Investigation-only, non-allocating ownership snapshot; not a public API. */
++#include <stdio.h>
++void ddsi_lifecycle_freelist_report(struct ddsi_freelist *fl, const char *name,
++                                    void (*item)(void *))
++{
++#if DDSI_FREELIST_TYPE == DDSI_FREELIST_DOUBLE
++  for (int k = 0; k < NN_FREELIST_NPAR; k++) {
++    ddsrt_mutex_lock(&fl->inner[k].lock);
++    printf("LIFECYCLE_CACHE owner=%s slot=%d count=%u max=%u\n", name, k, fl->inner[k].count,
++           fl->max);
++    for (uint32_t i = 0; i < fl->inner[k].count; i++)
++      item(fl->inner[k].m->x[i]);
++    ddsrt_mutex_unlock(&fl->inner[k].lock);
++  }
++  ddsrt_mutex_lock(&fl->lock);
++  printf("LIFECYCLE_CACHE owner=%s shared=%u\n", name, fl->count);
++  for (struct ddsi_freelist_m *m = fl->mlist; m; m = m->next)
++    for (uint32_t i = 0; i < NN_FREELIST_MAGSIZE; i++)
++      item(m->x[i]);
++  ddsrt_mutex_unlock(&fl->lock);
++#endif
++}
+--- a/src/core/ddsi/src/ddsi_xmsg.c
++++ b/src/core/ddsi/src/ddsi_xmsg.c
+@@ -1671,3 +1671,19 @@
+ {
+   return xp->packetid;
+ }
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *, const char *, void (*)(void *));
++static void lifecycle_xmsg(void *p)
++{
++  struct ddsi_xmsg *m = p;
++  printf(
++      "LIFECYCLE_OBJECT owner=xmsg object=%p bytes=%u child=%p child_bytes=%u src=%08x:%08x:%08x\n",
++      p, (unsigned)sizeof(*m), (void *)m->data,
++      (unsigned)(offsetof(struct ddsi_xmsg_data, payload) + m->maxsz),
++      m->data->src.guid_prefix.u[0], m->data->src.guid_prefix.u[1], m->data->src.guid_prefix.u[2]);
++}
++void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *pool)
++{
++  ddsi_lifecycle_freelist_report(&pool->freelist, "xmsg", lifecycle_xmsg);
++}
