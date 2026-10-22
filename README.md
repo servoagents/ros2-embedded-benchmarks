@@ -47,6 +47,6 @@ explains the deterministic host regression and hardware procedure. Historical
 source records under `evidence/` are archival text, not maintained copies of
 library tools.
 
-No upstream PR or public repository has been created by this release. The local
+The Cyclone repair has not been submitted upstream. The
 `pilot-2026-10-22` tag identifies the packaged evidence. Later controlled campaigns
 must run candidates anew under one policy; do not pool these separate pilots.

@@ -32,10 +32,10 @@ bash scripts/build_host.sh
 ```
 
 `prepare.py` checks exact Git revisions, patch hashes, the complete reconstructed
-library tree and Espressif blob checksums. Until the library branch is published,
-its locked base plus `patches/ros2-zephyr-release.patch` reconstruct the release
-commit's tree. This dependency snapshot is an export, not a second maintained
-library implementation. Source URLs remain canonical.
+library tree and Espressif blob checksums. The locked base plus `patches/ros2-zephyr-release.patch` reconstruct the
+[release commit](https://github.com/servoagents/ros2_zephyr/commit/fd1b2079fdccab956454a8fd46728ce002d6f8fd)
+exactly. The patch remains a portable dependency snapshot; the maintained
+implementation is in ros2_zephyr. Source URLs remain canonical.
 
 For an offline source cache, pass `--source-cache cache.json`: keys match the
 manifest's repository names and values name local Git repositories. Clones copy
