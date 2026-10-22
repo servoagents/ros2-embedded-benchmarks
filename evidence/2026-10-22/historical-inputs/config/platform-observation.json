@@ -1,0 +1,19 @@
+{
+  "unit": "tested ESP32-C6 unit on CP2102N serial adapter",
+  "commercial_board_name": null,
+  "physical_markings": "not supplied or visually inspected",
+  "detected_chip": "ESP32-C6 QFN40 rev 0.2",
+  "detected_flash_bytes": 8388608,
+  "crystal_mhz": 40,
+  "cpu_mhz": 160,
+  "tested_target_assumption": "esp32c6_devkitc/esp32c6/hpcore",
+  "network_topology": "laptop Wi-Fi -> test AP -> MCU Wi-Fi; no Ethernet",
+  "host_address": "192.168.0.248",
+  "mcu_dhcp_address_observed": "192.168.0.99",
+  "host_power_save": "off, verified with iw",
+  "mcu_power_save": "disabled and checked in firmware",
+  "current_channel_observed": 7,
+  "earlier_channel_observed": 8,
+  "earlier_power_save_on_samples": "excluded from this profile",
+  "channel_policy": "AP automatic channel; record each run and freeze BSSID/frequency for pilots; prior qualification observations include channels 7 and 8"
+}

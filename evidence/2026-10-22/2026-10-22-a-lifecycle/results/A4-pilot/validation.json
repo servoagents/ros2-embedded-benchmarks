@@ -1,0 +1,12 @@
+{
+  "status": "PILOT_COMPLETE",
+  "received": 1000,
+  "attempted": 1000,
+  "minimum_observed_unused_bytes": 568,
+  "cleanup_completed": true,
+  "proxy_absence_and_gc_confirmed": true,
+  "heap_trace_enabled": false,
+  "freeze_sha256": "b7577be61c27cab7b2dd0ad3f06492bccc304eee9d75fe141c692d1e389057ec",
+  "image_sha256": "b6ec9c8ce0e655601336dd3a5f10e9fcab284573f5f15cc733f11f9eaa19d67f",
+  "interpretation": "One later uncontrolled-RF observation; no comparative ranking or worst-case safety claim."
+}

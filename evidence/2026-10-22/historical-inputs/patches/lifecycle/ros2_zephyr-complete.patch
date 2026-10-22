@@ -1,0 +1,209 @@
+diff --git a/cmake/rmw/cyclonedds_c.cmake b/cmake/rmw/cyclonedds_c.cmake
+index fe6ac46..8da35f6 100644
+--- a/cmake/rmw/cyclonedds_c.cmake
++++ b/cmake/rmw/cyclonedds_c.cmake
+@@ -3,6 +3,7 @@
+ set(ros2_zephyr_backend_name "rmw_cyclonedds_c")
+ set(ros2_zephyr_middleware_name "cyclonedds")
+ set(ROS2_ZEPHYR_CYCLONEDDS_SOURCE "" CACHE PATH "Pinned Cyclone DDS source")
++set(ROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE 2048 CACHE STRING "DDSRT per-thread diagnostic capacity")
+ option(ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC
+        "Select experimental native Zephyr DDSRT synchronization" OFF)
+ if(ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC)
+@@ -126,6 +127,7 @@ ExternalProject_Add(
+              -DENABLE_LTO=OFF
+              -DWITH_ZEPHYR=ON
+              -DWITH_ZEPHYR_NATIVE_SYNC=${ROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC}
++             -DDDSRT_LOG_BUFFER_SIZE=${ROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE}
+              -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY
+              -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
+              -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+diff --git a/cmake/runtime.cmake b/cmake/runtime.cmake
+index a989848..6c3d544 100644
+--- a/cmake/runtime.cmake
++++ b/cmake/runtime.cmake
+@@ -84,6 +84,7 @@ ExternalProject_Add(
+     "ROS2_ZEPHYR_RANLIB=${CMAKE_RANLIB}"
+     "ROS2_ZEPHYR_DOMAIN_ID=${CONFIG_ROS2_ZEPHYR_DOMAIN_ID}"
+     "ROS2_ZEPHYR_RCLC_ENABLE_ACTIONS=${ROS2_ZEPHYR_RCLC_ENABLE_ACTIONS}"
++    "ROS2_ZEPHYR_EXTRA_PACKAGES=${ROS2_ZEPHYR_EXTRA_PACKAGES}"
+     ${ros2_zephyr_backend_build_environment}
+     bash "${CMAKE_CURRENT_LIST_DIR}/../build_static_ros.sh"
+   INSTALL_COMMAND ""
+diff --git a/platform/allocator.c b/platform/allocator.c
+index 0d5dac1..f8994a6 100644
+--- a/platform/allocator.c
++++ b/platform/allocator.c
+@@ -38,6 +38,10 @@ static allocation_state_t allocation_states[] = {
+     {ROS2_ZEPHYR_ALLOCATION_MIDDLEWARE, MIDDLEWARE_EXTERNAL_ALLOCATION_MIN, {0}},
+ };
+ static struct k_spinlock allocation_metrics_lock;
++#ifdef CONFIG_BENCH_HEAP_TRACE
++size_t bench_allocator_reallocs[2];
++extern void bench_allocator_failure(unsigned, size_t);
++#endif
+ #if defined(CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT) && \
+     CONFIG_ROS2_ZEPHYR_TEST_ROS_ALLOCATION_FAILURE_AT > 0
+ static size_t ros_allocation_attempts;
+@@ -78,21 +82,38 @@ ros2_zephyr_allocation_metrics_t ros2_zephyr_allocation_metrics(
+   return snapshot;
+ }
+ 
++#ifdef CONFIG_BENCH_HEAP_TRACE
++/* Read the diagnostic realloc count with its associated metrics under the
++ * same lock used by allocation updates; heap snapshots are separate. */
++ros2_zephyr_allocation_metrics_t bench_allocator_domain(unsigned domain, size_t *reallocs)
++{
++  allocation_state_t *state = state_for_domain(domain);
++  k_spinlock_key_t key = k_spin_lock(&allocation_metrics_lock);
++  ros2_zephyr_allocation_metrics_t result = state->metrics;
++  *reallocs = bench_allocator_reallocs[domain];
++  k_spin_unlock(&allocation_metrics_lock, key);
++  return result;
++}
++#endif
++
+ static void report_allocation_failure(allocation_state_t *state, size_t requested)
+ {
+   const ros2_zephyr_allocation_metrics_t snapshot =
+       ros2_zephyr_allocation_metrics(state->domain);
+   const char *domain = state->domain == ROS2_ZEPHYR_ALLOCATION_MIDDLEWARE ? "middleware" : "ros";
+ 
+-  printf("ROS2_ZEPHYR_ALLOC_FAILURE domain=%s requested=%zu live=%zu high_water=%zu\n", domain,
++#ifdef CONFIG_BENCH_HEAP_TRACE
++  bench_allocator_failure(state->domain, requested);
++#endif
++  printk("ROS2_ZEPHYR_ALLOC_FAILURE domain=%s requested=%zu live=%zu high_water=%zu\n", domain,
+          requested, snapshot.live_bytes, snapshot.high_water_bytes);
+-#if defined(CONFIG_SYS_HEAP_RUNTIME_STATS) && defined(CONFIG_SYS_HEAP_ARRAY_SIZE)
++#if defined(CONFIG_SYS_HEAP_RUNTIME_STATS) && CONFIG_SYS_HEAP_ARRAY_SIZE > 0
+   struct sys_heap **heaps = NULL;
+   const int heap_count = sys_heap_array_get(&heaps);
+   for (int index = 0; index < heap_count; ++index) {
+     struct sys_memory_stats stats;
+     if (sys_heap_runtime_stats_get(heaps[index], &stats) == 0) {
+-      printf("ROS2_ZEPHYR_ALLOC_FAILURE_HEAP index=%d allocated=%zu free=%zu peak=%zu\n", index,
++      printk("ROS2_ZEPHYR_ALLOC_FAILURE_HEAP index=%d allocated=%zu free=%zu peak=%zu\n", index,
+              stats.allocated_bytes, stats.free_bytes, stats.max_allocated_bytes);
+     }
+   }
+@@ -226,6 +247,9 @@ void *ros2_zephyr_reallocate(void *pointer, size_t size, void *opaque_state)
+   }
+   k_spinlock_key_t key = k_spin_lock(&allocation_metrics_lock);
+   state->metrics.calls++;
++#ifdef CONFIG_BENCH_HEAP_TRACE
++  bench_allocator_reallocs[state->domain]++;
++#endif
+   state->metrics.live_bytes -= old_size;
+   state->metrics.live_bytes += size;
+   if (state->metrics.live_bytes > state->metrics.high_water_bytes) {
+diff --git a/rmw/cyclonedds_c/build_static_ros.sh b/rmw/cyclonedds_c/build_static_ros.sh
+index eb81025..0cb2ac2 100644
+--- a/rmw/cyclonedds_c/build_static_ros.sh
++++ b/rmw/cyclonedds_c/build_static_ros.sh
+@@ -55,6 +55,9 @@ host_idlc_library_directory="$(cd "${host_idlc_directory}/../lib" && pwd)"
+ export PATH="${host_idlc_directory}:${PATH}"
+ export LD_LIBRARY_PATH="${host_idlc_library_directory}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+ 
++read -r -a extra_packages <<< "${ROS2_ZEPHYR_EXTRA_PACKAGES:-}"
++type_packages=ros2_zephyr_test_msgs
++for package in "${extra_packages[@]}"; do type_packages+=";$package"; done
+ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --base-paths "${TARGET_SRC}" \
+   --build-base "${TARGET_BUILD}" \
+@@ -62,7 +65,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --merge-install \
+   --executor sequential \
+   --cmake-force-configure \
+-  --packages-up-to rclc ros2_zephyr_test_msgs rmw_cyclonedds_c \
++  --packages-up-to rclc ros2_zephyr_test_msgs rmw_cyclonedds_c "${extra_packages[@]}" \
+   --packages-skip-by-dep python_cmake_module \
+   --metas "${ROS2_ZEPHYR_MODULE_DIR}/colcon.meta" \
+   --cmake-args \
+@@ -81,7 +84,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   -DRMW_IMPLEMENTATION=rmw_cyclonedds_c \
+   -DRMW_IMPLEMENTATION_DISABLE_RUNTIME_SELECTION=ON \
+   -DRCL_LOGGING_IMPLEMENTATION=rcl_logging_noop \
+-  -DROSIDL_TYPESUPPORT_CYCLONEDDS_C_GENERATE_PACKAGES=ros2_zephyr_test_msgs \
++  -DROSIDL_TYPESUPPORT_CYCLONEDDS_C_GENERATE_PACKAGES="${type_packages}" \
+   -DRMW_CYCLONEDDS_C_DEFAULT_DOMAIN_ID="${ROS2_ZEPHYR_DOMAIN_ID}" \
+   -DRMW_CYCLONEDDS_C_GRAPH_MAX_NODES="${ROS2_ZEPHYR_GRAPH_MAX_LOCAL_NODES}" \
+   -DRMW_CYCLONEDDS_C_GRAPH_MAX_ENDPOINTS_PER_NODE="${ROS2_ZEPHYR_GRAPH_MAX_ENDPOINTS_PER_NODE}" \
+diff --git a/rmw/zenoh_pico/build_static_ros.sh b/rmw/zenoh_pico/build_static_ros.sh
+index 7ee5f66..c938628 100755
+--- a/rmw/zenoh_pico/build_static_ros.sh
++++ b/rmw/zenoh_pico/build_static_ros.sh
+@@ -45,6 +45,7 @@ for ignored_package in \
+   [[ ! -d "${ignored_package}" ]] || touch "${ignored_package}/COLCON_IGNORE"
+ done
+ 
++read -r -a extra_packages <<< "${ROS2_ZEPHYR_EXTRA_PACKAGES:-}"
+ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --base-paths "${TARGET_SRC}" \
+   --build-base "${TARGET_BUILD}" \
+@@ -52,7 +53,7 @@ colcon --log-base "${ROS2_ZEPHYR_WORK_ROOT}/log" build \
+   --merge-install \
+   --executor sequential \
+   --cmake-force-configure \
+-  --packages-up-to rclc ros2_zephyr_test_msgs rmw_zenoh_pico \
++  --packages-up-to rclc ros2_zephyr_test_msgs rmw_zenoh_pico "${extra_packages[@]}" \
+   --packages-skip-by-dep python_cmake_module \
+   --metas "${ROS2_ZEPHYR_MODULE_DIR}/colcon.meta" \
+   --cmake-args \
+diff --git a/tools/verify_resources.py b/tools/verify_resources.py
+index 5548cba..ec9a1ba 100755
+--- a/tools/verify_resources.py
++++ b/tools/verify_resources.py
+@@ -535,7 +535,21 @@ def measure_linked(build_dir: Path) -> dict[str, object]:
+     else:
+         flash_bytes = sum(section.size for section in sections if section.occupies_flash)
+         flash_source = "ELF allocated file-backed sections"
+-    if "dram0_0_seg" in regions:
++    if config.get("CONFIG_SOC_ESP32C6_HPCORE") == "y" and "sram0_0_seg" in regions:
++        # C6 aliases flash into writable-looking ELF sections. Count physical
++        # SRAM spans (including holes), not flags across address aliases.
++        ram_bytes = 0
++        for name in ("sram0_0_seg", "lp_ram_seg"):
++            region = regions.get(name)
++            if region is None:
++                continue
++            origin = region["origin"]
++            end = max((section.address + section.size for section in sections
++                       if section.alloc and origin <= section.address < origin + region["length"]),
++                      default=origin)
++            ram_bytes += end - origin
++        ram_source = "C6 physical SRAM spans including alignment holes"
++    elif "dram0_0_seg" in regions:
+         ram_bytes = region_usage(sections, regions["dram0_0_seg"])
+         ram_source = "map region dram0_0_seg"
+     else:
+@@ -545,7 +559,11 @@ def measure_linked(build_dir: Path) -> dict[str, object]:
+     libc_heap = None
+     libc_heap_source = "linker symbol"
+     match = re.search(r"0x([0-9a-fA-F]+)\s+_libc_heap_size\s*=", map_text)
+-    if match:
++    configured_libc_heap = integer_config(config, "CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE")
++    if configured_libc_heap is not None and configured_libc_heap >= 0:
++        libc_heap = configured_libc_heap
++        libc_heap_source = "CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE"
++    elif match:
+         libc_heap = int(match.group(1), 16)
+     else:
+         configured_libc_heap = integer_config(
+@@ -623,13 +641,14 @@ def build_postlink_report(
+                 "declared flash budget must fit the linked target region",
+             )
+         )
+-    if "dram0_0_seg" in regions:
++    ram_region = regions.get("sram0_0_seg") or regions.get("dram0_0_seg")
++    if ram_region is not None:
+         checks.append(
+             make_check(
+                 "ram_budget_within_target_region",
+                 "E_RESOURCE_TARGET_CAPACITY",
+                 budgets["ram_bytes"],
+-                regions["dram0_0_seg"]["length"],
++                ram_region["length"],
+                 "declared RAM budget must fit the linked target region",
+             )
+         )

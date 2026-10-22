@@ -1,0 +1,540 @@
+{
+  "status": "QUALIFIED_EXERCISED_LIFECYCLE",
+  "profile": "A4-fixed-trace",
+  "directory": "results/A4-fixed-lifecycle",
+  "image_sha256": "7e322a18e89961b4d23e3411882216b202cdae08679479e2996cc392895f2347",
+  "admission": {
+    "status": "ADMITTED_FOR_QUALIFICATION",
+    "elf_sha256": "fd903bfb5de7dda507ce08e22a2fea7b5da4015b91c75b1a1f02f8c4153a8fe6",
+    "image_sha256": "7e322a18e89961b4d23e3411882216b202cdae08679479e2996cc392895f2347",
+    "ram_committed_bytes": 433424,
+    "application_reserve_bytes": 16384,
+    "ram_contract_bytes": 450000,
+    "image_bytes": 1158512,
+    "tls_template_bytes": 2576,
+    "stack_checks": [
+      {
+        "thread": "main",
+        "backing_bytes": 11648,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8704,
+        "margin_bytes": 256,
+        "required_bytes": 11642,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:z_main_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "idle",
+        "backing_bytes": 3456,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 512,
+        "margin_bytes": 256,
+        "required_bytes": 3450,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:z_idle_stacks",
+        "status": "PASS"
+      },
+      {
+        "thread": "system workqueue",
+        "backing_bytes": 6016,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 3072,
+        "margin_bytes": 256,
+        "required_bytes": 6010,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:sys_work_q_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "logger",
+        "backing_bytes": 3968,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 1024,
+        "margin_bytes": 256,
+        "required_bytes": 3962,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:logging_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "network management",
+        "backing_bytes": 4352,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 1408,
+        "margin_bytes": 256,
+        "required_bytes": 4346,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:mgmt_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "network RX",
+        "backing_bytes": 4352,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 1408,
+        "margin_bytes": 256,
+        "required_bytes": 4346,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:rx_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "TCP workqueue",
+        "backing_bytes": 4352,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 1408,
+        "margin_bytes": 256,
+        "required_bytes": 4346,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:work_q_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "ESP timer",
+        "backing_bytes": 6016,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 3072,
+        "margin_bytes": 256,
+        "required_bytes": 6010,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF:timer_task_stack",
+        "status": "PASS"
+      },
+      {
+        "thread": "ISR (no TLS)",
+        "backing_bytes": 2048,
+        "tls_upper_bytes": 0,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 1536,
+        "margin_bytes": 256,
+        "required_bytes": 1891,
+        "remaining_after_budget_bytes": 157,
+        "source": "ELF:z_interrupt_stacks",
+        "status": "PASS"
+      },
+      {
+        "thread": "vendor Wi-Fi minimum (A explicit provider)",
+        "backing_bytes": 6016,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 3072,
+        "margin_bytes": 256,
+        "required_bytes": 6010,
+        "remaining_after_budget_bytes": 6,
+        "source": "A vendor_stack.c and linked pp_create_task call",
+        "status": "PASS"
+      },
+      {
+        "thread": "Cyclone reserved slot 0",
+        "backing_bytes": 11136,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8192,
+        "margin_bytes": 256,
+        "required_bytes": 11130,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
+        "status": "PASS"
+      },
+      {
+        "thread": "Cyclone reserved slot 1",
+        "backing_bytes": 11136,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8192,
+        "margin_bytes": 256,
+        "required_bytes": 11130,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
+        "status": "PASS"
+      },
+      {
+        "thread": "Cyclone reserved slot 2",
+        "backing_bytes": 11136,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8192,
+        "margin_bytes": 256,
+        "required_bytes": 11130,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
+        "status": "PASS"
+      },
+      {
+        "thread": "Cyclone reserved slot 3",
+        "backing_bytes": 11136,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8192,
+        "margin_bytes": 256,
+        "required_bytes": 11130,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
+        "status": "PASS"
+      },
+      {
+        "thread": "Cyclone reserved slot 4",
+        "backing_bytes": 11136,
+        "tls_upper_bytes": 2583,
+        "other_upper_bytes": 99,
+        "execution_budget_bytes": 8192,
+        "margin_bytes": 256,
+        "required_bytes": 11130,
+        "remaining_after_budget_bytes": 6,
+        "source": "ELF zephyr_stacks / configured count; DDSRT pthread_attr_setstack",
+        "status": "PASS"
+      }
+    ],
+    "linked_thread_creation_callers": [
+      "bg_thread_main",
+      "ddsrt_thread_create",
+      "enable_logger",
+      "esp_timer_init",
+      "k_sys_work_q_init",
+      "k_work_queue_start",
+      "net_mgmt_event_init",
+      "net_tc_rx_init",
+      "net_tcp_init",
+      "pthread_create",
+      "task_create_pinned_to_core_wrapper",
+      "task_create_wrapper",
+      "z_cstart",
+      "z_impl_k_thread_create",
+      "z_init_cpu"
+    ],
+    "unreviewed_stack_symbols": [],
+    "dynamic_stack_pool_count": 0,
+    "posix_thread_control_pool_bytes": 2880,
+    "vendor_dynamic_stack_from_already_counted_system_heap": true,
+    "failures": [],
+    "observed_margins_required": true,
+    "note": "Preflash qualification admission only. 256-byte common margin policy; per-thread execution budgets differ. Vendor dynamic allocation is inside the counted heap, never added twice. Dead POSIX create paths must be absent or reviewed. ISR has no TLS. Watermarks do not prove worst-case safety.",
+    "main_error_path_execution_budget_bytes": 8704
+  },
+  "fresh_boots": 3,
+  "peer_returns_first_boot": 10,
+  "successful_echoes": 1400,
+  "abrupt_loss_proxy_removal_and_gc": true,
+  "minimum_observed_unused_bytes": 568,
+  "first_boot_xmsg_cache_counts": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "first_boot_peer_absent_heap_bytes": [
+    74168,
+    74524,
+    74524,
+    74524,
+    74296,
+    74296,
+    74296,
+    74296,
+    74296,
+    74296,
+    74296
+  ],
+  "ownership_snapshots": [
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3
+      },
+      "cache_payload": 3204,
+      "heap_allocated": 74168,
+      "largest_free": 15564,
+      "heap_blocks": 384
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74524,
+      "largest_free": 16628,
+      "heap_blocks": 385
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74524,
+      "largest_free": 10660,
+      "heap_blocks": 385
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74524,
+      "largest_free": 10660,
+      "heap_blocks": 385
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 16628,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74296,
+      "largest_free": 10660,
+      "heap_blocks": 382
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 7,
+        "serdata": 3
+      },
+      "cache_payload": 2628,
+      "heap_allocated": 73544,
+      "largest_free": 16284,
+      "heap_blocks": 380
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3
+      },
+      "cache_payload": 3204,
+      "heap_allocated": 74168,
+      "largest_free": 15588,
+      "heap_blocks": 384
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3
+      },
+      "cache_payload": 3204,
+      "heap_allocated": 74168,
+      "largest_free": 15588,
+      "heap_blocks": 384
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3
+      },
+      "cache_payload": 3204,
+      "heap_allocated": 92872,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93228,
+      "largest_free": 15316,
+      "heap_blocks": 539
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93228,
+      "largest_free": 15316,
+      "heap_blocks": 539
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93136,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93136,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93136,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93136,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=14 gc_drained=0",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 93136,
+      "largest_free": 15316,
+      "heap_blocks": 538
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 9,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 3300,
+      "heap_allocated": 74524,
+      "largest_free": 15732,
+      "heap_blocks": 385
+    },
+    {
+      "state": "proxies=0 gc_drained=1",
+      "cached_objects": {
+        "xmsg": 12,
+        "serdata": 3,
+        "whc": 1
+      },
+      "cache_payload": 4164,
+      "heap_allocated": 75460,
+      "largest_free": 11612,
+      "heap_blocks": 391
+    }
+  ],
+  "scope": "Finite exercised-path qualification; not proof of worst-case resource bounds or comparative deployment readiness."
+}

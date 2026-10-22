@@ -1,0 +1,10 @@
+/* Configure/link probe only; this is not the ROS benchmark adapter. */
+#include <zephyr/kernel.h>
+#include <rclc/rclc.h>
+#include "wifi.h"
+int main(void)
+{
+  int rc = bench_wifi_connect();
+  printk("BENCH_NANO_PLATFORM_PROBE wifi=%d\n", rc);
+  return rc;
+}

@@ -1,0 +1,1 @@
+PASS: cross-thread reuse; 800000 concurrent operations; 32/32 conserved; full and partial magazines 600/600

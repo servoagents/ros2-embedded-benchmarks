@@ -1,0 +1,64 @@
+{
+  "parents": {
+    "config/sources.lock.json": "5fada7cf26fffa455eebbbefc94e7daf647e9e0b27fe6977c46f12e8cb49e4ee",
+    "config/a-recovery.lock.json": "885d2174de276638742780c94b57df75c8d495b89148f98950b8b81a1e15a1ff",
+    "results/pilot-freeze.json": "f07fc7faeea0b84a267b5b60abb9c1fa505d388763092c6494686dc428a902c7"
+  },
+  "repos": {
+    "ros2_zephyr": {
+      "url": "https://github.com/servoagents/ros2_zephyr.git",
+      "checkout": "deps/ros2_zephyr_lifecycle",
+      "commit": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
+      "patch": "patches/lifecycle/ros2_zephyr-complete.patch",
+      "patch_sha256": "c5dc9d29c495071f817796ac152a681898cef04bc5c306147ee154f7400a42a7"
+    },
+    "cyclonedds": {
+      "url": "https://github.com/eclipse-cyclonedds/cyclonedds.git",
+      "checkout": "deps/cyclonedds_lifecycle",
+      "commit": "2f0d07d241f62f7121749b46721049e4dea5c58b",
+      "patch": "patches/lifecycle/cyclonedds-complete.patch",
+      "patch_sha256": "609f0e8f13a21eefceba49b524a7b5df07b18abe1f125d77ff2f8848a650f0a9"
+    },
+    "rmw_cyclonedds": {
+      "url": "https://github.com/servoagents/rmw_cyclonedds_c.git",
+      "checkout": "deps/rmw_cyclonedds_lifecycle",
+      "commit": "039e85860dc6032d51bd25dc552e5bdbbb0e686a",
+      "patch": "patches/lifecycle/rmw_cyclonedds-complete.patch",
+      "patch_sha256": "0928d94331422d7e3cad1a65feeb6dd0efe0b51a73560d1aeb0cd4632d409ed9"
+    }
+  },
+  "files": {
+    "firmware/ros2_zephyr_lifecycle/CMakeLists.txt": "52ca16d77c0bbc9b63d652a17cf6955deb7dc5e94e394c2e819a5b877accd9a9",
+    "firmware/ros2_zephyr_lifecycle/Kconfig": "d75c58a5ee75b34f5327cc81bb50b5656f99b6f1198cb9068f2bc18fc63cde54",
+    "firmware/ros2_zephyr_lifecycle/a3-native.conf": "aea05e1c54833c6e2d6cf74c218697e0e90e9190a92e24291a39dd7f6c73d290",
+    "firmware/ros2_zephyr_lifecycle/deployment.json": "b35916823921353c8f576c62c3a72d5bdd50bd8ed9dfe0747e84b495b74c6432",
+    "firmware/ros2_zephyr_lifecycle/log512.conf": "fd477e5c42f93a51f5262bfed2fd7f386b0fc745a85d42e7a9c930729d830d65",
+    "firmware/ros2_zephyr_lifecycle/prj.conf": "f88b6727488e4d4282fbb49ed87aafd1bd642b2c348f99b1712991329923a0d7",
+    "firmware/ros2_zephyr_lifecycle/src/heap_trace.c": "b548f4648bd2e0263b75119f21c7e3788b86236544e47bcc1a3af45b1987ea29",
+    "firmware/ros2_zephyr_lifecycle/src/main.c": "4df714439c08c7e2e18e312e17abe7d40dc31cae01c5f4e72fbc619e14739b4d",
+    "firmware/ros2_zephyr_lifecycle/src/vendor_stack.c": "2b2774b674a8a0aa46ee3ab002d9b983183b762484290e375c8290ce2008242b",
+    "firmware/ros2_zephyr_lifecycle/stacks.conf": "2f50f5cff445136362b4bfb45fb90d885fa973d55ce277031c29b60fdb5d2799",
+    "firmware/ros2_zephyr_lifecycle/trace.conf": "7119c16955e1ee97f016d8b29cd882677f6eb6a4848124538418e4b907f23942",
+    "patches/lifecycle/reuse-partial-magazines.patch": "468bd8ae0220f9bd8c2b5bcf9da27cb9ee07bcc5bec36d4d9bc5811f86379ea1",
+    "scripts/analyze_lifecycle.py": "13993c4a8856db8b892f61bb593763c049d72d5c2de38795d8d8c4cbd0a129ad",
+    "scripts/build_a_lifecycle.sh": "3dde163a9ba0d8af2ec820ad4787ce55b195dfc867a689a6531522b684c16864",
+    "scripts/build_lifecycle_host.sh": "dad4f22827ded7bd21af22dbe9aa80aeff8331a5ae2d212cd9f7a5611f37e183",
+    "scripts/exercise_a_lifecycle.py": "70333ea72ff77e8a41a6efd42aab16a08db6dd519d2aa52261c8dfebc75d4a25",
+    "scripts/freeze_lifecycle_pilot.py": "f86d6efbadf48d898f3a5fdfb7d9f0e298460a4bc692759845696d8230cce631",
+    "scripts/lifecycle_peer.py": "3f4c5c5f9fc12b6b1c0e4e1cc6bcac25c196249699f6271cd4cfa4aa05aa8a14",
+    "scripts/qualify_lifecycle_result.py": "30e7ee8d105ff61fd76b74a7805b8b73da430a830665351e32d05b3b13d1c9d9",
+    "scripts/verify_lifecycle_sources.py": "dc56d4b1933ccc2c8954f8858965bd8fa7fdab2265d25ed12d8ad12be4a182f2",
+    "tests/lifecycle/CMakeLists.txt": "0ef7d3c7b5704c6df1153a3e3a24d8b84f9c24fdbd79d4a5fe1f6990916db0b7",
+    "tests/lifecycle/freelist_regression.c": "4174e6bb8abc83a7a7070aeba72da8c2676f569bd823aa03d80d4ed0e3e73e7f",
+    "tests/lifecycle/generated/Ping64_.c": "879821d2bb40ce5629af987745ea25163a0f7a7f0a66e0a728fb0d74fb8a773c",
+    "tests/lifecycle/generated/Ping64_.h": "a65c9eb4b46610faa08074911d965144e6bd867bc08b3a61f590321b26594fb7",
+    "tests/lifecycle/generated/UInt32_.c": "bb693506ee53dde376d2b0b99a42b60cd71553c54dffaf43672d8b43021916cb",
+    "tests/lifecycle/generated/UInt32_.h": "9d768c47e566c8faf96a907179e08433df047a0b5ed3d142f0d59d51957f3b70",
+    "tests/lifecycle/generated/bench_interfaces/msg/Ping64_.h": "a65c9eb4b46610faa08074911d965144e6bd867bc08b3a61f590321b26594fb7",
+    "tests/lifecycle/generated/bench_interfaces/msg/detail/ping64__rosidl_typesupport_cyclonedds_c.h": "6677c524910ff26e727fe3e27b25be40e2634cdc53dba02a268da36c06f54734",
+    "tests/lifecycle/generated/bench_interfaces/msg/detail/ping64__type_support_c.c": "b264a5378b79658cba76790fa6018bd48904894fa614b46c5a7773ddcf950df9",
+    "tests/lifecycle/main.c": "9dbba3fcc9647c1a83a15632065da97f2f11304416a2bae62533fd4709a0122f",
+    "scripts/run_lifecycle_host.py": "4214d3eafba644e41cb192c70a9dec710a8dafdcc63b951909377df973e99015",
+    "scripts/admit_lifecycle.py": "f1a96dc6572295f2f1829e7078ec486188d55b32eff104e3d3a7036088a996d3"
+  }
+}

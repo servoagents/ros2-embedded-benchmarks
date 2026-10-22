@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Close correctness and observed-margin gates for one exact firmware image."""
+import argparse,hashlib,json,re
+from pathlib import Path
+from admit import admit
+from summarize import summarize
+root=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser();p.add_argument('candidate',choices=['A','B','C']);p.add_argument('build');p.add_argument('run');p.add_argument('serial');a=p.parse_args()
+d=admit(a.build)
+if d['status']!='ADMITTED_FOR_QUALIFICATION':raise SystemExit(d['failures'])
+s=summarize(a.run);m=s['phases']['measure']
+if not s['run']['complete'] or m['attempted']!=100 or m['received']!=100 or m['events'] or s['unexpected_events']:raise SystemExit('Typed correctness gate failed')
+log=Path(a.serial).read_text(errors='replace');reports={}
+for phase,body in re.findall(r'BENCH_STACK_BEGIN phase=(\S+).*?\n(.*?)BENCH_STACK_END phase=\1',log,re.S):
+ rows=re.findall(r'BENCH_STACK name=(\S+) size=(\d+) delta=(\d+) unused=(\d+) rc=(-?\d+)',body)
+ if any(int(rc)!=0 or int(unused)<256 for _,size,delta,unused,rc in rows):raise SystemExit('Observed margin below policy: '+phase)
+ expected=10 if a.candidate=='B' else (13 if a.candidate=='C' and phase!='shutdown' else (15 if a.candidate=='A' and phase in {'startup','post-traffic','error-path','before-shutdown'} else None))
+ if not rows or (expected and len(rows)!=expected):raise SystemExit('Incomplete runtime stack coverage: '+phase)
+ common={'rx_q[0]','net_mgmt','tcp_work','wifi','sysworkq','esp_timer','logging','idle','main','ISR0'}
+ if not common<={r[0] for r in rows}:raise SystemExit('Missing system/vendor thread coverage: '+phase)
+ reports[phase]=[dict(name=n,size=int(sz),delta=int(delta),unused=int(unused)) for n,sz,delta,unused,rc in rows]
+if not {'startup','post-traffic','shutdown'}<=reports.keys():raise SystemExit('Missing lifecycle stack phases')
+if a.candidate=='A' and 'error-path' not in reports:raise SystemExit('Missing explicit diagnostic error path')
+if a.candidate=='B' and 'BENCH_AGENT_CHECK rc=1 expected_disconnected=1' not in log:raise SystemExit('Missing controlled Agent loss')
+marker={'A':'ROS2Z','B':'MICROROS','C':'NANO'}[a.candidate]
+if f'BENCH_{marker}_STOPPED' not in log:raise SystemExit('Cleanup did not complete')
+f=root/'results/qualification.json';qualified=json.loads(f.read_text()) if f.exists() else {}
+image=Path(a.build)/'zephyr/zephyr.bin'
+qualified[a.candidate]={'image':str(image),'image_sha256':hashlib.sha256(image.read_bytes()).hexdigest(),
+ 'host_executable_sha256':hashlib.sha256((root/'build/install64/bench_peer/lib/bench_peer/bench_peer').read_bytes()).hexdigest(),
+ 'campaign_sha256':hashlib.sha256((root/'config/campaign.json').read_bytes()).hexdigest(),
+ 'admission':d,'run':a.run,'serial':a.serial,'stack_reports':reports,'minimum_observed_unused_bytes':min(r['unused'] for rows in reports.values() for r in rows),
+ 'scope':'100-attempt functionality and finite exercised-path margins, not worst-case safety or comparative performance'}
+f.write_text(json.dumps(qualified,indent=2)+'\n')
+print(a.candidate,'QUALIFIED',qualified[a.candidate]['minimum_observed_unused_bytes'],'minimum unused bytes')

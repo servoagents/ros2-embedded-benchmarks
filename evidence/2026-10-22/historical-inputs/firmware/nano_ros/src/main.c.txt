@@ -1,0 +1,56 @@
+#include <zephyr/kernel.h>
+#include <rclc/rclc.h>
+#include <rclc/executor.h>
+#include "bench_interfaces.h"
+#include "wifi.h"
+#include "diagnostics.h"
+static rclc_support_t support;
+static rcl_node_t node;
+static rcl_publisher_t publisher;
+static rcl_subscription_t subscription;
+static rclc_executor_t executor;
+static bench_interfaces__msg__Ping64 message;
+static uint32_t errors;
+static void echo(const void *msg, void *context)
+{
+    (void)context;
+    if (rcl_publish(&publisher, msg, NULL) != RCL_RET_OK) errors++;
+}
+#define CHECK(call) do { int rc_=(call); if(rc_) { printk("BENCH_NANO_FAIL line=%d rc=%d\n",__LINE__,rc_); return rc_; } } while(0)
+int main(void)
+{
+    CHECK(bench_wifi_connect());
+    CHECK(rclc_support_init_with_locator(&support, BENCH_ROUTER, 73));
+    CHECK(rclc_node_init_default(&node, "bench_mcu", "/", &support));
+    rclc_qos_t qos = RCLC_QOS_SENSOR_DATA;
+    qos.history = RCLC_QOS_HISTORY_KEEP_LAST;
+    qos.depth = 1;
+    qos.reliability = RCLC_QOS_RELIABILITY_BEST_EFFORT;
+    qos.durability = RCLC_QOS_DURABILITY_VOLATILE;
+    CHECK(rclc_publisher_init_with_qos(&publisher,&node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(bench_interfaces,msg,Ping64),"/bench/pong",&qos));
+    CHECK(rclc_subscription_init_with_qos(&subscription,&node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(bench_interfaces,msg,Ping64),"/bench/ping",&qos));
+    CHECK(rclc_executor_init(&executor,&support.context,1,NULL));
+    CHECK(rclc_executor_add_subscription_with_context(&executor,&subscription,
+        &message,echo,NULL,ON_NEW_DATA));
+    bench_stack_report("startup");
+    printk("BENCH_NANO_READY bytes=64 domain=73 depth=1\n");
+    for (;;) {
+        rcl_ret_t rc = rclc_executor_spin_some(&executor,500000000ULL);
+        if (rc != RCL_RET_OK && rc != RCL_RET_TIMEOUT) CHECK(rc);
+        int cmd = bench_command();
+        if (cmd == 's') bench_stack_report("post-traffic");
+        if (cmd == 'q') {
+            CHECK(rclc_executor_fini(&executor));
+            CHECK(rcl_subscription_fini(&subscription,&node));
+            CHECK(rcl_publisher_fini(&publisher,&node));
+            CHECK(rcl_node_fini(&node));
+            CHECK(rclc_support_fini(&support));
+            bench_stack_report("shutdown");
+            printk("BENCH_NANO_STOPPED\n");
+            return 0;
+        }
+        if(errors) { printk("BENCH_NANO_FAIL publish=%u\n",errors);return -1; }
+    }
+}

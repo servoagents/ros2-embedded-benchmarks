@@ -1,0 +1,5 @@
+mainmenu "A recovery"
+source "Kconfig.zephyr"
+config BENCH_HEAP_TRACE
+    bool "Bounded qualification-only heap snapshots"
+    default n

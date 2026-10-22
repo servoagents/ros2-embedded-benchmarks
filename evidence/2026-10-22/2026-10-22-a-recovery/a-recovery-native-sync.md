@@ -1,0 +1,11 @@
+# Conditional A3 native synchronization audit
+
+A2 passed initial typed exchanges but failed its 15-second lifecycle test. A3 reuses only native synchronization from existing local Cyclone commit `31e9ea8a255092eab29cea6d3ee6505410c903a5`; pinned base, POSIX thread creation, five worker slots, rcutils, 512-byte logging and the measured stack budgets remain unchanged. Separate checkout: `deps/cyclonedds_a3`.
+
+A2's linked disassembly shows DDSRT as the only caller of POSIX mutex/cond/rwlock APIs. A3-layout's linked disassembly leaves only `thread_init -> pthread_once`. Source inspection shows that `pthread_once` uses the pthread pool semaphore, not those mutex/cond pools. The POSIX thread-control pool remains 2,880 bytes. No native thread port is included.
+
+A3-layout preserves the A2 stack and heap settings and full POSIX pool sizes. It measures 433,392 physical bytes versus A2 trace's 433,136: **+256 bytes**, despite the now-unused rwlock pool disappearing. Native synchronization embeds larger objects in Cyclone allocations, so static pool savings are not a promise of net runtime headroom.
+
+The otherwise unused POSIX mutex and condition pools remain linked through Zephyr's startup initializers. Their full extents are 5,120 and 1,152 bytes (256 × 20 and 96 × 12). Reducing each to its upstream default of five recovers 5,020 + 1,092 = 6,112 bytes. Five rwlock slots remain configured; no linked pool exists without users. A3-native-sync-trace transfers 5,632 bytes into libc, taking it from 114,176 to 119,808 (117 KiB), leaving the remaining savings for layout headroom. Kernel heap, all thread counts and stack budgets stay unchanged.
+
+The eleven existing native-sync tests are rebuilt for the pinned C6: mutex trylock/reinit, condition signal/no stored token, wall/monotonic/elapsed deadlines, parallel readers, once publication, broadcast, contended timeout mutex ownership, large/infinite deadlines, writer progress. All eleven tests passed on this C6 (`results/A3-sync-regression-serial.log`). A3-native-sync-trace measures 432,912 committed bytes (449,296 with the reserve). It still failed repeated host lifecycle allocation; the final diagnostic revision also exposed an 88-byte main error-path margin. No qualification or pilot is implied by the passing synchronization regression.

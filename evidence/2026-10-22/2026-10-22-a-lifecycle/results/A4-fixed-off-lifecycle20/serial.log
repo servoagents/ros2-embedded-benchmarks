@@ -1,0 +1,2102 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0xeacc
+load:0x4080eae0,len:0x7414
+SHA-256 comparison failed:
+Calculated: 894e182a66905c158547ac2f00767aa7e01137bfb72576b207744a5e46082561
+Expected: 00000000e0a00000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x408038c2
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Oct 22 2026 17:20:42
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=0eacch ( 60108)
+I (boot): DRAM	: lma=0000eaf4h vma=4080eae0h size=07414h ( 29716)
+I (boot): IROM	: lma=00020000h vma=42800000h size=2a844h (174148)
+I (boot): IROM	: lma=00050000h vma=42000000h size=cacb0h (830640)
+I (boot): libc heap size 74 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+*** Booting Zephyr OS build e91e655557e6 ***
+[00:00:00.006,000] [1;31m<err> fs: mount point not found!![0m
+BENCH_WIFI_READY ip=192.168.0.99 power_save=disabled status_rc=0 rssi=-40 channel=7
+BENCH_STACK_BEGIN phase=before-discovery count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=6920 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-discovery
+[00:00:40.237,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:40.242,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:40.261,000] [1;31m<err> os: tid 0x40861f48 is in use![0m
+[00:00:40.261,000] [1;31m<err> os: tid 0x408620b0 is in use![0m
+[00:00:40.261,000] [1;31m<err> os: tid 0x40862218 is in use![0m
+[00:00:40.261,000] [1;31m<err> os: tid 0x40862380 is in use![0m
+[00:00:40.262,000] [1;31m<err> os: tid 0x408624e8 is in use![0m
+BENCH_STACK_BEGIN phase=startup count=14
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=startup
+BENCH_ROS2Z_READY bytes=64 domain=73 depth=1
+[00:00:41.929,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:41.929,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:41.930,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:41.931,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5364 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=6 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=7 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:00:54.134,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:54.135,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:54.135,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:54.136,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:54.136,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:00.070,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.071,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.072,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.073,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.074,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.074,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.077,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.078,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.078,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.079,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.080,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.081,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.081,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.081,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.257,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.258,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.259,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:00.259,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:06.294,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:06.294,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:06.295,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:06.297,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:06.399,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:12.280,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.281,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.282,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.282,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.284,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.284,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.285,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.285,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.287,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.287,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.289,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.289,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.290,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.292,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.293,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.378,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.379,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.380,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.381,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.381,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.383,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.383,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.384,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.384,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.385,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.386,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.387,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.387,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.389,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:12.389,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:18.484,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.584,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.584,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.585,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.585,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.586,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:18.588,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:24.394,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.395,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.396,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.397,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.397,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.398,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.488,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.489,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.489,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.490,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.491,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.491,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.492,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.494,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.495,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.495,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.497,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.497,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.498,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:24.499,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:30.246,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.247,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.247,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.250,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.250,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.251,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.251,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.253,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.253,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.254,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.254,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.255,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.256,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.256,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.258,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.348,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.349,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.349,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.350,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.350,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.351,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.352,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.353,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.353,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.354,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.355,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.355,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.356,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:30.356,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:36.340,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.340,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.341,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.342,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.342,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.343,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.344,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.344,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.345,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.346,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.346,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.347,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.347,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:36.349,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:42.125,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:42.126,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:42.127,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:42.127,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:42.220,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:42.221,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4280 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:48.132,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:48.139,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:54.185,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.186,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.186,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.187,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.187,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.189,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.190,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.190,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.191,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.191,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.279,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.286,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.286,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.287,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.288,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.288,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.289,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.289,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.290,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.291,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.292,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.293,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.294,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.295,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:54.295,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:06.344,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:06.470,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:06.471,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:12.370,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.370,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.371,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.371,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.372,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.372,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.373,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.373,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.374,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.375,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.375,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.376,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.377,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.377,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.379,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.469,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.470,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.470,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.471,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.472,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.473,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.473,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.474,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.474,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:12.475,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:24.474,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:24.475,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:30.516,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:30.517,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:30.517,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:30.518,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:30.518,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:30.519,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x408360f8 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:36.541,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.541,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.542,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.543,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.544,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.545,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.545,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.547,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.547,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.548,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.548,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.550,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.550,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.551,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:36.551,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:02:42.452,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.452,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.453,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.454,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.454,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.455,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.456,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.456,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.457,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.459,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.460,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:02:42.460,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3096 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=12 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835f28 bytes=120 child=0x408454a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408440d8 bytes=120 child=0x40842768 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843fb8 bytes=120 child=0x408425e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835698 bytes=120 child=0x40835728 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40844048 bytes=120 child=0x408426a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40835548 bytes=120 child=0x408355d8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40845a68 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834888 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_ROS2Z_ERROR_PROBE rejected=1 message=publisher pointer is invalid, at ${LAB_WORKSPACE}/benchmarks/benchmark-c6-v1/build/A4-fixed/modules/ros2_zephyr/ros2-zephyr/ros/src/micro_ros-rcl/rcl/src/rcl/publisher.c:444
+BENCH_STACK_BEGIN phase=error-path count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3096 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=error-path
+BENCH_STACK_BEGIN phase=before-shutdown count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3096 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-shutdown
+BENCH_STACK_BEGIN phase=shutdown count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3096 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=552 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=shutdown
+BENCH_ROS2Z_STOPPED
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0xeacc
+load:0x4080eae0,len:0x7414
+SHA-256 comparison failed:
+Calculated: 894e182a66905c158547ac2f00767aa7e01137bfb72576b207744a5e46082561
+Expected: 00000000e0a00000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x408038c2
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Oct 22 2026 17:20:42
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=0eacch ( 60108)
+I (boot): DRAM	: lma=0000eaf4h vma=4080eae0h size=07414h ( 29716)
+I (boot): IROM	: lma=00020000h vma=42800000h size=2a844h (174148)
+I (boot): IROM	: lma=00050000h vma=42000000h size=cacb0h (830640)
+I (boot): libc heap size 74 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+*** Booting Zephyr OS build e91e655557e6 ***
+[00:00:00.006,000] [1;31m<err> fs: mount point not found!![0m
+BENCH_WIFI_READY ip=192.168.0.99 power_save=disabled status_rc=0 rssi=-38 channel=7
+BENCH_STACK_BEGIN phase=before-discovery count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=6920 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-discovery
+[00:00:44.238,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:44.243,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:44.262,000] [1;31m<err> os: tid 0x40861f48 is in use![0m
+[00:00:44.262,000] [1;31m<err> os: tid 0x408620b0 is in use![0m
+[00:00:44.262,000] [1;31m<err> os: tid 0x40862218 is in use![0m
+[00:00:44.262,000] [1;31m<err> os: tid 0x40862380 is in use![0m
+[00:00:44.263,000] [1;31m<err> os: tid 0x408624e8 is in use![0m
+BENCH_STACK_BEGIN phase=startup count=14
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=startup
+BENCH_ROS2Z_READY bytes=64 domain=73 depth=1
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4264 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5364 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408469e8 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40846898 bytes=120 child=0x40845c98 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x408349b8 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b88 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083f818 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_STACK_BEGIN phase=before-shutdown count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4264 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5364 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-shutdown
+BENCH_STACK_BEGIN phase=shutdown count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=shutdown
+BENCH_ROS2Z_STOPPED
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0xeacc
+load:0x4080eae0,len:0x7414
+SHA-256 comparison failed:
+Calculated: 894e182a66905c158547ac2f00767aa7e01137bfb72576b207744a5e46082561
+Expected: 00000000e0a00000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x408038c2
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Oct 22 2026 17:20:42
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=0eacch ( 60108)
+I (boot): DRAM	: lma=0000eaf4h vma=4080eae0h size=07414h ( 29716)
+I (boot): IROM	: lma=00020000h vma=42800000h size=2a844h (174148)
+I (boot): IROM	: lma=00050000h vma=42000000h size=cacb0h (830640)
+I (boot): libc heap size 74 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+*** Booting Zephyr OS build e91e655557e6 ***
+[00:00:00.006,000] [1;31m<err> fs: mount point not found!![0m
+BENCH_WIFI_READY ip=192.168.0.99 power_save=disabled status_rc=0 rssi=-35 channel=7
+BENCH_STACK_BEGIN phase=before-discovery count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=6920 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-discovery
+[00:00:43.238,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:43.243,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:43.262,000] [1;31m<err> os: tid 0x40861f48 is in use![0m
+[00:00:43.262,000] [1;31m<err> os: tid 0x408620b0 is in use![0m
+[00:00:43.262,000] [1;31m<err> os: tid 0x40862218 is in use![0m
+[00:00:43.262,000] [1;31m<err> os: tid 0x40862380 is in use![0m
+[00:00:43.263,000] [1;31m<err> os: tid 0x408624e8 is in use![0m
+BENCH_STACK_BEGIN phase=startup count=14
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=616 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=startup
+BENCH_ROS2Z_READY bytes=64 domain=73 depth=1
+[00:00:45.046,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.046,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.048,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.048,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.049,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.052,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.053,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.138,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.140,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.140,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.141,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.141,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.142,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.143,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.146,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:45.147,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5364 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=0 max=8192
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:00:51.140,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:00:51.141,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_PROXY kind=1 guid=011060fe:ac367a82:4e33ca9d:000001c1
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000200c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000003c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:000004c2
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000403
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000603
+LIFECYCLE_PROXY kind=4 guid=011060fe:ac367a82:4e33ca9d:00000803
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000100c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000200c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000003c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:000004c7
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000504
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000704
+LIFECYCLE_PROXY kind=6 guid=011060fe:ac367a82:4e33ca9d:00000904
+LIFECYCLE_STATE proxies=14 gc_drained=0
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x40844c48 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x40844c48 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+[00:01:02.586,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.588,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.588,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.589,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.589,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.590,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.591,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.698,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.699,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.701,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:02.706,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40843b68 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x408349b8 bytes=120 child=0x40834a48 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834cd8 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b08 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x408446e8 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_ROS2Z_ERROR_PROBE rejected=1 message=publisher pointer is invalid, at ${LAB_WORKSPACE}/benchmarks/benchmark-c6-v1/build/A4-fixed/modules/ros2_zephyr/ros2-zephyr/ros/src/micro_ros-rcl/rcl/src/rcl/publisher.c:444
+BENCH_STACK_BEGIN phase=error-path count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=error-path
+BENCH_STACK_BEGIN phase=before-shutdown count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-shutdown
+BENCH_STACK_BEGIN phase=shutdown count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=shutdown
+BENCH_ROS2Z_STOPPED

@@ -1,0 +1,170 @@
+ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0xeacc
+load:0x4080eae0,len:0x7414
+SHA-256 comparison failed:
+Calculated: 894e182a66905c158547ac2f00767aa7e01137bfb72576b207744a5e46082561
+Expected: 00000000e0a00000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x408038c2
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Oct 22 2026 17:20:42
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=0eacch ( 60108)
+I (boot): DRAM	: lma=0000eaf4h vma=4080eae0h size=07414h ( 29716)
+I (boot): IROM	: lma=00020000h vma=42800000h size=2a844h (174148)
+I (boot): IROM	: lma=00050000h vma=42000000h size=cacb0h (830640)
+I (boot): libc heap size 74 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+*** Booting Zephyr OS build e91e655557e6 ***
+[00:00:00.006,000] [1;31m<err> fs: mount point not found!![0m
+BENCH_WIFI_READY ip=192.168.0.99 power_save=disabled status_rc=0 rssi=-46 channel=7
+BENCH_STACK_BEGIN phase=before-discovery count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=6920 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-discovery
+[00:00:41.236,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:41.241,000] [1;31m<err> fs: mount point not found!![0m
+[00:00:41.260,000] [1;31m<err> os: tid 0x40861f48 is in use![0m
+[00:00:41.260,000] [1;31m<err> os: tid 0x408620b0 is in use![0m
+[00:00:41.260,000] [1;31m<err> os: tid 0x40862218 is in use![0m
+[00:00:41.260,000] [1;31m<err> os: tid 0x40862380 is in use![0m
+[00:00:41.261,000] [1;31m<err> os: tid 0x408624e8 is in use![0m
+BENCH_STACK_BEGIN phase=startup count=14
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=600 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=startup
+BENCH_ROS2Z_READY bytes=64 domain=73 depth=1
+[00:01:29.954,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.955,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.956,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.956,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.957,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.958,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.959,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.960,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.960,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.961,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+[00:01:29.962,000] [1;31m<err> esp32_wifi: Failed to send packet[0m
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5048 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=1316 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+LIFECYCLE_STATE proxies=0 gc_drained=1
+LIFECYCLE_CACHE owner=xmsg slot=0 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=1 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=2 count=0 max=2048
+LIFECYCLE_CACHE owner=xmsg slot=3 count=9 max=2048
+LIFECYCLE_OBJECT owner=xmsg object=0x4083aa58 bytes=120 child=0x4083aae8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083f658 bytes=120 child=0x4083f6e8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083ece8 bytes=120 child=0x4083ed78 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083add8 bytes=120 child=0x4083ae68 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083a8c8 bytes=120 child=0x4083a958 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x4083af28 bytes=120 child=0x4083afb8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40834868 bytes=120 child=0x408348f8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40846a78 bytes=120 child=0x408347a8 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_OBJECT owner=xmsg object=0x40846928 bytes=120 child=0x40845d28 child_bytes=168 src=70ea1001:ec5c5f69:ff532145
+LIFECYCLE_CACHE owner=xmsg shared=0
+LIFECYCLE_CACHE owner=serdata slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=serdata slot=2 count=1 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x408349b8 bytes=224 refc=0
+LIFECYCLE_CACHE owner=serdata slot=3 count=2 max=8192
+LIFECYCLE_OBJECT owner=serdata object=0x40834b88 bytes=224 refc=0
+LIFECYCLE_OBJECT owner=serdata object=0x4083fa98 bytes=164 refc=0
+LIFECYCLE_CACHE owner=serdata shared=0
+LIFECYCLE_CACHE owner=whc slot=0 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=1 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=2 count=0 max=8192
+LIFECYCLE_CACHE owner=whc slot=3 count=1 max=8192
+LIFECYCLE_OBJECT owner=whc object=0x4083ec28 bytes=96
+LIFECYCLE_CACHE owner=whc shared=0
+BENCH_ROS2Z_ERROR_PROBE rejected=1 message=publisher pointer is invalid, at ${LAB_WORKSPACE}/benchmarks/benchmark-c6-v1/build/A4-fixed/modules/ros2_zephyr/ros2-zephyr/ros/src/micro_ros-rcl/rcl/src/rcl/publisher.c:444
+BENCH_STACK_BEGIN phase=error-path count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5048 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=error-path
+BENCH_STACK_BEGIN phase=before-shutdown count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4248 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5048 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1076 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7460 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-shutdown
+BENCH_STACK_BEGIN phase=shutdown count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=864 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2832 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11648 delta=2576 unused=600 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=shutdown
+BENCH_ROS2Z_STOPPED

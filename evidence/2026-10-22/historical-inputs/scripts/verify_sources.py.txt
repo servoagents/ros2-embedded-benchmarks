@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Read-only audit of the frozen local revision and patch manifest."""
+import hashlib,json,subprocess
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+lock=json.loads((root/'config/sources.lock.json').read_text()); failed=[]
+for name,repo in lock['repositories'].items():
+    path=(root/repo['path']).resolve()
+    def git(*args): return subprocess.check_output(['git','-C',str(path),*args],text=True).strip()
+    try:
+        if git('rev-parse','HEAD')!=repo['revision']: failed.append(name+': revision changed')
+        diff=git('diff','HEAD','--binary')
+        if hashlib.sha256(diff.encode()).hexdigest()!=repo['tracked_diff_sha256']:
+            failed.append(name+': tracked changes changed')
+    except (OSError,subprocess.CalledProcessError): failed.append(name+': missing/unreadable')
+for patch in lock['patches']:
+    if hashlib.sha256((root/patch['path']).read_bytes()).hexdigest()!=patch['sha256']:
+        failed.append(patch['path']+': patch changed')
+if failed: raise SystemExit('\n'.join(failed))
+print('Source and patch manifest matches ('+str(len(lock['repositories']))+' repositories).')

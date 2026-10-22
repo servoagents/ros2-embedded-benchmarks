@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""A4 admission: explicitly budget the extra 512 bytes for main's error path."""
+import argparse,json
+from pathlib import Path
+from admit import admit as original_admit
+
+def admit(build):
+    result=original_admit(build)
+    main=next(row for row in result['stack_checks'] if row['thread']=='main')
+    assert main['execution_budget_bytes']==8192
+    main['execution_budget_bytes']+=512
+    main['required_bytes']+=512
+    main['remaining_after_budget_bytes']-=512
+    if main['remaining_after_budget_bytes']<0:
+        main['status']='FAIL'
+        result['failures'].append('A4 main error-path execution budget does not fit')
+        result['status']='REJECTED'
+    result['main_error_path_execution_budget_bytes']=8704
+    return result
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('build');p.add_argument('output');a=p.parse_args()
+    result=admit(Path(a.build));Path(a.output).write_text(json.dumps(result,indent=2)+'\n')
+    print(result['status']);raise SystemExit(0 if result['status']=='ADMITTED_FOR_QUALIFICATION' else 1)

@@ -1,0 +1,21 @@
+{
+  "status": "NOT_QUALIFIED",
+  "profiles": [
+    "A2-log512",
+    "A3-native-sync"
+  ],
+  "static_admission": "PASS",
+  "initial_typed_exchange": "PASS 100/100",
+  "logging": "PASS 9 nonfatal per capacity plus extended sanitizer/fatal tests",
+  "native_sync_C6": "PASS 11/11",
+  "repeated_lifecycle": "FAIL allocation on final A3 return 4",
+  "main_error_path_unused_bytes": 88,
+  "required_unused_bytes": 256,
+  "ten_cycles": "NOT_COMPLETED",
+  "three_successful_startups": "NOT_COMPLETED",
+  "abrupt_peer_loss": "NOT_RUN",
+  "A_pilot": "NOT_RUN",
+  "full_campaign": "BLOCKED",
+  "final_diagnostic_image_sha256": "158bf6bbd169228f33a8e68af3b26fe52f728e306b29968b5a809939f1bb062a",
+  "notes": "No change to frozen B/C qualification or pilot records. Original A0 retained."
+}

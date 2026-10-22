@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+if(NOT NANO_ROS_DIR)
+  message(FATAL_ERROR "Set NANO_ROS_DIR to the locked official module")
+endif()
+list(APPEND ZEPHYR_EXTRA_MODULES "${NANO_ROS_DIR}")
+list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_LIST_DIR}/../common/network.conf" "${CMAKE_CURRENT_LIST_DIR}/stacks.conf")
+set(NROS_ROS_EDITION jazzy) # Supported post-Iron type-hash convention; verify against Kilted host.
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(bench_nano_ros C)
+nros_generate_interfaces(bench_interfaces "${CMAKE_CURRENT_LIST_DIR}/../../interfaces/bench_interfaces/msg/Ping64.msg" LANGUAGE C)
+target_sources(app PRIVATE src/main.c ../common/diagnostics.c)
+target_compile_definitions(app PRIVATE BENCH_ROUTER="tcp/${BENCH_PEER_IP}:7447")
+include(../common/network.cmake)

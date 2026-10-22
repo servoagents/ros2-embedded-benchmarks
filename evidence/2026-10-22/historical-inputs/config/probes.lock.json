@@ -1,0 +1,18 @@
+{
+  "tls/src/main.c": {
+    "sha256": "be8e0524a11f6790f4d833cdc19086f85c688f041636a5c4513b51de8edf5367",
+    "provenance": "snapshot from existing ros2_zephyr workspace; retained Apache-2.0 SPDX"
+  },
+  "tls/src/tls_external.c": {
+    "sha256": "cca799b5c044fa3a163693a9224f4efff41cdf20cd7f7d892efb4a29c6732e3d",
+    "provenance": "snapshot from existing ros2_zephyr workspace; retained Apache-2.0 SPDX"
+  },
+  "tls/src/tls_external.h": {
+    "sha256": "debf4377c8b579b4e839630d9a627741d1590d3bca59c7e79794013b7401a2e1",
+    "provenance": "snapshot from existing ros2_zephyr workspace; retained Apache-2.0 SPDX"
+  },
+  "condvar/src/main.c": {
+    "sha256": "c19b8788135edcf864722221f25c31ae60a7d8c6d475e8e8f4f2cb336f9f4104",
+    "provenance": "snapshot from existing ros2_zephyr workspace; retained Apache-2.0 SPDX"
+  }
+}

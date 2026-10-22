@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Audit the ROM-visible ESP image, retaining hidden simpleboot segments."""
+import argparse, hashlib, json, struct
+from pathlib import Path
+
+def audit(path):
+    raw=Path(path).read_bytes()
+    if raw[0]!=0xe9: raise ValueError('Not an ESP image')
+    cursor=24; segments=[]; checksum=0xef
+    for _ in range(raw[1]):
+        addr,size=struct.unpack_from('<II',raw,cursor)
+        segments.append({'header_offset':cursor,'address':addr,'bytes':size})
+        cursor+=8
+        for byte in raw[cursor:cursor+size]: checksum^=byte
+        cursor+=size
+    end=(cursor//16+1)*16
+    digest=hashlib.sha256(raw[:end]).hexdigest()
+    return {'file':str(path),'image_sha256':hashlib.sha256(raw).hexdigest(),
+      'flash_offset':0,'hash_appended_header_byte_23':raw[23],
+      'rom_visible_segments':segments,'checksum_offset':end-1,
+      'checksum_valid':raw[end-1]==checksum,'rom_digest_offset':end,
+      'computed_rom_visible_sha256':digest,'bytes_at_rom_digest_offset':raw[end:end+32].hex(),
+      'rom_digest_matches':raw[end:end+32].hex()==digest,
+      'hidden_tail_bytes':len(raw)-end,
+      'note':'With --ram-only-header, byte 23 is zero and the tail starts with a padding segment header, not a digest. Compare calculated/expected ROM log bytes exactly; full image flashing hash is separate.'}
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('image');p.add_argument('output');a=p.parse_args()
+    d=audit(a.image);Path(a.output).write_text(json.dumps(d,indent=2)+'\n');print(json.dumps(d,indent=2))

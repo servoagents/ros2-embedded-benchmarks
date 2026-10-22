@@ -1,0 +1,52 @@
+{
+  "run": {
+    "application_bytes": 64,
+    "discovery_settle_ns": 2000000000,
+    "sequence_base": 1101,
+    "available": true,
+    "complete": true,
+    "attempts_requested": 1000,
+    "warmup_requested": 0,
+    "period_ns": 10000000,
+    "timeout_ns": 500000000,
+    "missed_opportunities_total": 3880,
+    "started_ns": 11090353038282,
+    "finished_ns": 11142418130873,
+    "late_observation_window_ns": 500000000
+  },
+  "quantile_method": "nearest_rank",
+  "phases": {
+    "warmup": {
+      "attempted": 0,
+      "received": 0,
+      "timeouts": 0,
+      "publish_errors": 0,
+      "interrupted": 0,
+      "events": {},
+      "actual_send_hz": null,
+      "rtt_ns": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "measure": {
+      "attempted": 1000,
+      "received": 1000,
+      "timeouts": 0,
+      "publish_errors": 0,
+      "interrupted": 0,
+      "events": {},
+      "actual_send_hz": 19.20652099173183,
+      "rtt_ns": {
+        "p50": 52001802,
+        "p95": 57460032,
+        "p99": 66871876,
+        "max": 144289618
+      }
+    }
+  },
+  "unexpected_events": 0,
+  "interpretation": "Host application RTT, including middleware, host services and network; no one-way estimate."
+}

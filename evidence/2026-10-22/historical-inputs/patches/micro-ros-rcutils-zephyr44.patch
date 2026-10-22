@@ -1,0 +1,52 @@
+diff --git a/src/logging.c b/src/logging.c
+index 8e01cc5..57ce13f 100644
+--- a/src/logging.c
++++ b/src/logging.c
+@@ -1304,6 +1304,12 @@ rcutils_ret_t rcutils_logging_format_message(
+ # define COLOR_GREEN 2
+ # define COLOR_YELLOW 6
+ # define IS_STREAM_A_TTY(stream) (_isatty(_fileno(stream)) != 0)
++#elif defined(__ZEPHYR__)
++# define COLOR_NORMAL "\033[0m"
++# define COLOR_RED "\033[31m"
++# define COLOR_GREEN "\033[32m"
++# define COLOR_YELLOW "\033[33m"
++# define IS_STREAM_A_TTY(stream) (false)
+ #else
+ # define COLOR_NORMAL "\033[0m"
+ # define COLOR_RED "\033[31m"
+diff --git a/src/strcasecmp.c b/src/strcasecmp.c
+index 941919a..999f4ca 100644
+--- a/src/strcasecmp.c
++++ b/src/strcasecmp.c
+@@ -19,6 +19,9 @@ extern "C"
+ 
+ #include <errno.h>
+ #include <string.h>
++#ifndef _WIN32
++#include <strings.h>
++#endif
+ 
+ #include "rcutils/strcasecmp.h"
+ 
+diff --git a/src/time_unix.c b/src/time_unix.c
+index 4facc69..e5352f7 100644
+--- a/src/time_unix.c
++++ b/src/time_unix.c
+@@ -25,16 +25,7 @@
+ #endif  // defined(__MACH__) && defined(__APPLE__)
+ #include <math.h>
+ 
+-#if defined(__ZEPHYR__)
+-#include <version.h>
+-#if ZEPHYR_VERSION_CODE >= ZEPHYR_VERSION(3, 1, 0)
+-#include <zephyr/posix/time.h>  //  Points to Zephyr toolchain posix time implementation
+-#else
+-#include <posix/time.h>  //  Points to Zephyr toolchain posix time implementation
+-#endif
+-#else  //  #if KERNELVERSION >= ZEPHYR_VERSION(3, 1, 0)
+ #include <time.h>
+-#endif  //  defined(__ZEPHYR__)
+ 
+ #include <errno.h>
+ #include <unistd.h>

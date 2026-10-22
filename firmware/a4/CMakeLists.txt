@@ -24,4 +24,3 @@ target_compile_definitions(app PRIVATE __STDC_WANT_LIB_EXT1__=1)
 target_sources(app PRIVATE src/main.c ../common/diagnostics.c)
 ros2_zephyr_add_generated_deployment(app)
 include(../common/network.cmake)
-

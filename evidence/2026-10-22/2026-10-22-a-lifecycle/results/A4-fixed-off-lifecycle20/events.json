@@ -1,0 +1,601 @@
+[
+  {
+    "utc": 1792683016.9043508,
+    "event": "fresh_hardware_reset",
+    "boot": 1
+  },
+  {
+    "utc": 1792683058.6653895,
+    "event": "ready",
+    "boot": 1
+  },
+  {
+    "utc": 1792683058.6660063,
+    "event": "peer_start",
+    "run": "boot1-initial"
+  },
+  {
+    "utc": 1792683063.1059313,
+    "event": "peer_100_pass",
+    "run": "boot1-initial"
+  },
+  {
+    "utc": 1792683063.7789838,
+    "event": "quiescence_begin",
+    "phase": "initial"
+  },
+  {
+    "utc": 1792683064.7573614,
+    "event": "quiescent_snapshot",
+    "phase": "initial",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683064.7579954,
+    "event": "peer_start",
+    "run": "cycle01"
+  },
+  {
+    "utc": 1792683068.9747117,
+    "event": "peer_100_pass",
+    "run": "cycle01"
+  },
+  {
+    "utc": 1792683069.7809832,
+    "event": "quiescence_begin",
+    "phase": "cycle01"
+  },
+  {
+    "utc": 1792683070.7749233,
+    "event": "quiescent_snapshot",
+    "phase": "cycle01",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683070.7757099,
+    "event": "peer_start",
+    "run": "cycle02"
+  },
+  {
+    "utc": 1792683075.2176812,
+    "event": "peer_100_pass",
+    "run": "cycle02"
+  },
+  {
+    "utc": 1792683075.659942,
+    "event": "quiescence_begin",
+    "phase": "cycle02"
+  },
+  {
+    "utc": 1792683076.7714818,
+    "event": "quiescent_snapshot",
+    "phase": "cycle02",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683076.772103,
+    "event": "peer_start",
+    "run": "cycle03"
+  },
+  {
+    "utc": 1792683081.4360933,
+    "event": "peer_100_pass",
+    "run": "cycle03"
+  },
+  {
+    "utc": 1792683081.924512,
+    "event": "quiescence_begin",
+    "phase": "cycle03"
+  },
+  {
+    "utc": 1792683083.039999,
+    "event": "quiescent_snapshot",
+    "phase": "cycle03",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683083.041003,
+    "event": "peer_start",
+    "run": "cycle04"
+  },
+  {
+    "utc": 1792683087.27965,
+    "event": "peer_100_pass",
+    "run": "cycle04"
+  },
+  {
+    "utc": 1792683087.9227521,
+    "event": "quiescence_begin",
+    "phase": "cycle04"
+  },
+  {
+    "utc": 1792683089.0375004,
+    "event": "quiescent_snapshot",
+    "phase": "cycle04",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683089.0380645,
+    "event": "peer_start",
+    "run": "cycle05"
+  },
+  {
+    "utc": 1792683093.5417295,
+    "event": "peer_100_pass",
+    "run": "cycle05"
+  },
+  {
+    "utc": 1792683094.1499052,
+    "event": "quiescence_begin",
+    "phase": "cycle05"
+  },
+  {
+    "utc": 1792683095.2644708,
+    "event": "quiescent_snapshot",
+    "phase": "cycle05",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683095.2649777,
+    "event": "peer_start",
+    "run": "cycle06"
+  },
+  {
+    "utc": 1792683099.5800965,
+    "event": "peer_100_pass",
+    "run": "cycle06"
+  },
+  {
+    "utc": 1792683100.049643,
+    "event": "quiescence_begin",
+    "phase": "cycle06"
+  },
+  {
+    "utc": 1792683101.1639242,
+    "event": "quiescent_snapshot",
+    "phase": "cycle06",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683101.1645117,
+    "event": "peer_start",
+    "run": "cycle07"
+  },
+  {
+    "utc": 1792683105.4701638,
+    "event": "peer_100_pass",
+    "run": "cycle07"
+  },
+  {
+    "utc": 1792683106.106242,
+    "event": "quiescence_begin",
+    "phase": "cycle07"
+  },
+  {
+    "utc": 1792683107.0204268,
+    "event": "quiescent_snapshot",
+    "phase": "cycle07",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683107.0211492,
+    "event": "peer_start",
+    "run": "cycle08"
+  },
+  {
+    "utc": 1792683111.5027926,
+    "event": "peer_100_pass",
+    "run": "cycle08"
+  },
+  {
+    "utc": 1792683112.1244392,
+    "event": "quiescence_begin",
+    "phase": "cycle08"
+  },
+  {
+    "utc": 1792683113.0388155,
+    "event": "quiescent_snapshot",
+    "phase": "cycle08",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683113.0399673,
+    "event": "peer_start",
+    "run": "cycle09"
+  },
+  {
+    "utc": 1792683117.2968223,
+    "event": "peer_100_pass",
+    "run": "cycle09"
+  },
+  {
+    "utc": 1792683117.9726114,
+    "event": "quiescence_begin",
+    "phase": "cycle09"
+  },
+  {
+    "utc": 1792683118.8870134,
+    "event": "quiescent_snapshot",
+    "phase": "cycle09",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683118.887779,
+    "event": "peer_start",
+    "run": "cycle10"
+  },
+  {
+    "utc": 1792683123.3159575,
+    "event": "peer_100_pass",
+    "run": "cycle10"
+  },
+  {
+    "utc": 1792683123.790998,
+    "event": "quiescence_begin",
+    "phase": "cycle10"
+  },
+  {
+    "utc": 1792683124.905967,
+    "event": "quiescent_snapshot",
+    "phase": "cycle10",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683124.9067154,
+    "event": "peer_start",
+    "run": "cycle11"
+  },
+  {
+    "utc": 1792683129.197064,
+    "event": "peer_100_pass",
+    "run": "cycle11"
+  },
+  {
+    "utc": 1792683129.8332126,
+    "event": "quiescence_begin",
+    "phase": "cycle11"
+  },
+  {
+    "utc": 1792683130.9485838,
+    "event": "quiescent_snapshot",
+    "phase": "cycle11",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683130.949536,
+    "event": "peer_start",
+    "run": "cycle12"
+  },
+  {
+    "utc": 1792683135.4418867,
+    "event": "peer_100_pass",
+    "run": "cycle12"
+  },
+  {
+    "utc": 1792683135.9100425,
+    "event": "quiescence_begin",
+    "phase": "cycle12"
+  },
+  {
+    "utc": 1792683137.0572433,
+    "event": "quiescent_snapshot",
+    "phase": "cycle12",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683137.0580301,
+    "event": "peer_start",
+    "run": "cycle13"
+  },
+  {
+    "utc": 1792683141.475257,
+    "event": "peer_100_pass",
+    "run": "cycle13"
+  },
+  {
+    "utc": 1792683141.9493294,
+    "event": "quiescence_begin",
+    "phase": "cycle13"
+  },
+  {
+    "utc": 1792683143.0953195,
+    "event": "quiescent_snapshot",
+    "phase": "cycle13",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683143.0957718,
+    "event": "peer_start",
+    "run": "cycle14"
+  },
+  {
+    "utc": 1792683147.5158892,
+    "event": "peer_100_pass",
+    "run": "cycle14"
+  },
+  {
+    "utc": 1792683147.9911644,
+    "event": "quiescence_begin",
+    "phase": "cycle14"
+  },
+  {
+    "utc": 1792683149.1384187,
+    "event": "quiescent_snapshot",
+    "phase": "cycle14",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683149.1393845,
+    "event": "peer_start",
+    "run": "cycle15"
+  },
+  {
+    "utc": 1792683153.5978496,
+    "event": "peer_100_pass",
+    "run": "cycle15"
+  },
+  {
+    "utc": 1792683154.2621953,
+    "event": "quiescence_begin",
+    "phase": "cycle15"
+  },
+  {
+    "utc": 1792683155.2081766,
+    "event": "quiescent_snapshot",
+    "phase": "cycle15",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683155.208908,
+    "event": "peer_start",
+    "run": "cycle16"
+  },
+  {
+    "utc": 1792683159.6257725,
+    "event": "peer_100_pass",
+    "run": "cycle16"
+  },
+  {
+    "utc": 1792683160.1141717,
+    "event": "quiescence_begin",
+    "phase": "cycle16"
+  },
+  {
+    "utc": 1792683161.2614293,
+    "event": "quiescent_snapshot",
+    "phase": "cycle16",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683161.2624226,
+    "event": "peer_start",
+    "run": "cycle17"
+  },
+  {
+    "utc": 1792683165.5394375,
+    "event": "peer_100_pass",
+    "run": "cycle17"
+  },
+  {
+    "utc": 1792683166.2416658,
+    "event": "quiescence_begin",
+    "phase": "cycle17"
+  },
+  {
+    "utc": 1792683167.187783,
+    "event": "quiescent_snapshot",
+    "phase": "cycle17",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683167.1886015,
+    "event": "peer_start",
+    "run": "cycle18"
+  },
+  {
+    "utc": 1792683171.4050245,
+    "event": "peer_100_pass",
+    "run": "cycle18"
+  },
+  {
+    "utc": 1792683172.0710328,
+    "event": "quiescence_begin",
+    "phase": "cycle18"
+  },
+  {
+    "utc": 1792683173.2177718,
+    "event": "quiescent_snapshot",
+    "phase": "cycle18",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683173.2185688,
+    "event": "peer_start",
+    "run": "cycle19"
+  },
+  {
+    "utc": 1792683177.4968867,
+    "event": "peer_100_pass",
+    "run": "cycle19"
+  },
+  {
+    "utc": 1792683178.1811485,
+    "event": "quiescence_begin",
+    "phase": "cycle19"
+  },
+  {
+    "utc": 1792683179.1278234,
+    "event": "quiescent_snapshot",
+    "phase": "cycle19",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683179.1290557,
+    "event": "peer_start",
+    "run": "cycle20"
+  },
+  {
+    "utc": 1792683183.393703,
+    "event": "peer_100_pass",
+    "run": "cycle20"
+  },
+  {
+    "utc": 1792683184.0246258,
+    "event": "quiescence_begin",
+    "phase": "cycle20"
+  },
+  {
+    "utc": 1792683185.1704695,
+    "event": "quiescent_snapshot",
+    "phase": "cycle20",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683187.8447716,
+    "event": "cleanup_pass",
+    "boot": 1
+  },
+  {
+    "utc": 1792683187.845765,
+    "event": "fresh_hardware_reset",
+    "boot": 2
+  },
+  {
+    "utc": 1792683233.7205842,
+    "event": "ready",
+    "boot": 2
+  },
+  {
+    "utc": 1792683233.7216375,
+    "event": "peer_start",
+    "run": "boot2"
+  },
+  {
+    "utc": 1792683238.1502292,
+    "event": "peer_100_pass",
+    "run": "boot2"
+  },
+  {
+    "utc": 1792683238.8345847,
+    "event": "quiescence_begin",
+    "phase": "boot2"
+  },
+  {
+    "utc": 1792683239.7436516,
+    "event": "quiescent_snapshot",
+    "phase": "boot2",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683241.410952,
+    "event": "cleanup_pass",
+    "boot": 2
+  },
+  {
+    "utc": 1792683241.411668,
+    "event": "fresh_hardware_reset",
+    "boot": 3
+  },
+  {
+    "utc": 1792683286.2758741,
+    "event": "ready",
+    "boot": 3
+  },
+  {
+    "utc": 1792683286.2765155,
+    "event": "peer_start",
+    "run": "boot3"
+  },
+  {
+    "utc": 1792683290.7195394,
+    "event": "peer_100_pass",
+    "run": "boot3"
+  },
+  {
+    "utc": 1792683291.4071715,
+    "event": "quiescence_begin",
+    "phase": "boot3"
+  },
+  {
+    "utc": 1792683292.3173966,
+    "event": "quiescent_snapshot",
+    "phase": "boot3",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683292.3181698,
+    "event": "controlled_peer_loss_begin"
+  },
+  {
+    "utc": 1792683294.004759,
+    "event": "peer_sigkill",
+    "host_returncode": 137
+  },
+  {
+    "utc": 1792683294.0058446,
+    "event": "quiescence_begin",
+    "phase": "abrupt-loss"
+  },
+  {
+    "utc": 1792683303.8015769,
+    "event": "quiescent_snapshot",
+    "phase": "abrupt-loss",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683303.8022215,
+    "event": "peer_start",
+    "run": "after-loss"
+  },
+  {
+    "utc": 1792683308.23997,
+    "event": "peer_100_pass",
+    "run": "after-loss"
+  },
+  {
+    "utc": 1792683308.9305832,
+    "event": "quiescence_begin",
+    "phase": "after-loss"
+  },
+  {
+    "utc": 1792683309.84419,
+    "event": "quiescent_snapshot",
+    "phase": "after-loss",
+    "proxies": 0,
+    "gc_drained": true
+  },
+  {
+    "utc": 1792683312.0204499,
+    "event": "cleanup_pass",
+    "boot": 3
+  },
+  {
+    "utc": 1792683312.0213764,
+    "event": "exercises_complete",
+    "note": "Requires separate stack/heap retention review; no pilot admission implied"
+  }
+]

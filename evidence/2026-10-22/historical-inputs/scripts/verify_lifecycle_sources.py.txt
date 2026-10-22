@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Verify the isolated lifecycle overlay without rewriting earlier freezes."""
+import hashlib,json,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def sha(data):return hashlib.sha256(data).hexdigest()
+def diff(repo):
+    data=subprocess.check_output(['git','diff'],cwd=repo)
+    for name in subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=repo,text=True).splitlines():
+        r=subprocess.run(['git','diff','--no-index','--','/dev/null',name],cwd=repo,stdout=subprocess.PIPE)
+        assert r.returncode==1,name
+        data+=r.stdout
+    return data
+
+def verify():
+    m=json.loads((ROOT/'config/lifecycle.lock.json').read_text())
+    for name,digest in m['parents'].items():assert sha((ROOT/name).read_bytes())==digest,name
+    for name,repo in m['repos'].items():
+        checkout=ROOT/repo['checkout']
+        assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=checkout,text=True).strip()==repo['commit'],name
+        assert sha((ROOT/repo['patch']).read_bytes())==repo['patch_sha256'],name
+        assert sha(diff(checkout))==repo['patch_sha256'],name+' source changed'
+    for name,digest in m['files'].items():assert sha((ROOT/name).read_bytes())==digest,name
+    print('Lifecycle overlay matches:',len(m['repos']),'checkouts,',len(m['files']),'inputs')
+    return m
+if __name__=='__main__':verify()

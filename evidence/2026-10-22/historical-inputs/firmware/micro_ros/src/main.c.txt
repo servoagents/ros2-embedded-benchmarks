@@ -1,0 +1,78 @@
+#include <string.h>
+#include <zephyr/kernel.h>
+#include <rcl/rcl.h>
+#include <rclc/rclc.h>
+#include <rclc/executor.h>
+#include <rmw_microros/rmw_microros.h>
+#include <microros_transports.h>
+#include <bench_interfaces/msg/ping64.h>
+#include "wifi.h"
+#include "diagnostics.h"
+#ifndef BENCH_AGENT_IP
+#error "Set BENCH_PEER_IP in CMake"
+#endif
+static rcl_publisher_t publisher;
+static uint32_t publish_errors;
+static void echo(const void *message)
+{
+  if (rcl_publish(&publisher, message, NULL) != RCL_RET_OK) publish_errors++;
+}
+#define CHECK(call) do { int code = (call); if (code) { \
+  printk("BENCH_MICROROS_FAIL line=%d code=%d\n", __LINE__, code); return code; } } while (0)
+int main(void)
+{
+  CHECK(bench_wifi_connect());
+  strncpy(default_params.ip, BENCH_AGENT_IP, sizeof(default_params.ip)-1);
+  CHECK(rmw_uros_set_custom_transport(MICRO_ROS_FRAMING_REQUIRED, &default_params,
+    zephyr_transport_open, zephyr_transport_close, zephyr_transport_write, zephyr_transport_read));
+  rcl_allocator_t allocator = rcl_get_default_allocator();
+  rcl_init_options_t options = rcl_get_zero_initialized_init_options();
+  CHECK(rcl_init_options_init(&options, allocator));
+  CHECK(rcl_init_options_set_domain_id(&options, 73));
+  rclc_support_t support;
+  CHECK(rclc_support_init_with_options(&support, 0, NULL, &options, &allocator));
+  rcl_node_t node = rcl_get_zero_initialized_node();
+  CHECK(rclc_node_init_default(&node, "bench_mcu", "", &support));
+  const rosidl_message_type_support_t *type = ROSIDL_GET_MSG_TYPE_SUPPORT(bench_interfaces, msg, Ping64);
+  rmw_qos_profile_t qos = rmw_qos_profile_sensor_data;
+  qos.history = RMW_QOS_POLICY_HISTORY_KEEP_LAST;
+  qos.depth = 1;
+  qos.reliability = RMW_QOS_POLICY_RELIABILITY_BEST_EFFORT;
+  qos.durability = RMW_QOS_POLICY_DURABILITY_VOLATILE;
+  publisher = rcl_get_zero_initialized_publisher();
+  rcl_subscription_t subscription = rcl_get_zero_initialized_subscription();
+  CHECK(rclc_publisher_init(&publisher, &node, type, "/bench/pong", &qos));
+  CHECK(rclc_subscription_init(&subscription, &node, type, "/bench/ping", &qos));
+  bench_interfaces__msg__Ping64 message = {0};
+  rclc_executor_t executor = rclc_executor_get_zero_initialized_executor();
+  CHECK(rclc_executor_init(&executor, &support.context, 1, &allocator));
+  CHECK(rclc_executor_add_subscription(&executor, &subscription, &message, echo, ON_NEW_DATA));
+  CHECK(rclc_executor_prepare(&executor));
+  bench_stack_report("startup");
+  printk("BENCH_MICROROS_READY bytes=64 domain=73 depth=1\n");
+  for (;;) {
+    rcl_ret_t rc = rclc_executor_spin_some(&executor, RCL_MS_TO_NS(500));
+    if (rc != RCL_RET_OK && rc != RCL_RET_TIMEOUT) CHECK(rc);
+    int command = bench_command();
+    if (command == 's') bench_stack_report("post-traffic");
+    if (command == 'x' || command == 'q') {
+      if (command == 'x') {
+        int alive = rmw_uros_ping_agent(100, 3);
+        printk("BENCH_AGENT_CHECK rc=%d expected_disconnected=1\n", alive);
+        if (alive == RMW_RET_OK) { bench_stack_report("agent-still-alive"); continue; }
+      }
+      bench_stack_report("before-shutdown");
+      CHECK(rmw_uros_set_context_entity_destroy_session_timeout(rcl_context_get_rmw_context(&support.context), 0));
+      CHECK(rclc_executor_fini(&executor));
+      CHECK(rcl_subscription_fini(&subscription, &node));
+      CHECK(rcl_publisher_fini(&publisher, &node));
+      CHECK(rcl_node_fini(&node));
+      CHECK(rclc_support_fini(&support));
+      CHECK(rcl_init_options_fini(&options));
+      bench_stack_report("shutdown");
+      printk("BENCH_MICROROS_STOPPED\n");
+      return 0;
+    }
+    if (publish_errors) { printk("BENCH_MICROROS_FAIL publish=%u\n", publish_errors); return -1; }
+  }
+}

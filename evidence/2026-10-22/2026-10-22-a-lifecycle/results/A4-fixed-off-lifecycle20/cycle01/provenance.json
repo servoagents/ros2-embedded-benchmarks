@@ -1,0 +1,25 @@
+{
+  "profile": "A4-fixed",
+  "candidate": "A",
+  "recorded_utc": "2026-10-22T15:31:04.811273+00:00",
+  "firmware_sha256": "b6ec9c8ce0e655601336dd3a5f10e9fcab284573f5f15cc733f11f9eaa19d67f",
+  "firmware_build": "build/A4-fixed",
+  "host_executable_sha256": "a5fdc340b5ef4f95dbe478da88bba65e509837e6ffe0657cc6fed284586800f4",
+  "host_container_id": "sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8",
+  "campaign_sha256": "a27a7965834013527939896999f76c21abd803174fd9f7a956e2de054bba463e",
+  "source_lock_sha256": "5fada7cf26fffa455eebbbefc94e7daf647e9e0b27fe6977c46f12e8cb49e4ee",
+  "sequence_base": 9101,
+  "radio_before": {
+    "bssid": "<TEST_AP>",
+    "frequency_mhz": 2442.0,
+    "power_save": "Power save: off"
+  },
+  "interpretation": "Later single-run profile observation; uncontrolled RF, not a repeated controlled comparison with B0/C0.",
+  "host_exit_code": 0,
+  "radio_after": {
+    "bssid": "<TEST_AP>",
+    "frequency_mhz": 2442.0,
+    "power_save": "Power save: off"
+  },
+  "host_link_after": "Connected to <TEST_AP> (on wlp0s20f3)\n\tSSID: <REDACTED_WIFI>\n\tfreq: 2442.0\n\tRX: 104667265 bytes (178057 packets)\n\tTX: 73340053 bytes (111592 packets)\n\tsignal: -20 dBm\n\trx bitrate: 286.7 MBit/s HE-MCS 11 HE-NSS 2 HE-GI 0 HE-DCM 0\n\ttx bitrate: 286.7 MBit/s HE-MCS 11 HE-NSS 2 HE-GI 0 HE-DCM 0\n\tbss flags: short-preamble short-slot-time\n\tdtim period: 1\n\tbeacon int: 100\n"
+}

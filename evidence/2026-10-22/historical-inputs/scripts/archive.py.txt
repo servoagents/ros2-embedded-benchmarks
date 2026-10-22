@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Archive local firmware evidence. Images contain local Wi-Fi credentials."""
+import argparse, datetime, hashlib, json, shutil, subprocess, sys
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser();p.add_argument('build');p.add_argument('label');a=p.parse_args()
+if not a.label.replace('-','').replace('_','').isalnum(): p.error('Use an alphanumeric label')
+build=Path(a.build).resolve(); z=build/'zephyr'
+files=['.config','zephyr.elf','zephyr.map','zephyr.bin','zephyr.dts','runners.yaml']
+for name in files:
+    if not (z/name).is_file(): raise SystemExit('Missing evidence: '+name)
+dest=root/'results'/('evidence-'+a.label+'-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+dest.mkdir()
+for name in files: shutil.copy2(z/name,dest/name)
+for name in ['CMakeCache.txt','compile_commands.json','build.ninja']:
+    if (build/name).is_file(): shutil.copy2(build/name,dest/name)
+shutil.copytree(root/'firmware',dest/'firmware-source')
+shutil.copytree(root/'interfaces',dest/'interfaces-source')
+shutil.copytree(root/'config',dest/'config')
+shutil.copytree(root/'scripts',dest/'scripts',ignore=shutil.ignore_patterns('__pycache__'))
+shutil.copytree(root/'host',dest/'host-source')
+shutil.copytree(root/'patches',dest/'patches')
+subprocess.run([sys.executable,str(root/'scripts/resources.py'),str(build),str(dest/'resources.json')],check=True)
+hashes={str(f.relative_to(dest)):hashlib.sha256(f.read_bytes()).hexdigest() for f in dest.rglob('*') if f.is_file()}
+(dest/'checksums.json').write_text(json.dumps(hashes,indent=2)+'\n')
+print(dest)

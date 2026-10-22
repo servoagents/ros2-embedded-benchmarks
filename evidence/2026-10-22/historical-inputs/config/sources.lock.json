@@ -1,0 +1,543 @@
+{
+  "status": "integration revisions; no candidate yet performance-qualified",
+  "repositories": {
+    "zephyr": {
+      "url": "https://github.com/zephyrproject-rtos/zephyr.git",
+      "revision": "e91e655557e622f052d091f18f9570b50e4c5a63",
+      "path": "deps/zephyr",
+      "tracked_diff_sha256": "63bfaacf97db17fa7af7ad9b2d5d8a074172a23ab92fa6e7e8ce15dcfb991bbe",
+      "tracked_changes": true
+    },
+    "nano-ros": {
+      "url": "https://github.com/NEWSLabNTU/nano-ros.git",
+      "revision": "a791b702dd552af7980b321f8da1176c5bd3abe4",
+      "path": "deps/nano-ros",
+      "tracked_diff_sha256": "7d35db4be0728c8d722bd2da3abc5bd66a2b7d3fb456b0faf32cd4a50de737ce",
+      "tracked_changes": true
+    },
+    "micro_ros_zephyr_module": {
+      "url": "https://github.com/micro-ROS/micro_ros_zephyr_module.git",
+      "revision": "229ffc0e131ee7942db3bb2e731fb8851583bb25",
+      "path": "deps/micro_ros_zephyr_module",
+      "tracked_diff_sha256": "d2eaf7daa1cdcba2a1641cfd0b1067d9f87c36eb7e6f3f2c485bc71d38b53f35",
+      "tracked_changes": true
+    },
+    "mbedtls": {
+      "url": "https://github.com/zephyrproject-rtos/mbedtls.git",
+      "revision": "098e120afb51877ed814bdc04443890ae12e0642",
+      "path": "deps/mbedtls",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "tf-psa-crypto": {
+      "url": "https://github.com/zephyrproject-rtos/tf-psa-crypto.git",
+      "revision": "fa92349590a54959ee2efc21b668e5afdb144726",
+      "path": "deps/tf-psa-crypto",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS-Agent": {
+      "url": "https://github.com/micro-ROS/micro-ROS-Agent.git",
+      "revision": "4310df373184c94a8468815205fbd7e482793cd2",
+      "path": "deps/micro-ROS-Agent",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "rmw_zenoh": {
+      "url": "https://github.com/ros2/rmw_zenoh.git",
+      "revision": "de9bb5c37fc3a03c9782e4febc53a179d308fe99",
+      "path": "deps/rmw_zenoh",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr": {
+      "url": "https://github.com/servoagents/ros2_zephyr.git",
+      "revision": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
+      "path": "deps/ros2_zephyr",
+      "tracked_diff_sha256": "bf63fa950d2ac82c0c2482f8443e051d33b98d5c8052d3385272870cdd520d5b",
+      "tracked_changes": true
+    },
+    "ros2_zephyr-original": {
+      "url": "https://github.com/servoagents/ros2_zephyr.git",
+      "revision": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
+      "path": "../../ros2_zephyr",
+      "tracked_diff_sha256": "f7ba07647104756061d6ffe44990d466f1d7d8f7dedd9535ac04954df450497e",
+      "tracked_changes": true
+    },
+    "rmw_cyclonedds_c-original": {
+      "url": "https://github.com/servoagents/rmw_cyclonedds_c.git",
+      "revision": "eaf8040f0cfbe729ad2bf6cbb38ce32af7b9e0fe",
+      "path": "../../rmw_cyclonedds_c",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "rmw_zenoh_pico-original": {
+      "url": "https://github.com/fj-blanco/rmw_zenoh_pico",
+      "revision": "f44b8aff801a3bfee7a34a64961d9570e92aeed2",
+      "path": "../../rmw_zenoh_pico",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "picolibc": {
+      "url": "https://github.com/zephyrproject-rtos/picolibc",
+      "revision": "01254932e8e81085817ed61fd858648584ffe37c",
+      "path": "../../build/zephyr-4.4.0/modules/lib/picolibc",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "hal_espressif": {
+      "url": "https://github.com/zephyrproject-rtos/hal_espressif",
+      "revision": "f07465053c0f24aa254d9fdfd559f06879221073",
+      "path": "../../build/zephyr-4.4.2/modules/hal/espressif",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rclc": {
+      "url": "https://github.com/ros2/rclc",
+      "revision": "2c336cff4c6291b223c6d144120b3ff5a60041e9",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rclc",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/ros2_tracing": {
+      "url": "https://github.com/ros2/ros2_tracing",
+      "revision": "888e17f1f93241d942519cb1fa93224cb0ae4b24",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/ros2_tracing",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl_typesupport": {
+      "url": "https://github.com/micro-ROS/rosidl_typesupport",
+      "revision": "d62781d7912b63c0bbc56c5f4ce9c04d6b4a030c",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl_typesupport",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl_defaults": {
+      "url": "https://github.com/ros2/rosidl_defaults",
+      "revision": "260080769b0954a131e120f9d60a82e9298c7342",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl_defaults",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl": {
+      "url": "https://github.com/ros2/rosidl",
+      "revision": "76644923a5ce05e21c78dc629c7952e02f790731",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rcutils": {
+      "url": "https://github.com/micro-ROS/rcutils",
+      "revision": "92a49f923a9a4cfd81443358241f9259fa03828b",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rcutils",
+      "tracked_diff_sha256": "2c06b17d3bcce78d8f2cf6fdc0f925cdfe4e83170fb4e58c17283b8b0cd70b56",
+      "tracked_changes": true
+    },
+    "micro-ROS/micro_ros_src/micro_ros_msgs": {
+      "url": "https://github.com/micro-ROS/micro_ros_msgs",
+      "revision": "2732d0c591a079adf31b64e82b6b24110db18956",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/micro_ros_msgs",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rmw": {
+      "url": "https://github.com/ros2/rmw",
+      "revision": "66807f8eb607a8bd74371fa4256790aa09d76f4e",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rmw",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rcl_interfaces": {
+      "url": "https://github.com/ros2/rcl_interfaces",
+      "revision": "45871bf69f1e5f281cd8684393b03412fe340aeb",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rcl_interfaces",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rmw-microxrcedds": {
+      "url": "https://github.com/micro-ROS/rmw-microxrcedds",
+      "revision": "9d49b4d33111605a86538e6fec30a0bf77db16d9",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rmw-microxrcedds",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rcl_logging": {
+      "url": "https://github.com/ros2/rcl_logging",
+      "revision": "ff75b3715fdb5cd48a510bf690acb1ae944a680b",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rcl_logging",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/unique_identifier_msgs": {
+      "url": "https://github.com/ros2/unique_identifier_msgs",
+      "revision": "21bb7a23157e5408db4a46d72dbf29980e6bb206",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/unique_identifier_msgs",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rmw_implementation": {
+      "url": "https://github.com/ros2/rmw_implementation",
+      "revision": "1a9b0e672a787af8c3a740d21dece9389d6b77ea",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rmw_implementation",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl_dynamic_typesupport": {
+      "url": "https://github.com/ros2/rosidl_dynamic_typesupport",
+      "revision": "9de4742020d772c420ebda0c0cb33d561deae7d9",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl_dynamic_typesupport",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/Micro-XRCE-DDS-Client": {
+      "url": "https://github.com/eProsima/Micro-XRCE-DDS-Client",
+      "revision": "83f129a80770a09aac9e823896ecbf6a0eddf0fc",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/Micro-XRCE-DDS-Client",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl_core": {
+      "url": "https://github.com/ros2/rosidl_core",
+      "revision": "53bb29ee508fec0fddbc20bc793863b8c2f7063a",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl_core",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rcl": {
+      "url": "https://github.com/micro-ROS/rcl",
+      "revision": "1d7e12295c12c317b8fc339434b830e90b4604f9",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rcl",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/common_interfaces": {
+      "url": "https://github.com/ros2/common_interfaces",
+      "revision": "7532fccbc3538582c6c1d187c5a809a99d8937df",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/common_interfaces",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/micro_ros_utilities": {
+      "url": "https://github.com/micro-ROS/micro_ros_utilities",
+      "revision": "7cb327d236517dcbd85d734931bebc98bd21290f",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/micro_ros_utilities",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/rosidl_typesupport_microxrcedds": {
+      "url": "https://github.com/micro-ROS/rosidl_typesupport_microxrcedds",
+      "revision": "667596bf8cc35a3f5021a48f6185a053bf4c163e",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/rosidl_typesupport_microxrcedds",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/test_interface_files": {
+      "url": "https://github.com/ros2/test_interface_files",
+      "revision": "248c97013ebd2645048160a16e7297dc03c90996",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/test_interface_files",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_src/micro-CDR": {
+      "url": "https://github.com/eProsima/micro-CDR",
+      "revision": "ed4fd513a24a53b93d548d342cb7aa0a18716f04",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/micro-CDR",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/ament_index": {
+      "url": "https://github.com/ament/ament_index",
+      "revision": "b527a0c741b6069b7177d692351c10883b8e0aff",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/ament_index",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/googletest": {
+      "url": "https://github.com/ament/googletest",
+      "revision": "34b288d677ee4ada82fada8994a8639d04afd377",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/googletest",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/ament_package": {
+      "url": "https://github.com/ament/ament_package",
+      "revision": "9c11780af11dd87e85c066f02c712071b684fd66",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/ament_package",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/ament_cmake": {
+      "url": "https://github.com/ament/ament_cmake",
+      "revision": "f085189741b241f0b4c0b289927ec0c26195b10c",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/ament_cmake",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/ament_cmake_ros": {
+      "url": "https://github.com/ros2/ament_cmake_ros",
+      "revision": "49369719b8f847eeebcf67d4ba8dfec61e8fff0e",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/ament_cmake_ros",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "micro-ROS/micro_ros_dev/ament_lint": {
+      "url": "https://github.com/ament/ament_lint",
+      "revision": "52b0662f157e9d4de2df3ecb0b4ffef4fa46600d",
+      "path": "deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_dev/src/ament_lint",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "nano-ros/packages/rmw/zenoh/zpico-sys/zenoh-pico": {
+      "url": "https://github.com/jerry73204/zenoh-pico.git",
+      "revision": "00f8e2f0d7b9fc1a6dca437e11312146d130114f",
+      "path": "deps/nano-ros/packages/rmw/zenoh/zpico-sys/zenoh-pico",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "nano-ros/packages/rmw/zenoh/zpico-sys/mbedtls": {
+      "url": "https://github.com/Mbed-TLS/mbedtls.git",
+      "revision": "5e146adef63b326b04282252639bebc2730939c6",
+      "path": "deps/nano-ros/packages/rmw/zenoh/zpico-sys/mbedtls",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "nano-ros/third-party/px4/px4-rs": {
+      "url": "https://github.com/jerry73204/px4-rs.git",
+      "revision": "3817421398db47bdef164aa47fd7cbbd8d82ae3a",
+      "path": "deps/nano-ros/third-party/px4/px4-rs",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ament/ament_index": {
+      "url": "https://github.com/ament/ament_index.git",
+      "revision": "b527a0c741b6069b7177d692351c10883b8e0aff",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ament/ament_index",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ament/googletest": {
+      "url": "https://github.com/ament/googletest.git",
+      "revision": "34b288d677ee4ada82fada8994a8639d04afd377",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ament/googletest",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ament/ament_package": {
+      "url": "https://github.com/ament/ament_package.git",
+      "revision": "9c11780af11dd87e85c066f02c712071b684fd66",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ament/ament_package",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ament/ament_cmake": {
+      "url": "https://github.com/ament/ament_cmake.git",
+      "revision": "49fb40f2d3878304901c7712c3d904848907709b",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ament/ament_cmake",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ament/ament_lint": {
+      "url": "https://github.com/ament/ament_lint.git",
+      "revision": "52b0662f157e9d4de2df3ecb0b4ffef4fa46600d",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ament/ament_lint",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/host/ros2/ament_cmake_ros": {
+      "url": "https://github.com/ros2/ament_cmake_ros.git",
+      "revision": "49369719b8f847eeebcf67d4ba8dfec61e8fff0e",
+      "path": "../../ros2_zephyr/build/deps/kilted/host/src/ros2/ament_cmake_ros",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rclc": {
+      "url": "https://github.com/ros2/rclc.git",
+      "revision": "17697156bb0eac0ada67b59c31674a0f94b8be20",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rclc",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/ros2_tracing": {
+      "url": "https://github.com/ros2/ros2_tracing.git",
+      "revision": "888e17f1f93241d942519cb1fa93224cb0ae4b24",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/ros2_tracing",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rosidl_defaults": {
+      "url": "https://github.com/ros2/rosidl_defaults.git",
+      "revision": "260080769b0954a131e120f9d60a82e9298c7342",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rosidl_defaults",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rosidl_dds": {
+      "url": "https://github.com/ros2/rosidl_dds.git",
+      "revision": "7540c3b361b9e75fb3bd36af3ecb112bf22891ff",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rosidl_dds",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rosidl": {
+      "url": "https://github.com/ros2/rosidl.git",
+      "revision": "76644923a5ce05e21c78dc629c7952e02f790731",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rosidl",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rmw": {
+      "url": "https://github.com/ros2/rmw.git",
+      "revision": "66807f8eb607a8bd74371fa4256790aa09d76f4e",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rmw",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rcl_interfaces": {
+      "url": "https://github.com/ros2/rcl_interfaces.git",
+      "revision": "45871bf69f1e5f281cd8684393b03412fe340aeb",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rcl_interfaces",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rcl_logging": {
+      "url": "https://github.com/ros2/rcl_logging.git",
+      "revision": "ff75b3715fdb5cd48a510bf690acb1ae944a680b",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rcl_logging",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/unique_identifier_msgs": {
+      "url": "https://github.com/ros2/unique_identifier_msgs.git",
+      "revision": "21bb7a23157e5408db4a46d72dbf29980e6bb206",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/unique_identifier_msgs",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rmw_implementation": {
+      "url": "https://github.com/ros2/rmw_implementation.git",
+      "revision": "1a9b0e672a787af8c3a740d21dece9389d6b77ea",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rmw_implementation",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rosidl_dynamic_typesupport": {
+      "url": "https://github.com/ros2/rosidl_dynamic_typesupport.git",
+      "revision": "9de4742020d772c420ebda0c0cb33d561deae7d9",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rosidl_dynamic_typesupport",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/rosidl_core": {
+      "url": "https://github.com/ros2/rosidl_core.git",
+      "revision": "53bb29ee508fec0fddbc20bc793863b8c2f7063a",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/rosidl_core",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/common_interfaces": {
+      "url": "https://github.com/ros2/common_interfaces.git",
+      "revision": "7532fccbc3538582c6c1d187c5a809a99d8937df",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/common_interfaces",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/ros2/test_interface_files": {
+      "url": "https://github.com/ros2/test_interface_files.git",
+      "revision": "248c97013ebd2645048160a16e7297dc03c90996",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/ros2/test_interface_files",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/micro_ros/rosidl_typesupport": {
+      "url": "https://github.com/micro-ROS/rosidl_typesupport.git",
+      "revision": "d62781d7912b63c0bbc56c5f4ce9c04d6b4a030c",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/micro_ros/rosidl_typesupport",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/micro_ros/rcutils": {
+      "url": "https://github.com/micro-ROS/rcutils.git",
+      "revision": "f40bb2973602f942b4849cdf25860eb9d1695daf",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/micro_ros/rcutils",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/micro_ros/rcl": {
+      "url": "https://github.com/micro-ROS/rcl.git",
+      "revision": "ec6ff3087d17d6022182123b5bcfeb1fb669596a",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/micro_ros/rcl",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/micro_ros/micro_ros_utilities": {
+      "url": "https://github.com/micro-ROS/micro_ros_utilities.git",
+      "revision": "62763fb71824d3b27cdc62f23dfb8af2a7290d51",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/micro_ros/micro_ros_utilities",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/target/servoagents/rmw_cyclonedds_c": {
+      "url": "https://github.com/servoagents/rmw_cyclonedds_c.git",
+      "revision": "039e85860dc6032d51bd25dc552e5bdbbb0e686a",
+      "path": "../../ros2_zephyr/build/deps/kilted/target/src/servoagents/rmw_cyclonedds_c",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_changes": false
+    },
+    "ros2_zephyr/kilted/platform/eclipse/cyclonedds": {
+      "url": "https://github.com/eclipse-cyclonedds/cyclonedds.git",
+      "revision": "2f0d07d241f62f7121749b46721049e4dea5c58b",
+      "path": "../../ros2_zephyr/build/deps/kilted/platform/src/eclipse/cyclonedds",
+      "tracked_diff_sha256": "6d873ff0cd59c7ba8d63d376abacd7efd6338d48ffdef516694d62b764527bf9",
+      "tracked_changes": true
+    },
+    "agent-host/xrceagent": {
+      "path": "build/agent-default/micro_ros_agent/agent/src/xrceagent",
+      "url": "https://github.com/eProsima/Micro-XRCE-DDS-Agent.git",
+      "revision": "155cfaaf8b7abac2e85d4a62d3649b09ace0be55",
+      "tracked_changes": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "agent-host/spdlog": {
+      "path": "build/agent-default/micro_ros_agent/agent/src/xrceagent-build/spdlog/src/spdlog",
+      "url": "https://github.com/gabime/spdlog.git",
+      "revision": "eb3220622e73a4889eee355ffa37972b3cac3df5",
+      "tracked_changes": false,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "patches": [
+    {
+      "path": "patches/micro-ros-rcutils-zephyr44.patch",
+      "sha256": "b95ab98ce9e0bcdae3d57bc0806677a91d69e9430de10a615d5861f2da65dbc2"
+    },
+    {
+      "path": "patches/micro-ros-zephyr44.patch",
+      "sha256": "a9186589d04079c4a6e42cdb6aea4b9f5f7b139d685309d3ebb385fbcf4697e3"
+    },
+    {
+      "path": "patches/nano-ros-c6-target.patch",
+      "sha256": "963f401344db6e630c0e7b39f6ddb03866f06fa7b1daa34bb0403a38579318ed"
+    },
+    {
+      "path": "patches/ros2-zephyr-c6-resource-accounting.patch",
+      "sha256": "cefac0fadd8dba741c30002081179b4c27d4c28b0163dc81bc307d14b31fd006"
+    },
+    {
+      "path": "patches/ros2-zephyr-extra-message-package.patch",
+      "sha256": "70a14284eadd59f7205e4edfbc03324ea118d99026f9cb64db8ed6e402a08fb7"
+    },
+    {
+      "path": "patches/zephyr-riscv-tls-alignment.patch",
+      "sha256": "cf9afeff91d4914e95e6c9b1e9e655214eb3801031d9dc9f3ad9e86ed10bc455"
+    },
+    {
+      "path": "patches/nano-ros-c-executor-domain.patch",
+      "sha256": "a13f8bf25cdf03e2c5ce59827adf1681a5e22f53cc52bf38dca0a753fe66a30e"
+    },
+    {
+      "path": "patches/nano-ros-zephyr-backend-edition.patch",
+      "sha256": "3cb5e6d5780b6f1bcd960d0ad9c671c331ec731d59766acf9bc74ea2a328a82d"
+    }
+  ]
+}

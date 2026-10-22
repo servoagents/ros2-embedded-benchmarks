@@ -1,0 +1,63 @@
+{
+  "ddsrt_cond_broadcast": [
+    "pthread_cond_broadcast"
+  ],
+  "ddsrt_cond_destroy": [
+    "pthread_cond_destroy"
+  ],
+  "ddsrt_cond_init": [
+    "pthread_cond_init"
+  ],
+  "ddsrt_cond_init_impl": [
+    "pthread_cond_init",
+    "pthread_condattr_destroy",
+    "pthread_condattr_init",
+    "pthread_condattr_setclock"
+  ],
+  "ddsrt_cond_signal": [
+    "pthread_cond_signal"
+  ],
+  "ddsrt_cond_wait": [
+    "pthread_cond_wait"
+  ],
+  "ddsrt_cond_waituntil_impl": [
+    "pthread_cond_timedwait",
+    "pthread_cond_wait"
+  ],
+  "ddsrt_mutex_destroy": [
+    "pthread_mutex_destroy"
+  ],
+  "ddsrt_mutex_init": [
+    "pthread_mutex_init"
+  ],
+  "ddsrt_mutex_lock": [
+    "pthread_mutex_lock"
+  ],
+  "ddsrt_mutex_trylock": [
+    "pthread_mutex_trylock"
+  ],
+  "ddsrt_mutex_unlock": [
+    "pthread_mutex_unlock"
+  ],
+  "ddsrt_once": [
+    "pthread_once"
+  ],
+  "ddsrt_rwlock_init": [
+    "pthread_rwlock_init"
+  ],
+  "ddsrt_rwlock_read": [
+    "pthread_rwlock_rdlock"
+  ],
+  "ddsrt_rwlock_unlock": [
+    "pthread_rwlock_unlock"
+  ],
+  "ddsrt_rwlock_write": [
+    "pthread_rwlock_wrlock"
+  ],
+  "thread_init": [
+    "pthread_once"
+  ],
+  "to_posix_cond.part.0": [
+    "pthread_condattr_init"
+  ]
+}

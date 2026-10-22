@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/env.sh"
+profile="${1:?A4-stack-trace|A4-stack}"
+trace=OFF
+case "$profile" in A4-stack-trace|A4-owner-trace|A4-fixed-trace) trace=ON;; A4-stack|A4-fixed) ;; *) exit 2;; esac
+capacity=512;native=ON
+cyclone="$BENCH_ROOT/deps/cyclonedds_lifecycle"
+overlay="$BENCH_ROOT/firmware/ros2_zephyr_lifecycle/a3-native.conf"
+python "$BENCH_ROOT/scripts/configure_local.py"
+cd "$BENCH_ROOT/deps"
+west build -b "$BENCH_BOARD" "$BENCH_ROOT/firmware/ros2_zephyr_lifecycle" -d "$BENCH_ROOT/build/$profile" -o=-j2 -- \
+ -DZEPHYR_MODULES="$BENCH_MODULES" -DBENCH_CREDENTIALS_DIR="$BENCH_ROOT/.local" \
+ -DROS2_ZEPHYR_DIR="$BENCH_ROOT/deps/ros2_zephyr_lifecycle" \
+ -DROS2_ZEPHYR_DEPS_ROOT="$LAB_ROOT/ros2_zephyr/build/deps/kilted" \
+ -DROS2_ZEPHYR_CYCLONEDDS_SOURCE="$cyclone" \
+ -DROS2_ZEPHYR_HOST_IDLC="$LAB_ROOT/ros2_zephyr/build/host/kilted/cyclonedds-install/bin/idlc" \
+ -DROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC="$native" -DBENCH_PEER_IP=192.168.0.248 \
+ -DBENCH_HEAP_TRACE="$trace" -DBENCH_STACK_OVERLAY="$overlay" -DROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE="$capacity"

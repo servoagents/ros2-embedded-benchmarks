@@ -1,0 +1,990 @@
+diff --git a/src/core/ddsc/src/dds_domain.c b/src/core/ddsc/src/dds_domain.c
+index 89aac286..73b05d42 100644
+--- a/src/core/ddsc/src/dds_domain.c
++++ b/src/core/ddsc/src/dds_domain.c
+@@ -489,3 +489,27 @@ dds_return_t dds_free_typeobj (dds_typeobj_t *type_obj)
+ }
+ 
+ #endif /* DDS_HAS_TYPE_DISCOVERY */
++
++#include <stdio.h>
++#include "dds/ddsi/ddsi_entity_index.h"
++extern void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *);
++extern void dds_lifecycle_serdata_report(struct dds_serdatapool *);
++extern void dds_lifecycle_whc_report(void);
++extern void ddsi_gcreq_queue_drain(struct ddsi_gcreq_queue *);
++int dds_lifecycle_report(dds_entity_t handle) {
++  dds_entity *e;if(dds_entity_pin(handle,&e)<0)return -1;
++  dds_domain *dom=e->m_domain;struct ddsi_domaingv *gv=&dom->gv;
++  struct ddsi_thread_state *ts=ddsi_lookup_thread_state();ddsi_thread_state_awake(ts,gv);
++  enum ddsi_entity_kind kinds[]={DDSI_EK_PROXY_PARTICIPANT,DDSI_EK_PROXY_WRITER,DDSI_EK_PROXY_READER};int count=0;
++  for(unsigned k=0;k<3;k++) {
++    struct ddsi_entity_enum it;ddsi_entidx_enum_init(&it,gv->entity_index,kinds[k]);
++    struct ddsi_entity_common *proxy;
++    while((proxy=ddsi_entidx_enum_next(&it))){count++;printf("LIFECYCLE_PROXY kind=%d guid=%08x:%08x:%08x:%08x\n",kinds[k],proxy->guid.prefix.u[0],proxy->guid.prefix.u[1],proxy->guid.prefix.u[2],proxy->guid.entityid.u);}
++    ddsi_entidx_enum_fini(&it);
++  }
++  ddsi_thread_state_asleep(ts);
++  if(count==0)ddsi_gcreq_queue_drain(gv->gcreq_queue);
++  printf("LIFECYCLE_STATE proxies=%d gc_drained=%d\n",count,count==0);
++  ddsi_lifecycle_xmsg_report(gv->xmsgpool);dds_lifecycle_serdata_report(dom->serpool);dds_lifecycle_whc_report();
++  dds_entity_unpin(e);return count;
++}
+diff --git a/src/core/ddsc/src/dds_serdata_default.c b/src/core/ddsc/src/dds_serdata_default.c
+index 02b90cfd..7d44b1da 100644
+--- a/src/core/ddsc/src/dds_serdata_default.c
++++ b/src/core/ddsc/src/dds_serdata_default.c
+@@ -1136,3 +1136,11 @@ const struct ddsi_serdata_ops dds_serdata_ops_xcdr2_nokey = {
+   .from_loaned_sample = serdata_default_from_loaned_sample,
+   .from_psmx = serdata_default_from_psmx
+ };
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *,const char *,void (*)(void *));
++static void lifecycle_serdata(void *p) {
++  struct dds_serdata_default *d=p;
++  printf("LIFECYCLE_OBJECT owner=serdata object=%p bytes=%u refc=%u\n",p,(unsigned)(offsetof(struct dds_serdata_default,data)+d->size),ddsrt_atomic_ld32(&d->c.refc));
++}
++void dds_lifecycle_serdata_report(struct dds_serdatapool *pool) {ddsi_lifecycle_freelist_report(&pool->freelist,"serdata",lifecycle_serdata);}
+diff --git a/src/core/ddsc/src/dds_whc.c b/src/core/ddsc/src/dds_whc.c
+index e6f9c289..9a42e945 100644
+--- a/src/core/ddsc/src/dds_whc.c
++++ b/src/core/ddsc/src/dds_whc.c
+@@ -1443,3 +1443,8 @@ static bool whc_default_sample_iter_borrow_next (struct ddsi_whc_sample_iter *op
+   ddsrt_mutex_unlock (&whc->lock);
+   return valid;
+ }
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *,const char *,void (*)(void *));
++static void lifecycle_whc(void *p) {printf("LIFECYCLE_OBJECT owner=whc object=%p bytes=%u\n",p,(unsigned)sizeof(struct dds_whc_default_node));}
++void dds_lifecycle_whc_report(void) {ddsi_lifecycle_freelist_report(&whc_node_freelist,"whc",lifecycle_whc);}
+diff --git a/src/core/ddsi/src/ddsi_freelist.c b/src/core/ddsi/src/ddsi_freelist.c
+index edc84791..d8727176 100644
+--- a/src/core/ddsi/src/ddsi_freelist.c
++++ b/src/core/ddsi/src/ddsi_freelist.c
+@@ -260,6 +260,23 @@ void *ddsi_freelist_pop (struct ddsi_freelist *fl)
+     {
+       ddsrt_mutex_unlock (&fl->lock);
+       ddsrt_mutex_unlock (&fl->inner[k].lock);
++      /* A producer and consumer may use different magazines. Waiting for a
++         producer to fill an entire magazine strands reusable objects and can
++         cause substantial heap growth in low-volume, long-lived domains.
++         On this cold path, borrow one object from another partial magazine.
++         Hold only one lock at a time, so concurrent borrowers cannot deadlock.
++         The local and full-magazine fast paths above remain unchanged. */
++      for (int i = 1; i < NN_FREELIST_NPAR; i++)
++      {
++        const int other = (k + i) % NN_FREELIST_NPAR;
++        ddsrt_mutex_lock (&fl->inner[other].lock);
++        void *e = NULL;
++        if (fl->inner[other].count > 0)
++          e = fl->inner[other].m->x[--fl->inner[other].count];
++        ddsrt_mutex_unlock (&fl->inner[other].lock);
++        if (e != NULL)
++          return e;
++      }
+       return NULL;
+     }
+     else
+@@ -280,3 +297,22 @@ void *ddsi_freelist_pop (struct ddsi_freelist *fl)
+ }
+ 
+ #endif /* DDSI_FREELIST_TYPE */
++
++/* Investigation-only, non-allocating ownership snapshot; not a public API. */
++#include <stdio.h>
++void ddsi_lifecycle_freelist_report(struct ddsi_freelist *fl, const char *name, void (*item)(void *))
++{
++#if DDSI_FREELIST_TYPE == DDSI_FREELIST_DOUBLE
++  for (int k=0;k<NN_FREELIST_NPAR;k++) {
++    ddsrt_mutex_lock(&fl->inner[k].lock);
++    printf("LIFECYCLE_CACHE owner=%s slot=%d count=%u max=%u\n",name,k,fl->inner[k].count,fl->max);
++    for(uint32_t i=0;i<fl->inner[k].count;i++) item(fl->inner[k].m->x[i]);
++    ddsrt_mutex_unlock(&fl->inner[k].lock);
++  }
++  ddsrt_mutex_lock(&fl->lock);
++  printf("LIFECYCLE_CACHE owner=%s shared=%u\n",name,fl->count);
++  for(struct ddsi_freelist_m *m=fl->mlist;m;m=m->next)
++    for(uint32_t i=0;i<NN_FREELIST_MAGSIZE;i++)item(m->x[i]);
++  ddsrt_mutex_unlock(&fl->lock);
++#endif
++}
+diff --git a/src/core/ddsi/src/ddsi_udp.c b/src/core/ddsi/src/ddsi_udp.c
+index c941fb67..411c3531 100644
+--- a/src/core/ddsi/src/ddsi_udp.c
++++ b/src/core/ddsi/src/ddsi_udp.c
+@@ -176,7 +176,11 @@ static dds_return_t ddsi_udp_conn_read (struct ddsi_tran_conn * conn_cmn, unsign
+     struct in6_pktinfo ip6;
+ #endif
+   };
+-  char incmsg[CMSG_SPACE (sizeof (union in_pktinfo_4_6))];
++  /* Zephyr's recvmsg implementation treats zero-length control headers as
++     unused slots while constructing the result.  POSIX does not require the
++     caller to initialise this output buffer, so make that Zephyr-specific
++     expectation explicit here. */
++  char incmsg[CMSG_SPACE (sizeof (union in_pktinfo_4_6))] = { 0 };
+ #endif // PACKET_DESTINATION_INFO
+   ddsrt_iovec_t msg_iov = {
+     .iov_base = (void *) buf,
+diff --git a/src/core/ddsi/src/ddsi_xmsg.c b/src/core/ddsi/src/ddsi_xmsg.c
+index e814caf0..501a8f45 100644
+--- a/src/core/ddsi/src/ddsi_xmsg.c
++++ b/src/core/ddsi/src/ddsi_xmsg.c
+@@ -1671,3 +1671,11 @@ unsigned ddsi_xpack_packetid (const struct ddsi_xpack *xp)
+ {
+   return xp->packetid;
+ }
++
++#include <stdio.h>
++extern void ddsi_lifecycle_freelist_report(struct ddsi_freelist *,const char *,void (*)(void *));
++static void lifecycle_xmsg(void *p) {
++  struct ddsi_xmsg *m=p;
++  printf("LIFECYCLE_OBJECT owner=xmsg object=%p bytes=%u child=%p child_bytes=%u src=%08x:%08x:%08x\n",p,(unsigned)sizeof(*m),(void*)m->data,(unsigned)(offsetof(struct ddsi_xmsg_data,payload)+m->maxsz),m->data->src.guid_prefix.u[0],m->data->src.guid_prefix.u[1],m->data->src.guid_prefix.u[2]);
++}
++void ddsi_lifecycle_xmsg_report(struct ddsi_xmsgpool *pool) {ddsi_lifecycle_freelist_report(&pool->freelist,"xmsg",lifecycle_xmsg);}
+diff --git a/src/ddsrt/CMakeLists.txt b/src/ddsrt/CMakeLists.txt
+index 2a9c5d21..83f72a2e 100644
+--- a/src/ddsrt/CMakeLists.txt
++++ b/src/ddsrt/CMakeLists.txt
+@@ -23,6 +23,18 @@ include(CheckSymbolExists)
+ option(WITH_LWIP "Use lightweight IP stack" OFF)
+ option(WITH_FREERTOS "Build for FreeRTOS" OFF)
+ 
++option(WITH_ZEPHYR_NATIVE_SYNC "Use native Zephyr synchronization; retain POSIX threads" OFF)
++if(WITH_ZEPHYR_NATIVE_SYNC AND NOT WITH_ZEPHYR)
++ message(FATAL_ERROR "Native synchronization requires Zephyr")
++endif()
++set(DDSRT_LOG_BUFFER_SIZE 2048 CACHE STRING "Per-thread DDSRT diagnostic buffer size in bytes")
++if(NOT DDSRT_LOG_BUFFER_SIZE MATCHES "^[0-9]+$")
++  message(FATAL_ERROR "DDSRT_LOG_BUFFER_SIZE must be a positive integer")
++endif()
++if(DDSRT_LOG_BUFFER_SIZE LESS 64)
++  message(FATAL_ERROR "DDSRT_LOG_BUFFER_SIZE must be at least 64 bytes")
++endif()
++
+ set(source_dir "${CMAKE_CURRENT_SOURCE_DIR}")
+ set(binary_dir "${CMAKE_CURRENT_BINARY_DIR}")
+ 
+@@ -262,7 +274,6 @@ elseif(WITH_ZEPHYR)
+   target_link_libraries(ddsrt INTERFACE Threads::Threads)
+ 
+   list(APPEND headers
+-    "${source_dir}/include/dds/ddsrt/sync/posix.h"
+     "${source_dir}/include/dds/ddsrt/threads/posix.h"
+     "${source_dir}/include/dds/ddsrt/types/posix.h")
+   list(APPEND sources
+@@ -270,9 +281,16 @@ elseif(WITH_ZEPHYR)
+     "${source_dir}/src/heap/posix/heap.c"
+     "${source_dir}/src/process/posix/process.c"
+     "${source_dir}/src/random/posix/random.c"
+-    "${source_dir}/src/sync/posix/sync.c"
+     "${source_dir}/src/threads/posix/threads.c"
+     "${source_dir}/src/time/posix/time.c")
++  if(WITH_ZEPHYR_NATIVE_SYNC)
++    list(APPEND headers "${source_dir}/include/dds/ddsrt/sync/zephyr.h")
++    list(APPEND sources "${source_dir}/src/sync/zephyr/sync.c")
++  else()
++    list(APPEND headers "${source_dir}/include/dds/ddsrt/sync/posix.h")
++    list(APPEND sources "${source_dir}/src/sync/posix/sync.c")
++  endif()
++
+ else()
+   set(CMAKE_THREAD_PREFER_PTHREAD TRUE)
+   find_package(Threads REQUIRED)
+@@ -382,6 +400,7 @@ else()
+ endif()
+ 
+ # Generate configuration file
++set(DDSRT_WITH_ZEPHYR_NATIVE_SYNC ${WITH_ZEPHYR_NATIVE_SYNC})
+ set(DDSRT_WITH_LWIP ${WITH_LWIP})
+ set(DDSRT_WITH_FREERTOS ${WITH_FREERTOS})
+ 
+diff --git a/src/ddsrt/include/dds/config.h.in b/src/ddsrt/include/dds/config.h.in
+index 96720c3e..31d775c3 100644
+--- a/src/ddsrt/include/dds/config.h.in
++++ b/src/ddsrt/include/dds/config.h.in
+@@ -11,6 +11,9 @@
+ #ifndef DDS_CONFIG_H
+ #define DDS_CONFIG_H
+ 
++#define DDSRT_LOG_BUFFER_SIZE @DDSRT_LOG_BUFFER_SIZE@
++
++#cmakedefine DDSRT_WITH_ZEPHYR_NATIVE_SYNC 1
+ #cmakedefine DDSRT_WITH_LWIP 1
+ #cmakedefine DDSRT_WITH_FREERTOS 1
+ 
+diff --git a/src/ddsrt/include/dds/ddsrt/sockets/posix.h b/src/ddsrt/include/dds/ddsrt/sockets/posix.h
+index 1bd504eb..c698cc1e 100644
+--- a/src/ddsrt/include/dds/ddsrt/sockets/posix.h
++++ b/src/ddsrt/include/dds/ddsrt/sockets/posix.h
+@@ -56,13 +56,23 @@ typedef struct ddsrt_socket_ext {
+    for the same group will be skipped */
+ #define DDSRT_MCGROUP_JOIN_ONCE 1
+ 
+-# define INADDR_LOOPBACK 0x7f000001 /* 127.0.0.1 */
+-# define IN_MULTICAST(a) ((((long int) (a)) & 0xf0000000) == 0xe0000000)
++# ifndef INADDR_LOOPBACK
++#   define INADDR_LOOPBACK 0x7f000001 /* 127.0.0.1 */
++# endif
++# ifndef IN_MULTICAST
++#   define IN_MULTICAST(a) ((((long int) (a)) & 0xf0000000) == 0xe0000000)
++# endif
+ 
+ /* Ignored socket options */
+-# define IP_MULTICAST_IF    32
+-# define IP_MULTICAST_TTL   33
+-# define IP_MULTICAST_LOOP  34
++# ifndef IP_MULTICAST_IF
++#   define IP_MULTICAST_IF    32
++# endif
++# ifndef IP_MULTICAST_TTL
++#   define IP_MULTICAST_TTL   33
++# endif
++# ifndef IP_MULTICAST_LOOP
++#   define IP_MULTICAST_LOOP  34
++# endif
+ 
+ /* for ddsrt_getifaddrs */
+ # define IFF_UP              0x1
+diff --git a/src/ddsrt/include/dds/ddsrt/sync.h b/src/ddsrt/include/dds/ddsrt/sync.h
+index bacf7167..c1dec182 100644
+--- a/src/ddsrt/include/dds/ddsrt/sync.h
++++ b/src/ddsrt/include/dds/ddsrt/sync.h
+@@ -17,7 +17,9 @@
+ #include "dds/ddsrt/retcode.h"
+ #include "dds/ddsrt/attributes.h"
+ 
+-#if DDSRT_WITH_FREERTOS
++#if DDSRT_WITH_ZEPHYR_NATIVE_SYNC
++#include "dds/ddsrt/sync/zephyr.h"
++#elif DDSRT_WITH_FREERTOS
+ #include "dds/ddsrt/sync/freertos.h"
+ #elif _WIN32
+ #include "dds/ddsrt/sync/windows.h"
+diff --git a/src/ddsrt/src/environ/zephyr/environ.c b/src/ddsrt/src/environ/zephyr/environ.c
+index 5db647fb..4d869492 100644
+--- a/src/ddsrt/src/environ/zephyr/environ.c
++++ b/src/ddsrt/src/environ/zephyr/environ.c
+@@ -36,9 +36,9 @@ ddsrt_getenv(const char *name, const char **value)
+   if (!isenvvar(name))
+     return DDS_RETCODE_BAD_PARAMETER;
+   
+-  /* poor mans getenv, good enough for CYCLONEDDS_URI */
++  /* Zephyr may leave environ NULL when no environment was provided. */
+   name_len = strlen(name);
+-  for (ep = environ; *ep != NULL; ep++)
++  for (ep = environ; ep != NULL && *ep != NULL; ep++)
+   {
+     if (!strncmp(*ep, name, name_len) && (*ep)[name_len] == '=') {
+       *value = *ep + name_len + 1;
+diff --git a/src/ddsrt/src/ifaddrs/zephyr/ifaddrs.c b/src/ddsrt/src/ifaddrs/zephyr/ifaddrs.c
+index 4df20dd1..f147b28f 100644
+--- a/src/ddsrt/src/ifaddrs/zephyr/ifaddrs.c
++++ b/src/ddsrt/src/ifaddrs/zephyr/ifaddrs.c
+@@ -58,10 +58,10 @@ static void netif_callback(struct net_if *iface, void *cb_data)
+   ddsrt_ifaddrs_t *ifa;
+   struct ifaddrs_data *data = (struct ifaddrs_data*)cb_data;
+ 
+-
+   if ((data->rc != DDS_RETCODE_OK)
+ #if defined(CONFIG_NET_L2_ETHERNET) && defined(CONFIG_NET_L2_DUMMY)
+-    || ((net_if_l2(iface) != &NET_L2_GET_NAME(ETHERNET)) && (net_if_l2(iface) != &NET_L2_GET_NAME(DUMMY)))
++    || ((net_if_l2(iface) != &NET_L2_GET_NAME(ETHERNET)) &&
++        (net_if_l2(iface) != &NET_L2_GET_NAME(DUMMY)))
+ #elif defined(CONFIG_NET_L2_ETHERNET)
+     || (net_if_l2(iface) != &NET_L2_GET_NAME(ETHERNET))
+ #elif defined(CONFIG_NET_L2_DUMMY)
+@@ -72,105 +72,92 @@ static void netif_callback(struct net_if *iface, void *cb_data)
+     return;
+   }
+ 
+-  if (data->getv4 && iface->config.ip.ipv4) {
+-    struct net_if_ipv4 *cfg = iface->config.ip.ipv4;
+-    struct net_if_addr *addr = NULL;
+-    int i;
+-    for (i = 0; i < NET_IF_MAX_IPV4_ADDR && !addr; i++) {
+-      if (cfg->unicast[i].is_used &&
+-          cfg->unicast[i].addr_state == NET_ADDR_PREFERRED &&
+-          cfg->unicast[i].address.family == AF_INET) {
+-        addr = &cfg->unicast[i];
+-      }
+-    }
++  if (data->getv4) {
++    const struct net_in_addr *addr =
++      net_if_ipv4_get_global_addr(iface, NET_ADDR_PREFERRED);
+ 
+-    ifa = ddsrt_calloc_s(1, sizeof(ddsrt_ifaddrs_t));
+-    if (!ifa) {
+-      data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
+-    } else {
+-      ifa->name = ddsrt_strdup(iface->if_dev->dev->name);
+-      if (addr) {
+-        ifa->addr = ddsrt_calloc_s(1, sizeof(struct sockaddr_in));
+-        ifa->netmask = ddsrt_calloc_s(1, sizeof(struct sockaddr_in));
+-        ifa->broadaddr = ddsrt_calloc_s(1, sizeof(struct sockaddr_in));
+-      }
+-      if (!ifa->name || (addr && (!ifa->addr || !ifa->netmask || !ifa->broadaddr))) {
++    if (addr != NULL) {
++      ifa = ddsrt_calloc_s(1, sizeof(ddsrt_ifaddrs_t));
++      if (!ifa) {
+         data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
+       } else {
+-        ifa->type = DDSRT_IFTYPE_UNKNOWN;
+-        ifa->flags = getflags(iface);
+-        ifa->index = net_if_get_by_iface(iface);
+-
+-        if (addr) {
+-          net_ipaddr_copy(&(net_sin(ifa->addr)->sin_addr), &(addr->address.in_addr));
++        ifa->name = ddsrt_strdup(net_if_get_device(iface)->name);
++        ifa->addr = ddsrt_calloc_s(1, sizeof(*ifa->addr));
++        ifa->netmask = ddsrt_calloc_s(1, sizeof(*ifa->netmask));
++        ifa->broadaddr = ddsrt_calloc_s(1, sizeof(*ifa->broadaddr));
++
++        if (!ifa->name || !ifa->addr || !ifa->netmask || !ifa->broadaddr) {
++          data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
++        } else {
++          ifa->type = DDSRT_IFTYPE_UNKNOWN;
++          ifa->flags = getflags(iface);
++          ifa->index = net_if_get_by_iface(iface);
++
++          net_ipaddr_copy(&(net_sin(ifa->addr)->sin_addr), addr);
+           ifa->addr->sa_family = AF_INET;
+ 
+-          net_ipaddr_copy(&(net_sin(ifa->netmask)->sin_addr), &(cfg->netmask));
++          const struct net_in_addr netmask =
++            net_if_ipv4_get_netmask_by_addr(iface, addr);
++          net_ipaddr_copy(&(net_sin(ifa->netmask)->sin_addr), &netmask);
+           ifa->netmask->sa_family = AF_INET;
+ 
+-          ((struct sockaddr_in*)ifa->broadaddr)->sin_addr.s_addr = (net_sin(ifa->addr)->sin_addr.s_addr & net_sin(ifa->netmask)->sin_addr.s_addr) | ~net_sin(ifa->netmask)->sin_addr.s_addr;
++          ((struct sockaddr_in*)ifa->broadaddr)->sin_addr.s_addr =
++            (net_sin(ifa->addr)->sin_addr.s_addr &
++             net_sin(ifa->netmask)->sin_addr.s_addr) |
++            ~net_sin(ifa->netmask)->sin_addr.s_addr;
+           ifa->broadaddr->sa_family = AF_INET;
+         }
+       }
+-    }
+ 
+-    if (data->rc == DDS_RETCODE_OK) {
+-      if (data->prev) {
+-        data->prev->next = ifa;
++      if (data->rc == DDS_RETCODE_OK) {
++        if (data->prev) {
++          data->prev->next = ifa;
++        } else {
++          data->first = ifa;
++        }
++        data->prev = ifa;
+       } else {
+-        data->first = ifa;
++        ddsrt_freeifaddrs(ifa);
+       }
+-      data->prev = ifa;
+-    } else {
+-      ddsrt_freeifaddrs(ifa);
+     }
+   }
+ 
+ #if DDSRT_HAVE_IPV6
+-  if (data->getv6 && iface->config.ip.ipv6) {
+-    struct net_if_ipv6 *cfg = iface->config.ip.ipv6;
+-    struct net_if_addr *addr = NULL;
+-    int i;
+-    for (i = 0; i < NET_IF_MAX_IPV6_ADDR; i++) {
+-      if (cfg->unicast[i].is_used &&
+-          cfg->unicast[i].addr_state == NET_ADDR_PREFERRED &&
+-          cfg->unicast[i].address.family == AF_INET6 &&
+-          !net_ipv6_is_ll_addr(&cfg->unicast[i].address.in6_addr)) {
+-        addr = &cfg->unicast[i];
+-      }
+-    }
+-
+-    ifa = ddsrt_calloc_s(1, sizeof(ddsrt_ifaddrs_t));
+-    if (!ifa) {
+-      data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
+-    } else {
+-      ifa->name = ddsrt_strdup(iface->if_dev->dev->name);
+-      if (addr) {
+-        ifa->addr = ddsrt_calloc_s(1, sizeof(struct sockaddr_in6));
+-      }
+-      if (!ifa->name || (addr && (!ifa->addr))) {
++  if (data->getv6) {
++    struct net_if *address_iface = iface;
++    const struct net_in6_addr *addr =
++      net_if_ipv6_get_global_addr(NET_ADDR_PREFERRED, &address_iface);
++
++    if (addr != NULL) {
++      ifa = ddsrt_calloc_s(1, sizeof(ddsrt_ifaddrs_t));
++      if (!ifa) {
+         data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
+       } else {
+-        ifa->type = DDSRT_IFTYPE_UNKNOWN;
+-        ifa->flags = getflags(iface);
+-        ifa->index = net_if_get_by_iface(iface);
++        ifa->name = ddsrt_strdup(net_if_get_device(iface)->name);
++        ifa->addr = ddsrt_calloc_s(1, sizeof(*ifa->addr));
+ 
+-        if (addr) {
+-          net_ipaddr_copy(&(net_sin6(ifa->addr)->sin6_addr), &(addr->address.in6_addr));
++        if (!ifa->name || !ifa->addr) {
++          data->rc = DDS_RETCODE_OUT_OF_RESOURCES;
++        } else {
++          ifa->type = DDSRT_IFTYPE_UNKNOWN;
++          ifa->flags = getflags(iface);
++          ifa->index = net_if_get_by_iface(iface);
++
++          net_ipaddr_copy(&(net_sin6(ifa->addr)->sin6_addr), addr);
+           ifa->addr->sa_family = AF_INET6;
+         }
+       }
+-    }
+ 
+-    if (data->rc == DDS_RETCODE_OK) {
+-      if (data->prev) {
+-        data->prev->next = ifa;
++      if (data->rc == DDS_RETCODE_OK) {
++        if (data->prev) {
++          data->prev->next = ifa;
++        } else {
++          data->first = ifa;
++        }
++        data->prev = ifa;
+       } else {
+-        data->first = ifa;
++        ddsrt_freeifaddrs(ifa);
+       }
+-      data->prev = ifa;
+-    } else {
+-      ddsrt_freeifaddrs(ifa);
+     }
+   }
+ #endif
+diff --git a/src/ddsrt/src/log.c b/src/ddsrt/src/log.c
+index 4afb1dcb..001e26e2 100644
+--- a/src/ddsrt/src/log.c
++++ b/src/ddsrt/src/log.c
+@@ -14,6 +14,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "dds/config.h"
+ #include "dds/ddsrt/log.h"
+ #include "dds/ddsrt/sync.h"
+ #include "dds/ddsrt/threads.h"
+@@ -26,8 +27,10 @@
+ 
+ #define BUF_OFFSET HDR_LEN
+ 
++DDSRT_STATIC_ASSERT (DDSRT_LOG_BUFFER_SIZE >= 64);
++
+ typedef struct {
+-  char buf[2048];
++  char buf[DDSRT_LOG_BUFFER_SIZE];
+   size_t pos;
+ } log_buffer_t;
+ 
+@@ -242,15 +245,17 @@ static void vlog1 (const struct ddsrt_log_cfg_impl *cfg, uint32_t cat, uint32_t
+     if (n >= 0 && (size_t) n < nrem) {
+       lb->pos += (size_t) n;
+     } else {
+-      lb->pos += nrem;
++      /* Keep one byte for the terminator, including after truncation. */
++      lb->pos += nrem - 1;
+       trunc = 1;
+     }
+     if (trunc) {
+       static const char msg[] = "(trunc)\n";
+       const size_t msglen = sizeof (msg) - 1;
+-      assert (lb->pos <= sizeof (lb->buf));
++      assert (lb->pos < sizeof (lb->buf));
+       assert (lb->pos >= msglen);
+       memcpy (lb->buf + lb->pos - msglen, msg, msglen);
++      lb->buf[lb->pos] = 0;
+     }
+   }
+ 
+diff --git a/src/ddsrt/src/sockets/posix/socket.c b/src/ddsrt/src/sockets/posix/socket.c
+index d702f4b9..cd4e5c40 100644
+--- a/src/ddsrt/src/sockets/posix/socket.c
++++ b/src/ddsrt/src/sockets/posix/socket.c
+@@ -450,13 +450,13 @@ ddsrt_recv(
+   return recv_error_to_retcode(errno);
+ }
+ 
+-#if (LWIP_SOCKET && !defined(recvmsg)) || defined(__ZEPHYR__)
+-static ssize_t recvmsg(int sockfd, struct msghdr *msg, int flags)
++#if defined(__ZEPHYR__) || (LWIP_SOCKET && !defined(recvmsg))
++static ssize_t recvmsg_fallback(int sockfd, struct msghdr *msg, int flags)
+ {
+   assert(msg->msg_iovlen == 1);
+-  assert(msg->msg_controllen == 0);
+ 
+   msg->msg_flags = 0;
++  msg->msg_controllen = 0;
+ 
+   return recvfrom(
+     sockfd,
+@@ -466,7 +466,7 @@ static ssize_t recvmsg(int sockfd, struct msghdr *msg, int flags)
+     msg->msg_name,
+    &msg->msg_namelen);
+ }
+-#endif /* LWIP_SOCKET */
++#endif /* __ZEPHYR__ || (LWIP_SOCKET && !defined(recvmsg)) */
+ 
+ dds_return_t
+ ddsrt_recvmsg(
+@@ -477,7 +477,12 @@ ddsrt_recvmsg(
+ {
+   ssize_t n;
+ 
+-  if ((n = recvmsg(sockext->sock, msg, flags)) != -1) {
++#if defined(__ZEPHYR__) || (LWIP_SOCKET && !defined(recvmsg))
++  n = recvmsg_fallback(sockext->sock, msg, flags);
++#else
++  n = recvmsg(sockext->sock, msg, flags);
++#endif
++  if (n != -1) {
+     assert(n >= 0);
+     *rcvd = (size_t) n;
+     return DDS_RETCODE_OK;
+diff --git a/src/ddsrt/src/sync/posix/sync.c b/src/ddsrt/src/sync/posix/sync.c
+index 2343828c..99f5e5bf 100644
+--- a/src/ddsrt/src/sync/posix/sync.c
++++ b/src/ddsrt/src/sync/posix/sync.c
+@@ -175,6 +175,13 @@ static bool ddsrt_cond_waituntil_impl (pthread_cond_t *cond, pthread_mutex_t *mu
+     case 0:
+       return true;
+     case ETIMEDOUT:
++#if defined(__ZEPHYR__) && defined(CYCLONEDDS_ZEPHYR_CONDVAR_TIMEOUT_RELOCK)
++      /* Zephyr v4.4.0's k_condvar_wait() leaves the mutex unlocked on a
++         timeout (fixed upstream by Zephyr commit 5c6c6837cc4).  POSIX
++         requires pthread_cond_timedwait() to return with it locked. */
++      if (pthread_mutex_lock (mutex) != 0)
++        abort ();
++#endif
+       return false;
+     default:
+       break;
+diff --git a/src/ddsrt/src/threads/posix/threads.c b/src/ddsrt/src/threads/posix/threads.c
+index aae0fea5..808af575 100644
+--- a/src/ddsrt/src/threads/posix/threads.c
++++ b/src/ddsrt/src/threads/posix/threads.c
+@@ -406,7 +406,7 @@ ddsrt_thread_create (
+       goto err;
+     }
+ 
+-#if !defined(__ZEPHYR__)
++#if !defined(__ZEPHYR__) || defined(CYCLONEDDS_ZEPHYR_EXPLICIT_SCHED)
+     if ((result = pthread_attr_setinheritsched (&pattr, PTHREAD_EXPLICIT_SCHED)) != 0)
+     {
+       DDS_ERROR("ddsrt_thread_create(%s): pthread_attr_setinheritsched(EXPLICIT) failed with error %d\n", name, result);
+diff --git a/src/ddsrt/tests/log.c b/src/ddsrt/tests/log.c
+index 58c424ff..462dba57 100644
+--- a/src/ddsrt/tests/log.c
++++ b/src/ddsrt/tests/log.c
+@@ -19,6 +19,7 @@
+ #include <AvailabilityMacros.h>
+ #endif /* __APPLE__ */
+ 
++#include "dds/config.h"
+ #include "CUnit/Test.h"
+ #include "CUnit/Theory.h"
+ #include "dds/ddsrt/heap.h"
+@@ -322,6 +323,29 @@ CU_Test(dds_log, newline_terminates, .fini=reset)
+ #endif
+ }
+ 
++/* The truncated record must still be a terminated string for custom sinks. */
++CU_Test(dds_log, truncated_record_terminated, .fini=reset)
++{
++#if HAVE_FMEMOPEN
++  char *msg = NULL;
++  const size_t input_size = (size_t) DDSRT_LOG_BUFFER_SIZE * 2;
++  char *input = ddsrt_malloc(input_size);
++  CU_ASSERT_NEQ_FATAL(input, NULL);
++  memset(input, 'x', input_size - 1);
++  input[input_size - 1] = 0;
++
++  dds_set_log_sink(&copy, &msg);
++  DDS_ERROR("%s\n", input);
++  CU_ASSERT_NEQ_FATAL(msg, NULL);
++  size_t len = strlen(msg);
++  CU_ASSERT_LT(len, (size_t) DDSRT_LOG_BUFFER_SIZE);
++  CU_ASSERT_GT_FATAL(len, sizeof("(trunc)\n") - 2);
++  CU_ASSERT_STREQ(msg + len - (sizeof("(trunc)\n") - 1), "(trunc)\n");
++  ddsrt_free(input);
++  ddsrt_free(msg);
++#endif
++}
++
+ /* Nothing must be written unless a category is enabled. */
+ CU_Test(dds_log, disabled_categories_discarded, .fini=reset)
+ {
+diff --git a/src/ddsrt/include/dds/ddsrt/sync/zephyr.h b/src/ddsrt/include/dds/ddsrt/sync/zephyr.h
+new file mode 100644
+index 00000000..32b29578
+--- /dev/null
++++ b/src/ddsrt/include/dds/ddsrt/sync/zephyr.h
+@@ -0,0 +1,40 @@
++// Copyright(c) 2026 Javier Blanco
++// SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
++
++#ifndef DDSRT_ZEPHYR_SYNC_H
++#define DDSRT_ZEPHYR_SYNC_H
++
++#include <stdint.h>
++#include <zephyr/kernel.h>
++
++typedef struct {
++  struct k_mutex mutex;
++  struct k_spinlock state_lock;
++  k_tid_t owner;
++  unsigned int acquisitions;
++  unsigned int waiters;
++} ddsrt_mutex_t;
++
++typedef struct {
++  struct k_condvar cond;
++  atomic_t waiters;
++} ddsrt_cond_t;
++
++typedef ddsrt_cond_t ddsrt_cond_wctime_t;
++typedef ddsrt_cond_t ddsrt_cond_mtime_t;
++typedef ddsrt_cond_t ddsrt_cond_etime_t;
++
++typedef struct {
++  struct k_mutex guard;
++  struct k_condvar changed;
++  unsigned int readers;
++  unsigned int waiting_writers;
++  k_tid_t writer;
++} ddsrt_rwlock_t;
++
++typedef struct {
++  unsigned char state;
++} ddsrt_once_t;
++#define DDSRT_ONCE_INIT { 0 }
++
++#endif /* DDSRT_ZEPHYR_SYNC_H */
+diff --git a/src/ddsrt/src/sync/zephyr/sync.c b/src/ddsrt/src/sync/zephyr/sync.c
+new file mode 100644
+index 00000000..58b9b2bb
+--- /dev/null
++++ b/src/ddsrt/src/sync/zephyr/sync.c
+@@ -0,0 +1,314 @@
++// Copyright(c) 2026 Javier Blanco
++// SPDX-License-Identifier: EPL-2.0 OR BSD-3-Clause
++
++#include <assert.h>
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdlib.h>
++
++#include "dds/ddsrt/sync.h"
++#include "dds/ddsrt/time.h"
++
++/* DDSRT still uses POSIX threads and clocks with this experimental option. */
++static void check(int result)
++{
++  if (result != 0)
++    abort();
++}
++
++void ddsrt_mutex_init(ddsrt_mutex_t *mutex)
++{
++  check(k_mutex_init(&mutex->mutex));
++  mutex->state_lock = (struct k_spinlock) { 0 };
++  mutex->owner = NULL;
++  mutex->acquisitions = 0;
++  mutex->waiters = 0;
++}
++
++void ddsrt_mutex_destroy(ddsrt_mutex_t *mutex)
++{
++  k_spinlock_key_t key = k_spin_lock(&mutex->state_lock);
++  bool idle = mutex->owner == NULL && mutex->acquisitions == 0 && mutex->waiters == 0;
++  k_spin_unlock(&mutex->state_lock, key);
++  if (!idle)
++    abort();
++  /* Zephyr has no k_mutex_destroy; reinitialization is supported. */
++}
++
++void ddsrt_mutex_lock(ddsrt_mutex_t *mutex)
++{
++  k_spinlock_key_t key = k_spin_lock(&mutex->state_lock);
++  mutex->waiters++;
++  k_spin_unlock(&mutex->state_lock, key);
++  check(k_mutex_lock(&mutex->mutex, K_FOREVER));
++  key = k_spin_lock(&mutex->state_lock);
++  mutex->waiters--;
++  if (mutex->owner == k_current_get()) {
++    mutex->acquisitions++;
++  } else {
++    mutex->owner = k_current_get();
++    mutex->acquisitions = 1;
++  }
++  k_spin_unlock(&mutex->state_lock, key);
++}
++
++bool ddsrt_mutex_trylock(ddsrt_mutex_t *mutex)
++{
++  k_spinlock_key_t key = k_spin_lock(&mutex->state_lock);
++  bool self_owned = mutex->owner == k_current_get();
++  k_spin_unlock(&mutex->state_lock, key);
++  /* pthread_mutex_trylock on the default DDSRT mutex is not recursive. */
++  if (self_owned)
++    return false;
++  int result = k_mutex_lock(&mutex->mutex, K_NO_WAIT);
++  if (result == -EBUSY)
++    return false;
++  check(result);
++  key = k_spin_lock(&mutex->state_lock);
++  assert(mutex->owner == NULL);
++  mutex->owner = k_current_get();
++  mutex->acquisitions = 1;
++  k_spin_unlock(&mutex->state_lock, key);
++  return true;
++}
++
++void ddsrt_mutex_unlock(ddsrt_mutex_t *mutex)
++{
++  k_spinlock_key_t key = k_spin_lock(&mutex->state_lock);
++  bool owned = mutex->owner == k_current_get() && mutex->acquisitions > 0;
++  if (owned && --mutex->acquisitions == 0)
++    mutex->owner = NULL;
++  k_spin_unlock(&mutex->state_lock, key);
++  if (!owned)
++    abort();
++  check(k_mutex_unlock(&mutex->mutex));
++}
++
++static void cond_init(ddsrt_cond_t *cond)
++{
++  check(k_condvar_init(&cond->cond));
++  atomic_set(&cond->waiters, 0);
++}
++
++static void cond_destroy(ddsrt_cond_t *cond)
++{
++  if (atomic_get(&cond->waiters) != 0)
++    abort();
++  /* Zephyr has no k_condvar_destroy; reinitialization is supported. */
++}
++
++static int cond_wait(ddsrt_cond_t *cond, ddsrt_mutex_t *mutex, k_timeout_t timeout)
++{
++  k_spinlock_key_t key = k_spin_lock(&mutex->state_lock);
++  bool owned_once = mutex->owner == k_current_get() && mutex->acquisitions == 1;
++  if (owned_once) {
++    mutex->owner = NULL;
++    mutex->acquisitions = 0;
++    mutex->waiters++;
++  }
++  k_spin_unlock(&mutex->state_lock, key);
++  if (!owned_once)
++    abort();
++
++  atomic_inc(&cond->waiters);
++  int result = k_condvar_wait(&cond->cond, &mutex->mutex, timeout);
++  atomic_dec(&cond->waiters);
++  key = k_spin_lock(&mutex->state_lock);
++  assert(mutex->owner == NULL);
++  mutex->waiters--;
++  mutex->owner = k_current_get();
++  mutex->acquisitions = 1;
++  k_spin_unlock(&mutex->state_lock, key);
++  if (result != 0 && result != -EAGAIN)
++    abort();
++  return result;
++}
++
++static void cond_wait_forever(ddsrt_cond_t *cond, ddsrt_mutex_t *mutex)
++{
++  check(cond_wait(cond, mutex, K_FOREVER));
++}
++
++static int64_t clock_now(unsigned int clock)
++{
++  switch (clock) {
++    case 0: return ddsrt_time_wallclock().v;
++    case 1: return ddsrt_time_monotonic().v;
++    default: return ddsrt_time_elapsed().v;
++  }
++}
++
++static k_timeout_t finite_timeout(int64_t remaining_ns)
++{
++  BUILD_ASSERT(CONFIG_SYS_CLOCK_TICKS_PER_SEC > 0 &&
++               CONFIG_SYS_CLOCK_TICKS_PER_SEC <= 1000000000,
++               "tick conversion requires a positive rate at most 1 GHz");
++#ifdef CONFIG_TIMEOUT_64BIT
++  const uint64_t max_ticks = INT64_MAX / 4;
++#else
++  const uint64_t max_ticks = INT32_MAX / 4;
++#endif
++  const uint64_t hz = CONFIG_SYS_CLOCK_TICKS_PER_SEC;
++  const uint64_t seconds = (uint64_t)remaining_ns / DDS_NSECS_IN_SEC;
++  const uint64_t nanos = (uint64_t)remaining_ns % DDS_NSECS_IN_SEC;
++  uint64_t ticks;
++  if (seconds >= max_ticks / hz) {
++    ticks = max_ticks;
++  } else {
++    ticks = seconds * hz +
++      (nanos * hz + DDS_NSECS_IN_SEC - 1) / DDS_NSECS_IN_SEC;
++    if (ticks > max_ticks)
++      ticks = max_ticks;
++  }
++  if (ticks == 0)
++    ticks = 1;
++  return K_TICKS((k_ticks_t)ticks);
++}
++
++static bool cond_waituntil(ddsrt_cond_t *cond, ddsrt_mutex_t *mutex,
++                           int64_t deadline, unsigned int clock)
++{
++  if (deadline == DDS_NEVER) {
++    cond_wait_forever(cond, mutex);
++    return true;
++  }
++  for (;;) {
++    int64_t now = clock_now(clock);
++    if (now < 0)
++      abort();
++    if (deadline <= now)
++      return false;
++    if (cond_wait(cond, mutex, finite_timeout(deadline - now)) == 0)
++      return true;
++    /* A chunk or a rounded timeout expired; retain the original deadline. */
++  }
++}
++
++#define COND_VARIANT(suffix, type, clock) \
++  void ddsrt_cond##suffix##_init(type *cond) { cond_init(cond); } \
++  void ddsrt_cond##suffix##_destroy(type *cond) { cond_destroy(cond); } \
++  void ddsrt_cond##suffix##_wait(type *cond, ddsrt_mutex_t *mutex) \
++    { cond_wait_forever(cond, mutex); } \
++  void ddsrt_cond##suffix##_signal(type *cond) \
++    { check(k_condvar_signal(&cond->cond)); } \
++  void ddsrt_cond##suffix##_broadcast(type *cond) \
++    { if (k_condvar_broadcast(&cond->cond) < 0) abort(); }
++
++COND_VARIANT(, ddsrt_cond_t, 0)
++COND_VARIANT(_wctime, ddsrt_cond_wctime_t, 0)
++COND_VARIANT(_mtime, ddsrt_cond_mtime_t, 1)
++COND_VARIANT(_etime, ddsrt_cond_etime_t, 2)
++
++bool ddsrt_cond_wctime_waituntil(ddsrt_cond_wctime_t *cond, ddsrt_mutex_t *mutex,
++                                  ddsrt_wctime_t abstime)
++{ return cond_waituntil(cond, mutex, abstime.v, 0); }
++bool ddsrt_cond_mtime_waituntil(ddsrt_cond_mtime_t *cond, ddsrt_mutex_t *mutex,
++                                 ddsrt_mtime_t abstime)
++{ return cond_waituntil(cond, mutex, abstime.v, 1); }
++bool ddsrt_cond_etime_waituntil(ddsrt_cond_etime_t *cond, ddsrt_mutex_t *mutex,
++                                 ddsrt_etime_t abstime)
++{ return cond_waituntil(cond, mutex, abstime.v, 2); }
++
++void ddsrt_rwlock_init(ddsrt_rwlock_t *rwlock)
++{
++  check(k_mutex_init(&rwlock->guard));
++  check(k_condvar_init(&rwlock->changed));
++  rwlock->readers = 0;
++  rwlock->waiting_writers = 0;
++  rwlock->writer = NULL;
++}
++
++void ddsrt_rwlock_destroy(ddsrt_rwlock_t *rwlock)
++{
++  check(k_mutex_lock(&rwlock->guard, K_FOREVER));
++  bool idle = rwlock->readers == 0 && rwlock->waiting_writers == 0 && rwlock->writer == NULL;
++  check(k_mutex_unlock(&rwlock->guard));
++  if (!idle)
++    abort();
++}
++
++void ddsrt_rwlock_read(ddsrt_rwlock_t *rwlock)
++{
++  check(k_mutex_lock(&rwlock->guard, K_FOREVER));
++  while (rwlock->writer != NULL || rwlock->waiting_writers != 0)
++    check(k_condvar_wait(&rwlock->changed, &rwlock->guard, K_FOREVER));
++  rwlock->readers++;
++  check(k_mutex_unlock(&rwlock->guard));
++}
++
++void ddsrt_rwlock_write(ddsrt_rwlock_t *rwlock)
++{
++  check(k_mutex_lock(&rwlock->guard, K_FOREVER));
++  rwlock->waiting_writers++;
++  while (rwlock->writer != NULL || rwlock->readers != 0)
++    check(k_condvar_wait(&rwlock->changed, &rwlock->guard, K_FOREVER));
++  rwlock->waiting_writers--;
++  rwlock->writer = k_current_get();
++  check(k_mutex_unlock(&rwlock->guard));
++}
++
++bool ddsrt_rwlock_tryread(ddsrt_rwlock_t *rwlock)
++{
++  int result = k_mutex_lock(&rwlock->guard, K_NO_WAIT);
++  if (result == -EBUSY)
++    return false;
++  check(result);
++  bool acquired = rwlock->writer == NULL && rwlock->waiting_writers == 0;
++  if (acquired)
++    rwlock->readers++;
++  check(k_mutex_unlock(&rwlock->guard));
++  return acquired;
++}
++
++bool ddsrt_rwlock_trywrite(ddsrt_rwlock_t *rwlock)
++{
++  int result = k_mutex_lock(&rwlock->guard, K_NO_WAIT);
++  if (result == -EBUSY)
++    return false;
++  check(result);
++  bool acquired = rwlock->writer == NULL && rwlock->readers == 0;
++  if (acquired)
++    rwlock->writer = k_current_get();
++  check(k_mutex_unlock(&rwlock->guard));
++  return acquired;
++}
++
++void ddsrt_rwlock_unlock(ddsrt_rwlock_t *rwlock)
++{
++  check(k_mutex_lock(&rwlock->guard, K_FOREVER));
++  if (rwlock->writer == k_current_get()) {
++    rwlock->writer = NULL;
++  } else if (rwlock->readers > 0) {
++    rwlock->readers--;
++  } else {
++    abort();
++  }
++  if (rwlock->writer == NULL && rwlock->readers == 0 &&
++      k_condvar_broadcast(&rwlock->changed) < 0)
++    abort();
++  check(k_mutex_unlock(&rwlock->guard));
++}
++
++K_MUTEX_DEFINE(once_guard);
++K_CONDVAR_DEFINE(once_changed);
++
++void ddsrt_once(ddsrt_once_t *control, ddsrt_once_fn init_fn)
++{
++  check(k_mutex_lock(&once_guard, K_FOREVER));
++  while (control->state == 1)
++    check(k_condvar_wait(&once_changed, &once_guard, K_FOREVER));
++  if (control->state == 2) {
++    check(k_mutex_unlock(&once_guard));
++    return;
++  }
++  assert(control->state == 0);
++  control->state = 1;
++  check(k_mutex_unlock(&once_guard));
++  init_fn();
++  check(k_mutex_lock(&once_guard, K_FOREVER));
++  control->state = 2;
++  if (k_condvar_broadcast(&once_changed) < 0)
++    abort();
++  check(k_mutex_unlock(&once_guard));
++}

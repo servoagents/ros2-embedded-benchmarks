@@ -1,0 +1,14 @@
+diff --git a/zephyr/cmake/nros_cargo_build.cmake b/zephyr/cmake/nros_cargo_build.cmake
+index efe6652..81640ad 100644
+--- a/zephyr/cmake/nros_cargo_build.cmake
++++ b/zephyr/cmake/nros_cargo_build.cmake
+@@ -79,6 +79,9 @@ function(nros_detect_rust_target)
+             # guessed, since nothing in this repo builds it.
+             set(NROS_RUST_TARGET "i686-unknown-linux-gnu" PARENT_SCOPE)
+         endif()
++    elseif(CONFIG_SOC_ESP32C6_HPCORE)
++        # C6 HP core is RV32IMAC, soft-float ILP32, matching Zephyr's C ABI.
++        set(NROS_RUST_TARGET "riscv32imac-unknown-none-elf" PARENT_SCOPE)
+     elseif(CONFIG_CPU_CORTEX_M3)
+         set(NROS_RUST_TARGET "thumbv7m-none-eabi" PARENT_SCOPE)
+     elseif(CONFIG_CPU_CORTEX_M4 OR CONFIG_CPU_CORTEX_M7)

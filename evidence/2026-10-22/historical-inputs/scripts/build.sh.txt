@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/env.sh"
+app="${1:?usage: build.sh tls|condvar|udp_control|nano_probe|nano_ros|micro_ros|ros2_zephyr}"
+case "$app" in
+  tls|condvar|udp_control|nano_probe|nano_ros|micro_ros|ros2_zephyr) ;;
+  *) echo 'Unknown build target' >&2; exit 2;;
+esac
+mkdir -p "$BENCH_ROOT/results"
+args=(-DZEPHYR_MODULES="$BENCH_MODULES")
+if [[ "$app" != tls && "$app" != condvar ]]; then
+  python "$BENCH_ROOT/scripts/configure_local.py"
+  args+=(-DBENCH_CREDENTIALS_DIR="$BENCH_ROOT/.local")
+fi
+if [[ "$app" == nano_probe || "$app" == nano_ros ]]; then
+  export RUSTUP_HOME="$BENCH_ROOT/deps/rustup" CARGO_HOME="$BENCH_ROOT/deps/cargo"
+  export PATH="$HOME/.cargo/bin:$PATH"
+  export NROS_CLI="$BENCH_ROOT/deps/nano-ros/packages/cli/target/release/nros"
+  args+=(-DBENCH_PEER_IP="${BENCH_PEER_IP:-192.168.0.248}" -DNANO_ROS_DIR="$BENCH_ROOT/deps/nano-ros" -DNROS_CARGO_PROFILE="${BENCH_NROS_PROFILE:-nros-relwithdebinfo}")
+fi
+if [[ "$app" == micro_ros ]]; then
+  : "${BENCH_PEER_IP:?Set BENCH_PEER_IP to the Agent host IPv4 address}"
+  args+=(-DMICRO_ROS_MODULE_DIR="$BENCH_ROOT/deps/micro_ros_zephyr_module" -DBENCH_PEER_IP="$BENCH_PEER_IP")
+fi
+if [[ "$app" == ros2_zephyr ]]; then
+  : "${BENCH_PEER_IP:?Set BENCH_PEER_IP to the host address on the test network}"
+  args+=(-DROS2_ZEPHYR_DIR="$BENCH_ROOT/deps/ros2_zephyr"
+    -DROS2_ZEPHYR_DEPS_ROOT="$LAB_ROOT/ros2_zephyr/build/deps/kilted"
+    -DROS2_ZEPHYR_CYCLONEDDS_SOURCE="$LAB_ROOT/ros2_zephyr/build/deps/kilted/platform/src/eclipse/cyclonedds"
+    -DROS2_ZEPHYR_HOST_IDLC="$LAB_ROOT/ros2_zephyr/build/host/kilted/cyclonedds-install/bin/idlc"
+    -DROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC=OFF -DBENCH_PEER_IP="$BENCH_PEER_IP")
+fi
+cd "$BENCH_ROOT/deps"
+west build -b "$BENCH_BOARD" "$BENCH_ROOT/firmware/$app" -d "$BENCH_ROOT/build/$app" \
+  -o=-j"${BENCH_JOBS:-2}" -- "${args[@]}"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+docker run --rm --name bench-c6-agent-build --network host --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD:/bench" -w /bench --entrypoint bash \
+  sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8 -lc '
+source /opt/ros/kilted/setup.bash
+CMAKE_BUILD_PARALLEL_LEVEL=2 colcon --log-base log/agent-default build \
+ --base-paths deps/micro-ROS-Agent deps/micro_ros_zephyr_module/modules/libmicroros/micro_ros_src/src/micro_ros_msgs \
+ --build-base build/agent-default --install-base build/agent-default-install \
+ --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF'

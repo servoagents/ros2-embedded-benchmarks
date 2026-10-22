@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/env.sh"
+app="${1:?usage: flash.sh tls|condvar|udp_control|micro_ros|nano_ros|ros2_zephyr DEVICE}"
+device="${2:?Specify the physical serial device}"
+case "$app" in
+  tls) marker=THREAD_TLS_QUALIFICATION_; expected=THREAD_TLS_QUALIFICATION_PASS;;
+  condvar) marker='PROJECT EXECUTION'; expected='PROJECT EXECUTION SUCCESSFUL';;
+  udp_control) marker=BENCH_UDP_; expected=BENCH_UDP_READY;;
+  micro_ros|nano_ros|ros2_zephyr)
+    python "$BENCH_ROOT/scripts/admit.py" "$BENCH_ROOT/build/$app" "$BENCH_ROOT/results/$app-admission.json"
+    case "$app" in
+      micro_ros) marker=BENCH_MICROROS_READY;;
+      nano_ros) marker=BENCH_NANO_READY;;
+      ros2_zephyr) marker=BENCH_ROS2Z_READY;;
+    esac
+    expected="$marker";;
+  *) echo 'Unknown target' >&2; exit 2;;
+esac
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+cd "$BENCH_ROOT/deps"
+west flash -d "$BENCH_ROOT/build/$app" --skip-rebuild --runner esp32 --esp-device "$device"
+if [[ "${3:-}" == --no-capture ]]; then exit 0; fi
+python "$BENCH_ROOT/scripts/capture_serial.py" "$device" --timeout 75 --until "$marker" \
+  | tee "$BENCH_ROOT/results/$app-$stamp-serial.log"
+rg -q "$expected" "$BENCH_ROOT/results/$app-$stamp-serial.log"

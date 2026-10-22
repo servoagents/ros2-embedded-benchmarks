@@ -1,0 +1,5 @@
+if(NOT EXISTS "${BENCH_CREDENTIALS_DIR}/wifi_credentials.h")
+  message(FATAL_ERROR "Run scripts/configure_local.py, then pass BENCH_CREDENTIALS_DIR")
+endif()
+target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/wifi.c)
+target_include_directories(app PRIVATE ${CMAKE_CURRENT_LIST_DIR} ${BENCH_CREDENTIALS_DIR})

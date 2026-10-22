@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Freeze the fully exercised A4 image independently of preserved B0/C0 results."""
+import argparse,datetime,json,subprocess
+from pathlib import Path
+from freeze_pilot import ROOT,digest,radio
+from verify_lifecycle_sources import verify as verify_sources
+PATH=ROOT/'results/A4-pilot-freeze.json'
+def verify():
+    frozen=json.loads(PATH.read_text())
+    assert frozen['profile']=='A4-fixed' and frozen['qualification_passed']
+    for name,sha in frozen['files'].items():assert digest(ROOT/name)==sha,name+' changed'
+    assert radio()==frozen['radio'],'Radio changed'
+    verify_sources()
+    return frozen
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--verify',action='store_true');a=p.parse_args()
+    if a.verify:verify();print('A4 pilot freeze matches');raise SystemExit(0)
+    overlay=verify_sources()
+    qualifications={}
+    for profile in ('A4-fixed-trace','A4-fixed'):
+        q=json.loads((ROOT/f'results/qualification-{profile}.json').read_text())
+        assert q['status']=='QUALIFIED_EXERCISED_LIFECYCLE'
+        assert q['image_sha256']==digest(ROOT/f'build/{profile}/zephyr/zephyr.bin')
+        qualifications[profile]=q
+    # Earlier campaigns are immutable even though this new result supersedes A's status.
+    subprocess.run(['python3','scripts/verify_sources.py'],check=True)
+    subprocess.run(['python3','scripts/verify_a_recovery.py'],check=True)
+    previous=json.loads((ROOT/'results/pilot-freeze.json').read_text())
+    for name,sha in previous['files'].items():assert digest(ROOT/name)==sha,name
+    paths=set(overlay['files'])|set(overlay['parents'])|{'config/lifecycle.lock.json','results/qualification-A4-fixed.json','results/qualification-A4-fixed-trace.json'}
+    paths.update(r['patch'] for r in overlay['repos'].values())
+    paths.update(previous['files'])
+    for profile in qualifications:
+        paths.update(f'build/{profile}/zephyr/{name}' for name in ('zephyr.bin','zephyr.elf','.config'))
+    record={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'profile':'A4-fixed',
+      'qualification_passed':True,'qualifications':qualifications,'radio':radio(),
+      'files':{name:digest(ROOT/name) for name in sorted(paths)},
+      'scope':'One later 1000-attempt A4 pilot with the frozen canonical protocol. B0/C0 short pilots are preserved, not lifecycle-qualified by this record.'}
+    with PATH.open('x') as f:json.dump(record,f,indent=2);f.write('\n')
+    print('A4 pilot frozen:',len(paths),'files')

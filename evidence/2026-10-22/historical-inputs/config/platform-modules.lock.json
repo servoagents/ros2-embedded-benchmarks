@@ -1,0 +1,34 @@
+[
+  {
+    "name": "picolibc",
+    "revision": "01254932e8e81085817ed61fd858648584ffe37c",
+    "expected": "01254932e8e81085817ed61fd858648584ffe37c",
+    "path": "../../build/zephyr-4.4.0/modules/lib/picolibc",
+    "match": true,
+    "west_path": "modules/lib/picolibc"
+  },
+  {
+    "name": "hal_espressif",
+    "revision": "f07465053c0f24aa254d9fdfd559f06879221073",
+    "expected": "f07465053c0f24aa254d9fdfd559f06879221073",
+    "path": "../../build/zephyr-4.4.2/modules/hal/espressif",
+    "match": true,
+    "west_path": "modules/hal/espressif"
+  },
+  {
+    "name": "mbedtls",
+    "revision": "098e120afb51877ed814bdc04443890ae12e0642",
+    "expected": "098e120afb51877ed814bdc04443890ae12e0642",
+    "path": "deps/mbedtls",
+    "match": true,
+    "west_path": "modules/crypto/mbedtls"
+  },
+  {
+    "name": "tf-psa-crypto",
+    "revision": "fa92349590a54959ee2efc21b668e5afdb144726",
+    "expected": "fa92349590a54959ee2efc21b668e5afdb144726",
+    "path": "deps/tf-psa-crypto",
+    "match": true,
+    "west_path": "modules/crypto/tf-psa-crypto"
+  }
+]

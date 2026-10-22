@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Freeze qualified firmware, effective profiles, host and radio before pilots."""
+import argparse, datetime, hashlib, json, re, subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def radio():
+    power=subprocess.check_output(['iw','dev','wlp0s20f3','get','power_save'],text=True).strip()
+    if power!='Power save: off': raise SystemExit('Laptop power saving must be off')
+    link=subprocess.check_output(['iw','dev','wlp0s20f3','link'],text=True)
+    bssid=re.search(r'Connected to (\S+)',link);freq=re.search(r'freq: ([\d.]+)',link)
+    if not bssid or not freq: raise SystemExit('No test Wi-Fi connection')
+    return {'bssid':bssid[1], 'frequency_mhz':float(freq[1]),'power_save':power}
+def verify(candidate):
+    path=ROOT/'results/pilot-freeze.json'
+    if not path.exists(): raise SystemExit('Freeze qualified profiles before pilots')
+    frozen=json.loads(path.read_text())
+    if candidate not in frozen['qualified']: raise SystemExit('Candidate absent from pilot freeze')
+    for name,sha in frozen['files'].items():
+        if digest(ROOT/name)!=sha: raise SystemExit('Frozen input changed: '+name)
+    if radio()!=frozen['radio']: raise SystemExit('Radio topology changed since freeze')
+    return frozen
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--verify',choices=['A','B','C']);a=p.parse_args()
+    if a.verify: verify(a.verify);print('Pilot freeze matches');raise SystemExit(0)
+    qualified=json.loads((ROOT/'results/qualification.json').read_text())
+    if len(qualified)<2: raise SystemExit('Two qualified candidates required')
+    files={}
+    paths=[ROOT/'config/campaign.json',ROOT/'config/host.lock.json',ROOT/'config/sources.lock.json',ROOT/'config/platform-observation.json',ROOT/'build/install64/bench_peer/lib/bench_peer/bench_peer']
+    paths += [p for base in ['build/install64','build/agent-default-install'] for p in (ROOT/base).rglob('*') if p.is_file()]
+    paths+=list((ROOT/'config').glob('*.xml'))+list((ROOT/'config').glob('*.json5'))
+    paths+=list((ROOT/'host/src').glob('*'))+list((ROOT/'host/include').rglob('*.hpp'))
+    paths+=[ROOT/'scripts'/name for name in ['peer_container.sh','run_peer.py','freeze_pilot.py']]
+    for candidate,q in qualified.items():
+        image=ROOT/q['image']
+        if digest(image)!=q['image_sha256']:raise SystemExit(candidate+' image changed')
+        if digest(ROOT/'config/campaign.json')!=q['campaign_sha256']:raise SystemExit('Campaign changed')
+        paths += [image,image.with_name('zephyr.elf'),image.with_name('.config')]
+    for path in paths: files[str(path.relative_to(ROOT))]=digest(path)
+    record={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'qualified':qualified,'files':files,'radio':radio(),'scope':'One 1000-attempt pilot per qualified tested profile; no full campaign; two Wi-Fi legs'}
+    with (ROOT/'results/pilot-freeze.json').open('x') as f: json.dump(record,f,indent=2);f.write('\n')
+    print('Frozen: '+', '.join(qualified))

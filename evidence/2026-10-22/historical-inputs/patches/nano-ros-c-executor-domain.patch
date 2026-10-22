@@ -1,0 +1,15 @@
+diff --git a/packages/api/nros-c/src/executor.rs b/packages/api/nros-c/src/executor.rs
+index 9dd6006..d47c5b0 100644
+--- a/packages/api/nros-c/src/executor.rs
++++ b/packages/api/nros-c/src/executor.rs
+@@ -529,8 +529,9 @@ pub(crate) unsafe fn executor_init_on_support(
+         // MEASURED, not reasoned: with the executor fix alone, a rebuilt
+         // `c_action_server` under `ROS_DOMAIN_ID=42` still declared
+         // `0/fibonacci/_action/…` on a live `rmw_zenohd`.
+-        rust_exec.set_domain_id(u32::from(support_ref.domain_id));
+     }
++    // The support domain applies on embedded targets as well as Linux.
++    rust_exec.set_domain_id(u32::from(support_ref.domain_id));
+     ptr::write(executor._opaque.as_mut_ptr() as *mut CExecutor, rust_exec);
+ 
+     // Issue 1385 — hand the backend the runtime wake callback, which is what

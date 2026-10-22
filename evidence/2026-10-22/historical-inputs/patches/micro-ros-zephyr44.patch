@@ -1,0 +1,102 @@
+diff --git a/modules/libmicroros/CMakeLists.txt b/modules/libmicroros/CMakeLists.txt
+index 4e8c213..ad368f9 100644
+--- a/modules/libmicroros/CMakeLists.txt
++++ b/modules/libmicroros/CMakeLists.txt
+@@ -37,6 +37,7 @@ externalproject_add(libmicroros_project
+     SOURCE_DIR ${MICROROS_DIR}
+     BINARY_DIR ${MICROROS_DIR}
+     CONFIGURE_COMMAND ""
++    BUILD_ALWAYS TRUE
+     BUILD_COMMAND
+         ${submake} -f libmicroros.mk
+             X_CFLAGS=${external_project_cflags}
+diff --git a/modules/libmicroros/colcon.meta b/modules/libmicroros/colcon.meta
+index 70e1156..cb69f12 100644
+--- a/modules/libmicroros/colcon.meta
++++ b/modules/libmicroros/colcon.meta
+@@ -6,8 +6,8 @@
+                 "-DTRACETOOLS_STATUS_CHECKING_TOOL=OFF"
+             ]
+         },
+-        "rcl":{
+-            "cmake-args":[
++        "rcl": {
++            "cmake-args": [
+                 "-DRCL_MICROROS=ON"
+             ]
+         },
+@@ -17,7 +17,8 @@
+                 "-DRCUTILS_NO_FILESYSTEM=ON",
+                 "-DRCUTILS_NO_THREAD_SUPPORT=ON",
+                 "-DRCUTILS_AVOID_DYNAMIC_ALLOCATION=ON",
+-                "-DRCUTILS_NO_64_ATOMIC=ON"
++                "-DRCUTILS_NO_64_ATOMIC=ON",
++                "-DRCUTILS_NO_PROCESS_SUPPORT=ON"
+             ]
+         },
+         "microxrcedds_client": {
+@@ -37,12 +38,6 @@
+                 "-DRMW_UXRCE_MAX_CLIENTS=0",
+                 "-DRMW_UXRCE_TRANSPORT=custom_serial"
+             ]
+-        },
+-        "tracetools": {
+-            "cmake-args": [
+-                "-DTRACETOOLS_DISABLED=ON",
+-                "-DTRACETOOLS_STATUS_CHECKING_TOOL=OFF"
+-            ]
+         }
+     }
+ }
+diff --git a/modules/libmicroros/libmicroros.mk b/modules/libmicroros/libmicroros.mk
+index a7820c8..2c5ffbf 100644
+--- a/modules/libmicroros/libmicroros.mk
++++ b/modules/libmicroros/libmicroros.mk
+@@ -4,11 +4,11 @@ DEBUG ?= 0
+ ifeq ($(DEBUG), 1)
+ 	BUILD_TYPE = Debug
+ else
+-	BUILD_TYPE = Release
++	BUILD_TYPE = MinSizeRel
+ endif
+ 
+-CFLAGS_INTERNAL := $(X_CFLAGS)
+-CXXFLAGS_INTERNAL := $(X_CXXFLAGS)
++CFLAGS_INTERNAL := -D__STDC_WANT_LIB_EXT1__=1 $(X_CFLAGS)
++CXXFLAGS_INTERNAL := -D__STDC_WANT_LIB_EXT1__=1 $(X_CXXFLAGS)
+ 
+ CFLAGS_INTERNAL := -c -I$(ZEPHYR_BASE)/include/posix -I$(PROJECT_BINARY_DIR)/include/generated $(CFLAGS_INTERNAL)
+ CXXFLAGS_INTERNAL := -c -I$(ZEPHYR_BASE)/include/posix -I$(PROJECT_BINARY_DIR)/include/generated $(CXXFLAGS_INTERNAL)
+@@ -69,7 +69,7 @@ $(COMPONENT_PATH)/micro_ros_dev/install:
+ 	git clone -b kilted https://github.com/ament/ament_index src/ament_index; \
+ 	touch src/ament_cmake_ros/rmw_test_fixture_implementation/COLCON_IGNORE; \
+ 	touch src/ament_cmake_ros/rmw_test_fixture/COLCON_IGNORE; \
+-	colcon build --cmake-args -DBUILD_TESTING=OFF;
++	colcon build --executor sequential --cmake-args -DBUILD_TESTING=OFF;
+ 
+ $(COMPONENT_PATH)/micro_ros_src/src:
+ 	@rm -rf micro_ros_src; \
+@@ -110,7 +110,7 @@ $(COMPONENT_PATH)/micro_ros_src/src:
+ $(COMPONENT_PATH)/micro_ros_src/install: configure_colcon_meta configure_toolchain $(COMPONENT_PATH)/micro_ros_dev/install $(COMPONENT_PATH)/micro_ros_src/src
+ 	cd $(UROS_DIR); \
+ 	. ../micro_ros_dev/install/local_setup.sh; \
+-	colcon build \
++	colcon build --executor sequential \
+ 		--merge-install \
+ 		--packages-ignore-regex=.*_cpp \
+ 		--metas $(COMPONENT_PATH)/configured_colcon.meta \
+diff --git a/modules/libmicroros/microros_transports/udp/microros_transports.h b/modules/libmicroros/microros_transports/udp/microros_transports.h
+index 760a905..37072b2 100644
+--- a/modules/libmicroros/microros_transports/udp/microros_transports.h
++++ b/modules/libmicroros/microros_transports/udp/microros_transports.h
+@@ -18,8 +18,8 @@
+ #include <unistd.h>
+ 
+ #include <sys/types.h>
+-#include <posix/sys/socket.h>
+-#include <posix/poll.h>
++#include <zephyr/posix/sys/socket.h>
++#include <zephyr/posix/poll.h>
+ 
+ #ifdef __cplusplus
+ extern "C"

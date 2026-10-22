@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Export selected lifecycle evidence, checking credentials before each write."""
+import gzip,hashlib,io,json,tarfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'reports/2026-10-22-a-lifecycle'
+network=json.loads((ROOT/'.local/network.json').read_text())
+# Match secret fields without printing their contents.
+secrets=[str(v).encode() for k,v in network.items() if any(t in k.lower() for t in ('password','passphrase','psk')) and v]
+def checked(data):
+    if any(secret in data for secret in secrets):raise RuntimeError('Credential detected; export refused')
+    return data
+def copy(path):
+    data=checked(path.read_bytes());dest=OUT/path.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+paths=set()
+for pattern in ['A4-*-admission.json','A4-*-serial.log','qualification-A4-*.json','A4-owner-ledger.json','A4-pilot-freeze.json','freelist-regression-*.log']:
+    paths.update((ROOT/'results').glob(pattern))
+for base in ['A4-fixed-lifecycle','A4-fixed-off-lifecycle','A4-fixed-off-lifecycle20','A4-pilot','A4-stack-trace-smoke','A4-stack-smoke','A4-owner-cycle1-ready','A4-owner-cycle2','A4-owner-cycle3']:
+    folder=ROOT/'results'/base
+    if folder.exists():
+        paths.update(p for p in folder.rglob('*') if p.is_file() and p.suffix in ('.json','.csv','.log'))
+paths.update(ROOT/p for p in ['config/lifecycle.lock.json','patches/lifecycle/reuse-partial-magazines.patch','docs/lifecycle-retention.md','docs/checkpoint-a-lifecycle.md','reports/lifecycle-upstream/draft.md'])
+OUT.mkdir(exist_ok=False)
+for path in sorted(paths):copy(path)
+for name in ['lifecycle-host-baseline-100','lifecycle-host-fixed-100','lifecycle-host-owner']:
+    buf=io.BytesIO()
+    with tarfile.open(fileobj=buf,mode='w') as tar:
+        for path in sorted((ROOT/'results'/name).iterdir()):
+            if path.suffix not in ('.tsv','.json','.log'):continue
+            data=checked(path.read_bytes());info=tarfile.TarInfo(name+'/'+path.name);info.size=len(data);info.mtime=0;tar.addfile(info,io.BytesIO(data))
+    dest=OUT/'host'/f'{name}.tar.gz';dest.parent.mkdir(exist_ok=True);dest.write_bytes(gzip.compress(buf.getvalue(),mtime=0))
+    exe=ROOT/'results'/name/'reproducer.elf'
+    if exe.exists():(dest.with_suffix('.sha256.txt')).write_text(hashlib.sha256(exe.read_bytes()).hexdigest()+'  reproducer.elf\n')
+files={str(p.relative_to(OUT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.rglob('*')) if p.is_file()}
+(OUT/'manifest.json').write_text(json.dumps({'files':files,'credentials_checked':True,'scope':'Selected raw lifecycle and pilot evidence; no firmware binaries or private network files'},indent=2)+'\n')
+print('Exported',len(files),'credential-checked files to',OUT.relative_to(ROOT))

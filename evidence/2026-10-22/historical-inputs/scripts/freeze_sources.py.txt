@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Explicitly re-freeze integration sources; never run during a measured campaign."""
+import os,json,subprocess,hashlib
+from pathlib import Path
+r=Path(__file__).resolve().parents[1]
+def git(p,*args):return subprocess.check_output(['git','-C',str(p),*args],text=True,stderr=subprocess.DEVNULL).strip()
+repos={}
+def add(name,p):
+ p=Path(p).resolve()
+ if not (p/'.git').exists():return
+ try:url=git(p,'remote','get-url','origin')
+ except subprocess.CalledProcessError:
+  remotes=git(p,'config','--get-regexp',r'^remote\..*\.url$').splitlines()
+  url=remotes[0].split(' ',1)[1] if remotes else None
+ diff=git(p,'diff','HEAD','--binary')
+ repos[name]={'url':url,'revision':git(p,'rev-parse','HEAD'),'path':os.path.relpath(p,r),'tracked_diff_sha256':hashlib.sha256(diff.encode()).hexdigest(),'tracked_changes':bool(diff)}
+for name in ['zephyr','nano-ros','micro_ros_zephyr_module','mbedtls','tf-psa-crypto','micro-ROS-Agent','rmw_zenoh','ros2_zephyr']:add(name,r/'deps'/name)
+for name in ['ros2_zephyr','rmw_cyclonedds_c','rmw_zenoh_pico']:add(name+'-original',r/'../..'/name)
+for m in json.loads((r/'config/platform-modules.lock.json').read_text()):add(m['name'],r/m['path'])
+micro=r/'deps/micro_ros_zephyr_module/modules/libmicroros'
+for lane in ['micro_ros_src','micro_ros_dev']:
+ for p in (micro/lane/'src').glob('*'): add('micro-ROS/'+lane+'/'+p.name,p)
+for path in ['packages/rmw/zenoh/zpico-sys/zenoh-pico','packages/rmw/zenoh/zpico-sys/mbedtls','third-party/px4/px4-rs']:
+ add('nano-ros/'+path,r/'deps/nano-ros'/path)
+base=(r/'../../ros2_zephyr/build/deps/kilted').resolve()
+for lane in ['host','target','platform']:
+ for p in (base/lane/'src').glob('*/*'):
+  add('ros2_zephyr/kilted/'+lane+'/'+str(p.relative_to(base/lane/'src')),p)
+patches=[]
+for p in sorted((r/'patches').glob('*.patch')):
+ if p.stat().st_size:patches.append({'path':str(p.relative_to(r)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+(r/'config/sources.lock.json').write_text(json.dumps({'status':'integration revisions; no candidate yet performance-qualified','repositories':repos,'patches':patches},indent=2)+'\n')
+f=r/'config/platform-modules.lock.json';mods=json.loads(f.read_text())
+for m in mods:m['path']=os.path.relpath((r/m['path']).resolve(),r)
+f.write_text(json.dumps(mods,indent=2)+'\n')
+host={'qualification_image':'servoagents/rmw-cyclonedds-c@sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8','ros_distribution':'kilted','rtt_fixture_rmw':'rmw_cyclonedds_cpp','agent':None,'router':None,'note':'Agent and common C/D router remain to be selected and qualified.'}
+(r/'config/host.lock.json').write_text(json.dumps(host,indent=2)+'\n')
+sdk={'version':'1.0.1','target':'riscv64-zephyr-elf','gcc':'14.3.0','archive_url':'https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v1.0.1/toolchain_gnu_linux-x86_64_riscv64-zephyr-elf.tar.xz','archive_sha256':hashlib.sha256((r/'build/riscv-toolchain.tar.xz').read_bytes()).hexdigest(),'rust_host':'1.99.0','rust_embedded':'nightly-2026-04-11','rust_target':'riscv32imac-unknown-none-elf'}
+(r/'config/toolchains.lock.json').write_text(json.dumps(sdk,indent=2)+'\n')
+print('Locked',len(repos),'repositories and',len(patches),'patches')

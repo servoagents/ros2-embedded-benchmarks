@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_LIST_DIR}/../common/network.conf")
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(bench_udp_control C)
+target_sources(app PRIVATE src/main.c)
+include(../common/network.cmake)

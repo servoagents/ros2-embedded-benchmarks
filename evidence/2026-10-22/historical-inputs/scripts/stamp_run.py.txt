@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Attach exact local provenance after the host timing process has ended."""
+import argparse,hashlib,json,subprocess,datetime
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('candidate');p.add_argument('output');p.add_argument('image');p.add_argument('exit_code',type=int);a=p.parse_args()
+root=Path(__file__).resolve().parents[1];out=Path(a.output)
+if not (out/'run.json').exists():raise SystemExit('No completed host record to stamp')
+build={'A':'ros2_zephyr','B':'micro_ros','C':'nano_ros'}[a.candidate]
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def command(*args):return subprocess.check_output(args,text=True).strip()
+d={'candidate':a.candidate,'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'host_exit_code':a.exit_code,'firmware_build':build,
+ 'firmware_sha256':digest(root/'build'/build/'zephyr/zephyr.bin'),
+ 'host_executable_sha256':digest(root/'build/install64/bench_peer/lib/bench_peer/bench_peer'),
+ 'host_container_id':command('docker','image','inspect',a.image,'--format','{{.Id}}'),
+ 'source_lock_sha256':digest(root/'config/sources.lock.json'),
+ 'campaign_sha256':digest(root/'config/campaign.json'),
+ 'host_services':json.loads((root/'config/host.lock.json').read_text()),
+ 'platform':json.loads((root/'config/platform-observation.json').read_text()),
+ 'host_power_save_after':command('iw','dev','wlp0s20f3','get','power_save'),
+ 'host_link_after':command('iw','dev','wlp0s20f3','link'),
+ 'interpretation':'One hardware run; RTT includes host RMW, service when applicable, both Wi-Fi legs and MCU processing. Not a one-way latency or a full campaign.'}
+(out/'provenance.json').write_text(json.dumps(d,indent=2)+'\n')

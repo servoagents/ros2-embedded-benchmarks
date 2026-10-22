@@ -1,0 +1,22 @@
+{
+  "qualification_image": "sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8",
+  "ros_distribution": "kilted",
+  "rtt_fixture_rmw": "rmw_cyclonedds_cpp",
+  "agent": {
+    "repository": "micro-ROS-Agent",
+    "revision": "4310df373184c94a8468815205fbd7e482793cd2",
+    "build": "build/agent-default-install",
+    "command": "micro_ros_agent udp4 --port 8888 -v 4",
+    "note": "Official default upstream superbuild; exact transitive commits in sources.lock.json"
+  },
+  "router": {
+    "image_id": "sha256:dd70c4f18f05db12826b79f500895b193efece6abb887f95f930ca3c0db02e17",
+    "rmw_zenoh_cpp_deb": "0.6.8-1noble.20260914.174811",
+    "zenoh_cpp_vendor_deb": "0.6.8-1noble.20260914.172751",
+    "config": "config/zenoh-router.json5",
+    "package_inventory": "results/zenoh-host-dpkg-lock.txt",
+    "note": "Official Kilted binary packages for C qualification; cloned rmw_zenoh source pin retained but not represented as the binary package provenance."
+  },
+  "note": "Functional qualification host services; full campaigns gated. C uses derived image with official Zenoh packages; A/B stock Cyclone host on original base.",
+  "image_reference_kind": "local Docker content ID, not a registry manifest digest"
+}

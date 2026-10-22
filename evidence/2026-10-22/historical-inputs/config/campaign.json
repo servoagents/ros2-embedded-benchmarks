@@ -1,0 +1,65 @@
+{
+  "id": "benchmark-c6-v1",
+  "status": "typed hardware qualification and gated pilots; full campaign disabled",
+  "application_bytes": [
+    64,
+    256
+  ],
+  "first_size": 64,
+  "topics": [
+    "/bench/ping",
+    "/bench/pong"
+  ],
+  "qos": {
+    "reliability": "best_effort",
+    "durability": "volatile",
+    "history": "keep_last",
+    "depth": 1
+  },
+  "smoke_attempts": 100,
+  "warmup_attempts": 200,
+  "measurement_attempts": 10000,
+  "repetitions": 5,
+  "max_pending": 1,
+  "period_ms": 10,
+  "timeout_ms": 500,
+  "clock": "host std::chrono::steady_clock",
+  "security": "no transport encryption or DDS security",
+  "optimization": "Functional qualification: C/C++ size profile; nano-ROS nros-relwithdebinfo. Mixed optimization is not a size-normalized comparison.",
+  "candidates": {
+    "A": {
+      "stack": "ros2_zephyr + rmw_cyclonedds_c",
+      "transport": "RTPS/UDP",
+      "host_service": null
+    },
+    "B": {
+      "stack": "official micro_ros_zephyr_module + rmw_microxrcedds",
+      "transport": "XRCE/UDP",
+      "host_service": "micro-ROS Agent"
+    },
+    "C": {
+      "stack": "nano-ros C API via official Zephyr module",
+      "transport": "Zenoh/TCP",
+      "host_service": "rmw_zenohd"
+    },
+    "D": {
+      "stack": "ros2_zephyr + rmw_zenoh_pico",
+      "transport": "Zenoh/TCP",
+      "host_service": "same rmw_zenohd as C"
+    }
+  },
+  "gates": [
+    "tested physical ESP32-C6 chip/flash identity and target assumptions",
+    "native TLS isolation",
+    "condvar timeout regression",
+    "Wi-Fi UDP control",
+    "typed 64-byte echo",
+    "static RAM and TLS/stack budgets",
+    "observed stack margins",
+    "compatible pinned host services"
+  ],
+  "pilot_attempts": 1000,
+  "discovery_settle_ms": 2000,
+  "application_static_reserve_bytes": 16384,
+  "stack_margin_bytes": 256
+}

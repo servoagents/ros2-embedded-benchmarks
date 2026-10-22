@@ -1,0 +1,117 @@
+[
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110416a 2674d2c5 c997a620 00000403",
+      "0110416a 2674d2c5 c997a620 00000603",
+      "0110416a 2674d2c5 c997a620 00000803",
+      "0110416a 2674d2c5 c997a620 00000504"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rr/bench_peer/get_type_descriptionReply",
+      "rt/bench/ping",
+      "ros_discovery_info"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110416a 2674d2c5 c997a620 00000704",
+      "0110416a 2674d2c5 c997a620 00000904"
+    ],
+    "topics": [
+      "rq/bench_peer/get_type_descriptionRequest",
+      "rt/bench/pong"
+    ]
+  },
+  {
+    "source": "192.168.0.99",
+    "guids": [
+      "011045aa 5cd2870d 223eb2da 00000103",
+      "011045aa 5cd2870d 223eb2da 00000204"
+    ],
+    "topics": [
+      "rt/bench/pong",
+      "rt/bench/ping"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110f8ed f8032b2e 07e867db 00000403",
+      "0110f8ed f8032b2e 07e867db 00000603",
+      "0110f8ed f8032b2e 07e867db 00000803",
+      "0110f8ed f8032b2e 07e867db 00000504"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rr/bench_peer/get_type_descriptionReply",
+      "rt/bench/ping",
+      "ros_discovery_info"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110f8ed f8032b2e 07e867db 00000704",
+      "0110f8ed f8032b2e 07e867db 00000904"
+    ],
+    "topics": [
+      "rq/bench_peer/get_type_descriptionRequest",
+      "rt/bench/pong"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110f8ed f8032b2e 07e867db 00000403",
+      "0110f8ed f8032b2e 07e867db 00000603",
+      "0110f8ed f8032b2e 07e867db 00000803"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rr/bench_peer/get_type_descriptionReply",
+      "rt/bench/ping"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110f8ed f8032b2e 07e867db 00000504",
+      "0110f8ed f8032b2e 07e867db 00000704",
+      "0110f8ed f8032b2e 07e867db 00000904"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rq/bench_peer/get_type_descriptionRequest",
+      "rt/bench/pong"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110cf56 26cde5a3 1b4b2aa1 00000403",
+      "0110cf56 26cde5a3 1b4b2aa1 00000603",
+      "0110cf56 26cde5a3 1b4b2aa1 00000803"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rr/bench_peer/get_type_descriptionReply",
+      "rt/bench/ping"
+    ]
+  },
+  {
+    "source": "192.168.0.248",
+    "guids": [
+      "0110cf56 26cde5a3 1b4b2aa1 00000504",
+      "0110cf56 26cde5a3 1b4b2aa1 00000704",
+      "0110cf56 26cde5a3 1b4b2aa1 00000904"
+    ],
+    "topics": [
+      "ros_discovery_info",
+      "rq/bench_peer/get_type_descriptionRequest",
+      "rt/bench/pong"
+    ]
+  }
+]

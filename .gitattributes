@@ -1,0 +1,3 @@
+# Patch context and archival text preserve upstream/original whitespace.
+*.patch -whitespace
+evidence/** -whitespace

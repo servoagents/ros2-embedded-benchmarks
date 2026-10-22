@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/env.sh"
+profile="${1:?A0-trace|A2-layout|A2-log512-trace|A2-log512}"
+trace=OFF; capacity=2048; overlay=""
+case "$profile" in
+ A0-trace) trace=ON;;
+ A2-layout) capacity=512;;
+ A2-log512-trace) trace=ON;capacity=512;overlay="$BENCH_ROOT/firmware/ros2_zephyr_recovery/log512.conf";;
+ A2-log512) capacity=512;overlay="$BENCH_ROOT/firmware/ros2_zephyr_recovery/log512.conf";;
+ *) exit 2;;
+esac
+python "$BENCH_ROOT/scripts/configure_local.py"
+cd "$BENCH_ROOT/deps"
+west build -b "$BENCH_BOARD" "$BENCH_ROOT/firmware/ros2_zephyr_recovery" -d "$BENCH_ROOT/build/$profile" -o=-j2 -- \
+ -DZEPHYR_MODULES="$BENCH_MODULES" -DBENCH_CREDENTIALS_DIR="$BENCH_ROOT/.local" \
+ -DROS2_ZEPHYR_DIR="$BENCH_ROOT/deps/ros2_zephyr_a_recovery" \
+ -DROS2_ZEPHYR_DEPS_ROOT="$LAB_ROOT/ros2_zephyr/build/deps/kilted" \
+ -DROS2_ZEPHYR_CYCLONEDDS_SOURCE="$BENCH_ROOT/deps/cyclonedds_a_recovery" \
+ -DROS2_ZEPHYR_HOST_IDLC="$LAB_ROOT/ros2_zephyr/build/host/kilted/cyclonedds-install/bin/idlc" \
+ -DROS2_ZEPHYR_CYCLONEDDS_NATIVE_SYNC=OFF -DBENCH_PEER_IP=192.168.0.248 \
+ -DBENCH_HEAP_TRACE="$trace" -DBENCH_STACK_OVERLAY="$overlay" -DROS2_ZEPHYR_CYCLONEDDS_LOG_BUFFER_SIZE="$capacity"

@@ -1,0 +1,677 @@
+{
+  "date": "2026-10-22",
+  "scope": "One qualification and one pilot per successful tested profile; no full campaign or inherent-library ranking",
+  "candidates": {
+    "B": {
+      "image_sha256": "29418ceb338c9314f9b280cce545b7468391928c50294f1062ab1112e114adcb",
+      "host_executable_sha256": "a5fdc340b5ef4f95dbe478da88bba65e509837e6ffe0657cc6fed284586800f4",
+      "image_bytes": 760864,
+      "physical_ram_committed_bytes": 277968,
+      "additional_application_reserve_bytes": 16384,
+      "tls_template_bytes": 16,
+      "qualification_minimum_unused_stack_bytes": 744,
+      "pilot_minimum_unused_stack_bytes": 744,
+      "qualification_stack_reports": {
+        "startup": [
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1120
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1804
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3472
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 904
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 8192,
+            "delta": 16,
+            "unused": 5876
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ],
+        "post-traffic": [
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1120
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1804
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3472
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 744
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 8192,
+            "delta": 16,
+            "unused": 5876
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ],
+        "before-shutdown": [
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1120
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1804
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3472
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 744
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 8192,
+            "delta": 16,
+            "unused": 5876
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ],
+        "shutdown": [
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1120
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1804
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3472
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 744
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 8192,
+            "delta": 16,
+            "unused": 5876
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ]
+      },
+      "pilot": {
+        "run": {
+          "application_bytes": 64,
+          "discovery_settle_ns": 2000000000,
+          "sequence_base": 2101,
+          "available": true,
+          "complete": true,
+          "attempts_requested": 1000,
+          "warmup_requested": 0,
+          "period_ns": 10000000,
+          "timeout_ns": 500000000,
+          "missed_opportunities_total": 22,
+          "started_ns": 11343564261846,
+          "finished_ns": 11354310920194,
+          "late_observation_window_ns": 500000000
+        },
+        "quantile_method": "nearest_rank",
+        "phases": {
+          "warmup": {
+            "attempted": 0,
+            "received": 0,
+            "timeouts": 0,
+            "publish_errors": 0,
+            "interrupted": 0,
+            "events": {},
+            "actual_send_hz": null,
+            "rtt_ns": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          "measure": {
+            "attempted": 1000,
+            "received": 1000,
+            "timeouts": 0,
+            "publish_errors": 0,
+            "interrupted": 0,
+            "events": {},
+            "actual_send_hz": 93.0243747916996,
+            "rtt_ns": {
+              "p50": 7797246,
+              "p95": 13301291,
+              "p99": 24780025,
+              "max": 61809890
+            }
+          }
+        },
+        "unexpected_events": 0,
+        "interpretation": "Host application RTT, including middleware, host services and network; no one-way estimate."
+      },
+      "freeze_before_and_after": "matched"
+    },
+    "C": {
+      "image_sha256": "e9647dd0505cc86a626386f2ba1031bf5a952b0b419bc3223aefb664a78ea0ab",
+      "host_executable_sha256": "a5fdc340b5ef4f95dbe478da88bba65e509837e6ffe0657cc6fed284586800f4",
+      "image_bytes": 946864,
+      "physical_ram_committed_bytes": 429328,
+      "additional_application_reserve_bytes": 16384,
+      "tls_template_bytes": 8,
+      "qualification_minimum_unused_stack_bytes": 696,
+      "pilot_minimum_unused_stack_bytes": 744,
+      "qualification_stack_reports": {
+        "startup": [
+          {
+            "name": "zpico_flush",
+            "size": 8192,
+            "delta": 16,
+            "unused": 8124
+          },
+          {
+            "name": "zpico_lease",
+            "size": 8192,
+            "delta": 16,
+            "unused": 8124
+          },
+          {
+            "name": "zpico_read",
+            "size": 8192,
+            "delta": 16,
+            "unused": 8124
+          },
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1088
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3852
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3448
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 904
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 16384,
+            "delta": 16,
+            "unused": 4788
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ],
+        "post-traffic": [
+          {
+            "name": "zpico_flush",
+            "size": 8192,
+            "delta": 16,
+            "unused": 6968
+          },
+          {
+            "name": "zpico_lease",
+            "size": 8192,
+            "delta": 16,
+            "unused": 6720
+          },
+          {
+            "name": "zpico_read",
+            "size": 8192,
+            "delta": 16,
+            "unused": 6684
+          },
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1088
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3852
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3448
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 696
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 16384,
+            "delta": 16,
+            "unused": 4788
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ],
+        "shutdown": [
+          {
+            "name": "zpico_lease",
+            "size": 8192,
+            "delta": 16,
+            "unused": 6720
+          },
+          {
+            "name": "zpico_read",
+            "size": 8192,
+            "delta": 16,
+            "unused": 6684
+          },
+          {
+            "name": "rx_q[0]",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1088
+          },
+          {
+            "name": "net_mgmt",
+            "size": 2048,
+            "delta": 16,
+            "unused": 1576
+          },
+          {
+            "name": "tcp_work",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3852
+          },
+          {
+            "name": "wifi",
+            "size": 3584,
+            "delta": 16,
+            "unused": 1784
+          },
+          {
+            "name": "sysworkq",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3448
+          },
+          {
+            "name": "esp_timer",
+            "size": 4096,
+            "delta": 16,
+            "unused": 3792
+          },
+          {
+            "name": "logging",
+            "size": 1536,
+            "delta": 16,
+            "unused": 696
+          },
+          {
+            "name": "idle",
+            "size": 1024,
+            "delta": 16,
+            "unused": 792
+          },
+          {
+            "name": "main",
+            "size": 16384,
+            "delta": 16,
+            "unused": 4788
+          },
+          {
+            "name": "ISR0",
+            "size": 2048,
+            "delta": 0,
+            "unused": 1708
+          }
+        ]
+      },
+      "pilot": {
+        "run": {
+          "application_bytes": 64,
+          "discovery_settle_ns": 2000000000,
+          "sequence_base": 1101,
+          "available": true,
+          "complete": true,
+          "attempts_requested": 1000,
+          "warmup_requested": 0,
+          "period_ns": 10000000,
+          "timeout_ns": 500000000,
+          "missed_opportunities_total": 3880,
+          "started_ns": 11090353038282,
+          "finished_ns": 11142418130873,
+          "late_observation_window_ns": 500000000
+        },
+        "quantile_method": "nearest_rank",
+        "phases": {
+          "warmup": {
+            "attempted": 0,
+            "received": 0,
+            "timeouts": 0,
+            "publish_errors": 0,
+            "interrupted": 0,
+            "events": {},
+            "actual_send_hz": null,
+            "rtt_ns": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "max": null
+            }
+          },
+          "measure": {
+            "attempted": 1000,
+            "received": 1000,
+            "timeouts": 0,
+            "publish_errors": 0,
+            "interrupted": 0,
+            "events": {},
+            "actual_send_hz": 19.20652099173183,
+            "rtt_ns": {
+              "p50": 52001802,
+              "p95": 57460032,
+              "p99": 66871876,
+              "max": 144289618
+            }
+          }
+        },
+        "unexpected_events": 0,
+        "interpretation": "Host application RTT, including middleware, host services and network; no one-way estimate."
+      },
+      "freeze_before_and_after": "matched"
+    },
+    "A": {
+      "image_sha256": "9fdbe67e9100eac9146eaae4aeb3cf6dfac296cd7d5d8e4de11fd7c66384950e",
+      "image_bytes": 1158032,
+      "ram_committed_bytes": 433184,
+      "application_reserve_bytes": 16384,
+      "tls_template_bytes": 4112,
+      "status": "Not runtime qualified: discovery allocation failure",
+      "libc_heap_bytes": 94208,
+      "kernel_vendor_heap_bytes": 65536,
+      "failed_allocation_bytes": 8224,
+      "live_payload_bytes_at_failure": 76435,
+      "payload_high_water_bytes": 77011,
+      "unreserved_contract_headroom_bytes": 432
+    }
+  },
+  "micro_ros_effective_rcutils": {
+    "RCUTILS_AVOID_DYNAMIC_ALLOCATION": "ON",
+    "RCUTILS_NO_THREAD_SUPPORT": "ON"
+  },
+  "pilot_order": [
+    "C",
+    "B"
+  ],
+  "pilot_topology": {
+    "legs": "two Wi-Fi legs via same AP",
+    "channel": 7,
+    "frequency_mhz": 2442,
+    "host_power_save": "off",
+    "mcu_power_save": "disabled",
+    "radio_check": "same BSSID/frequency and host power setting before and after each pilot; RF interference not controlled",
+    "mcu_startup_rssi_dbm": {
+      "C": -36,
+      "B": -30
+    }
+  },
+  "source_lock_sha256": "5fada7cf26fffa455eebbbefc94e7daf647e9e0b27fe6977c46f12e8cb49e4ee",
+  "campaign_sha256": "a27a7965834013527939896999f76c21abd803174fd9f7a956e2de054bba463e",
+  "pilot_freeze_sha256": "f07fc7faeea0b84a267b5b60abb9c1fa505d388763092c6494686dc428a902c7",
+  "host_services": {
+    "qualification_image": "sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8",
+    "ros_distribution": "kilted",
+    "rtt_fixture_rmw": "rmw_cyclonedds_cpp",
+    "agent": {
+      "repository": "micro-ROS-Agent",
+      "revision": "4310df373184c94a8468815205fbd7e482793cd2",
+      "build": "build/agent-default-install",
+      "command": "micro_ros_agent udp4 --port 8888 -v 4",
+      "note": "Official default upstream superbuild; exact transitive commits in sources.lock.json"
+    },
+    "router": {
+      "image_id": "sha256:dd70c4f18f05db12826b79f500895b193efece6abb887f95f930ca3c0db02e17",
+      "rmw_zenoh_cpp_deb": "0.6.8-1noble.20260914.174811",
+      "zenoh_cpp_vendor_deb": "0.6.8-1noble.20260914.172751",
+      "config": "config/zenoh-router.json5",
+      "package_inventory": "results/zenoh-host-dpkg-lock.txt",
+      "note": "Official Kilted binary packages for C qualification; cloned rmw_zenoh source pin retained but not represented as the binary package provenance."
+    },
+    "note": "Functional qualification host services; full campaigns gated. C uses derived image with official Zenoh packages; A/B stock Cyclone host on original base.",
+    "image_reference_kind": "local Docker content ID, not a registry manifest digest"
+  }
+}

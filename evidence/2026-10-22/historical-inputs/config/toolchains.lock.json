@@ -1,0 +1,10 @@
+{
+  "version": "1.0.1",
+  "target": "riscv64-zephyr-elf",
+  "gcc": "14.3.0",
+  "archive_url": "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v1.0.1/toolchain_gnu_linux-x86_64_riscv64-zephyr-elf.tar.xz",
+  "archive_sha256": "01750834c471fbdb335c1b8b8aee17010a1968938957db85640c366235771a38",
+  "rust_host": "1.99.0",
+  "rust_embedded": "nightly-2026-04-11",
+  "rust_target": "riscv32imac-unknown-none-elf"
+}

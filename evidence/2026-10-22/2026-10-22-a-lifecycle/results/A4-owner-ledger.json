@@ -1,0 +1,59 @@
+[
+  {
+    "state": "proxies=0 gc_drained=1",
+    "cached_objects": {
+      "xmsg": 6
+    },
+    "cache_payload": 1728,
+    "heap_allocated": 70452,
+    "largest_free": 45524,
+    "heap_blocks": 373
+  },
+  {
+    "state": "proxies=0 gc_drained=1",
+    "cached_objects": {
+      "xmsg": 6,
+      "whc": 1
+    },
+    "cache_payload": 1824,
+    "heap_allocated": 70808,
+    "largest_free": 44884,
+    "heap_blocks": 374
+  },
+  {
+    "state": "proxies=0 gc_drained=1",
+    "cached_objects": {
+      "xmsg": 16,
+      "serdata": 3,
+      "whc": 1
+    },
+    "cache_payload": 5316,
+    "heap_allocated": 76480,
+    "largest_free": 14564,
+    "heap_blocks": 396
+  },
+  {
+    "state": "proxies=0 gc_drained=1",
+    "cached_objects": {
+      "xmsg": 25,
+      "serdata": 3,
+      "whc": 1
+    },
+    "cache_payload": 7908,
+    "heap_allocated": 79288,
+    "largest_free": 18132,
+    "heap_blocks": 414
+  },
+  {
+    "state": "proxies=0 gc_drained=1",
+    "cached_objects": {
+      "xmsg": 34,
+      "serdata": 3,
+      "whc": 1
+    },
+    "cache_payload": 10500,
+    "heap_allocated": 82020,
+    "largest_free": 11012,
+    "heap_blocks": 431
+  }
+]

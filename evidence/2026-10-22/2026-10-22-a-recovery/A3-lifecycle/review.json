@@ -1,0 +1,362 @@
+{
+  "scope": "Failed qualification; no pilot eligibility",
+  "heap_snapshots": [
+    {
+      "phase": "wifi",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 0,
+      "free": 119708,
+      "peak": 0,
+      "largest": 119708,
+      "aligned": 119696,
+      "blocks": 0,
+      "free_blocks": 1,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "wifi",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 26888,
+      "free": 38360,
+      "peak": 29240,
+      "largest": 38004,
+      "aligned": 38000,
+      "blocks": 70,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "startup",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 67248,
+      "free": 50036,
+      "peak": 67248,
+      "largest": 48748,
+      "aligned": 48736,
+      "blocks": 362,
+      "free_blocks": 245,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "startup",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 29240,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 78224,
+      "free": 38696,
+      "peak": 106196,
+      "largest": 10132,
+      "aligned": 10120,
+      "blocks": 410,
+      "free_blocks": 288,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 37264,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 78580,
+      "free": 38332,
+      "peak": 106196,
+      "largest": 10132,
+      "aligned": 10120,
+      "blocks": 411,
+      "free_blocks": 289,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 37264,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 81388,
+      "free": 35380,
+      "peak": 106992,
+      "largest": 11524,
+      "aligned": 11512,
+      "blocks": 429,
+      "free_blocks": 307,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38896,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 81160,
+      "free": 35620,
+      "peak": 106992,
+      "largest": 11524,
+      "aligned": 11512,
+      "blocks": 426,
+      "free_blocks": 307,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38896,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 83968,
+      "free": 32668,
+      "peak": 113060,
+      "largest": 11524,
+      "aligned": 11512,
+      "blocks": 444,
+      "free_blocks": 325,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38896,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 83968,
+      "free": 32660,
+      "peak": 113060,
+      "largest": 11524,
+      "aligned": 11512,
+      "blocks": 444,
+      "free_blocks": 327,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38896,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "failure",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 113440,
+      "free": 2104,
+      "peak": 113440,
+      "largest": 132,
+      "aligned": 120,
+      "blocks": 614,
+      "free_blocks": 428,
+      "request": 400,
+      "align": 16,
+      "old_usable": 0
+    }
+  ],
+  "minimum_observed_stack_unused": 568,
+  "stack_rows_observed": 70,
+  "allocation_failures": [
+    "BENCH_ALLOCATION_FAIL thread=dq.builtins domain=1 payload_request=392"
+  ],
+  "cycles": [
+    {
+      "utc": 1792678836.188278,
+      "event": "fresh_hardware_reset",
+      "boot": 1
+    },
+    {
+      "utc": 1792678878.2479267,
+      "event": "ready",
+      "boot": 1
+    },
+    {
+      "utc": 1792678878.2484457,
+      "event": "peer_start",
+      "run": "boot1-initial"
+    },
+    {
+      "utc": 1792678882.8832116,
+      "event": "peer_100_pass",
+      "run": "boot1-initial"
+    },
+    {
+      "utc": 1792678883.7076383,
+      "event": "quiescence_begin",
+      "phase": "initial",
+      "seconds": 15.0
+    },
+    {
+      "utc": 1792678899.5522,
+      "event": "quiescent_snapshot",
+      "phase": "initial"
+    },
+    {
+      "utc": 1792678899.552852,
+      "event": "peer_start",
+      "run": "cycle01"
+    },
+    {
+      "utc": 1792678903.9941602,
+      "event": "peer_100_pass",
+      "run": "cycle01"
+    },
+    {
+      "utc": 1792678904.6242464,
+      "event": "quiescence_begin",
+      "phase": "cycle01",
+      "seconds": 15.0
+    },
+    {
+      "utc": 1792678920.6705663,
+      "event": "quiescent_snapshot",
+      "phase": "cycle01"
+    },
+    {
+      "utc": 1792678920.6715174,
+      "event": "peer_start",
+      "run": "cycle02"
+    },
+    {
+      "utc": 1792678924.9774864,
+      "event": "peer_100_pass",
+      "run": "cycle02"
+    },
+    {
+      "utc": 1792678925.645389,
+      "event": "quiescence_begin",
+      "phase": "cycle02",
+      "seconds": 15.0
+    },
+    {
+      "utc": 1792678941.691109,
+      "event": "quiescent_snapshot",
+      "phase": "cycle02"
+    },
+    {
+      "utc": 1792678941.6916876,
+      "event": "peer_start",
+      "run": "cycle03"
+    }
+  ]
+}

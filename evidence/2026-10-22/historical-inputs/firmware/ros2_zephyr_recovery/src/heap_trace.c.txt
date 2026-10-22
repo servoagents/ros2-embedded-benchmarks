@@ -1,0 +1,74 @@
+/* Qualification only: heap traversal runs under the allocator caller's lock.
+ * Fixed snapshots, no allocation and no logging until the libc lock is released.
+ * Private layout is deliberately tied to the locked Zephyr revision. */
+#include <zephyr/kernel.h>
+#include <zephyr/sys/sys_heap.h>
+#include <ros2_zephyr/allocator.h>
+#include "heap.h"
+struct snapshot {
+ uintptr_t arena; size_t capacity, allocated, free, peak, largest, aligned;
+ size_t blocks, free_blocks, requested, alignment, old_size;
+};
+static struct snapshot current, failure;
+extern ros2_zephyr_allocation_metrics_t bench_allocator_domain(unsigned, size_t *);
+extern int malloc_runtime_stats_get(struct sys_memory_stats *);
+extern struct k_heap _system_heap;
+extern void *__real_sys_heap_aligned_alloc(struct sys_heap *,size_t,size_t);
+extern void *__real_sys_heap_aligned_realloc(struct sys_heap *,void *,size_t,size_t);
+extern int __real_sys_heap_runtime_stats_get(struct sys_heap *,struct sys_memory_stats *);
+static void take(struct sys_heap *heap, struct snapshot *s, size_t align)
+{
+ struct z_heap *h=heap->heap; struct sys_memory_stats stats;
+ __real_sys_heap_runtime_stats_get(heap,&stats);
+ *s=(struct snapshot){.arena=(uintptr_t)h,.capacity=h->end_chunk*8,
+ .allocated=stats.allocated_bytes,.free=stats.free_bytes,.peak=stats.max_allocated_bytes,.alignment=align};
+ for(chunkid_t c=right_chunk(h,0);c<h->end_chunk;c=right_chunk(h,c)) {
+  if(chunk_used(h,c)){s->blocks++;continue;}
+  if(undersized_chunk(h,c))continue;
+  s->free_blocks++;
+  /* Aligned allocator first reserves worst-case padding, before splitting. */
+  size_t n=chunk_usable_bytes(h,c), gap=align>chunk_header_bytes(h)?align-chunk_header_bytes(h):0;
+  s->largest=MAX(s->largest,n); if(n>gap)s->aligned=MAX(s->aligned,n-gap);
+ }
+}
+void *__wrap_sys_heap_aligned_alloc(struct sys_heap *h,size_t align,size_t n)
+{
+ void *p=__real_sys_heap_aligned_alloc(h,align,n);
+ if(!p && n){take(h,&failure,align);failure.requested=n;}
+ return p;
+}
+void *__wrap_sys_heap_aligned_realloc(struct sys_heap *h,void *p,size_t align,size_t n)
+{
+ size_t old=p?sys_heap_usable_size(h,p):0;
+ void *q=__real_sys_heap_aligned_realloc(h,p,align,n);
+ if(!q && n){take(h,&failure,align);failure.requested=n;failure.old_size=old;}
+ return q;
+}
+int __wrap_sys_heap_runtime_stats_get(struct sys_heap *h,struct sys_memory_stats *s)
+{
+ take(h,&current,16); return __real_sys_heap_runtime_stats_get(h,s);
+}
+static void emit(const char *phase,const char *arena,const struct snapshot *s)
+{
+ printk("BENCH_HEAP phase=%s arena=%s address=%lx capacity=%u allocated=%u free=%u peak=%u largest=%u aligned=%u blocks=%u free_blocks=%u request=%u align=%u old_usable=%u\n",phase,arena,(unsigned long)s->arena,(unsigned)s->capacity,(unsigned)s->allocated,(unsigned)s->free,(unsigned)s->peak,(unsigned)s->largest,(unsigned)s->aligned,(unsigned)s->blocks,(unsigned)s->free_blocks,(unsigned)s->requested,(unsigned)s->alignment,(unsigned)s->old_size);
+ for(unsigned i=0;i<2;i++) {
+  size_t reallocs;
+  ros2_zephyr_allocation_metrics_t m=bench_allocator_domain(i,&reallocs);
+  printk("BENCH_DOMAIN phase=%s domain=%u payload=%u peak=%u calls=%u frees=%u reallocs=%u blocks=%u\n",phase,i,(unsigned)m.live_bytes,(unsigned)m.high_water_bytes,(unsigned)m.calls,(unsigned)m.frees,(unsigned)reallocs,(unsigned)(m.calls-m.frees-reallocs));
+ }
+}
+void bench_allocator_failure(unsigned domain,size_t requested)
+{
+ /* malloc returned and released its mutex before this hook is called. */
+ printk("BENCH_ALLOCATION_FAIL thread=%s domain=%u payload_request=%u\n",k_thread_name_get(k_current_get()),domain,(unsigned)requested);
+ emit("failure","libc",&failure);
+}
+void bench_heap_report(const char *phase)
+{
+ struct sys_memory_stats stats;
+ malloc_runtime_stats_get(&stats); emit(phase,"libc",&current);
+ k_spinlock_key_t key=k_spin_lock(&_system_heap.lock);
+ take(&_system_heap.heap,&current,8);
+ k_spin_unlock(&_system_heap.lock,key);
+ emit(phase,"kernel",&current);
+}

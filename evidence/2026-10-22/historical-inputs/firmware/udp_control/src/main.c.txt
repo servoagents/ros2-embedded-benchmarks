@@ -1,0 +1,26 @@
+#include <errno.h>
+#include <zephyr/kernel.h>
+#include <zephyr/net/socket.h>
+#include "wifi.h"
+int main(void)
+{
+  int rc = bench_wifi_connect();
+  if (rc) { printk("BENCH_UDP_FAIL wifi=%d\n", rc); return rc; }
+  int fd = zsock_socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+  struct sockaddr_in local = {.sin_family=AF_INET, .sin_port=htons(4242),
+                             .sin_addr.s_addr=htonl(INADDR_ANY)};
+  if (fd < 0 || zsock_bind(fd, (struct sockaddr *)&local, sizeof(local))) {
+    printk("BENCH_UDP_FAIL socket_errno=%d\n", errno); return -1;
+  }
+  printk("BENCH_UDP_READY port=4242\n");
+  uint8_t buffer[256];
+  for (;;) {
+    struct sockaddr_in peer;
+    socklen_t len = sizeof(peer);
+    ssize_t received = zsock_recvfrom(fd, buffer, sizeof(buffer), 0, (struct sockaddr *)&peer, &len);
+    if (received < 0) { printk("BENCH_UDP_FAIL recv_errno=%d\n", errno); return -1; }
+    if (zsock_sendto(fd, buffer, received, 0, (struct sockaddr *)&peer, len) != received) {
+      printk("BENCH_UDP_FAIL send_errno=%d\n", errno); return -1;
+    }
+  }
+}

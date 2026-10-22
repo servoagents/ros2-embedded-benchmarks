@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Bounded passive RTPS capture; run in a host-network container with NET_RAW."""
+import socket,struct,time,sys
+s=socket.socket(socket.AF_PACKET,socket.SOCK_RAW,socket.htons(3));s.bind(('wlp0s20f3',0));s.settimeout(.5)
+end=time.monotonic()+float(sys.argv[2]);count=0
+with open(sys.argv[1],'xb') as f:
+ f.write(struct.pack('<IHHIIII',0xa1b2c3d4,2,4,0,0,65535,1))
+ while time.monotonic()<end:
+  try:b=s.recv(65535)
+  except TimeoutError:continue
+  if len(b)<42 or b[12:14]!=b'\x08\x00' or b[23]!=17:continue
+  off=14+(b[14]&15)*4+8
+  if b[off:off+4]!=b'RTPS':continue
+  if not ({struct.unpack('!H',b[off-8:off-6])[0],struct.unpack('!H',b[off-6:off-4])[0]} & set(range(25650,25680))):continue
+  now=time.time();f.write(struct.pack('<IIII',int(now),int(now%1*1e6),len(b),len(b))+b);count+=1
+print('Captured RTPS frames:',count)

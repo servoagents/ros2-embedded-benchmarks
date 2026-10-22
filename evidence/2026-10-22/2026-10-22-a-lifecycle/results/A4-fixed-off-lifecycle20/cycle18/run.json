@@ -1,0 +1,15 @@
+{
+"application_bytes":64,
+"discovery_settle_ns":2000000000,
+"sequence_base":10801,
+"available":true,
+"complete":true,
+"attempts_requested":100,
+"warmup_requested":0,
+"period_ns":10000000,
+"timeout_ns":500000000,
+"missed_opportunities_total":1,
+"started_ns":20948582765275,
+"finished_ns":20949670080175,
+"late_observation_window_ns":500000000
+}

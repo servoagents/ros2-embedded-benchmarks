@@ -1,0 +1,63 @@
+{
+  "id": "A-recovery-20261022",
+  "parent_source_lock": "config/sources.lock.json",
+  "parent_source_lock_sha256": "5fada7cf26fffa455eebbbefc94e7daf647e9e0b27fe6977c46f12e8cb49e4ee",
+  "repos": {
+    "ros2_zephyr": {
+      "checkout": "deps/ros2_zephyr_a_recovery",
+      "commit": "77d5370ef6e26eab218ebef0b62d36c30f6fc9a3",
+      "patch": "patches/a-recovery/ros2-zephyr-complete.patch",
+      "patch_sha256": "c5dc9d29c495071f817796ac152a681898cef04bc5c306147ee154f7400a42a7"
+    },
+    "cyclonedds_a2": {
+      "checkout": "deps/cyclonedds_a_recovery",
+      "commit": "2f0d07d241f62f7121749b46721049e4dea5c58b",
+      "patch": "patches/a-recovery/cyclone-complete.patch",
+      "patch_sha256": "164a91408c3a8cc67080da5e16f0b3b8b09aa86619e9491e2ace67db0c0516b0"
+    },
+    "cyclonedds_a3": {
+      "checkout": "deps/cyclonedds_a3",
+      "commit": "2f0d07d241f62f7121749b46721049e4dea5c58b",
+      "patch": "patches/a-recovery/cyclone-a3-complete.patch",
+      "patch_sha256": "7304d534eae2bd4aa785dbbb7b2c7ab2bfb20f135cabb7d77b5f837a744f80be"
+    }
+  },
+  "files": {
+    "firmware/ros2_zephyr_recovery/log512.conf": "fd477e5c42f93a51f5262bfed2fd7f386b0fc745a85d42e7a9c930729d830d65",
+    "firmware/ros2_zephyr_recovery/deployment.json": "b35916823921353c8f576c62c3a72d5bdd50bd8ed9dfe0747e84b495b74c6432",
+    "firmware/ros2_zephyr_recovery/CMakeLists.txt": "52ca16d77c0bbc9b63d652a17cf6955deb7dc5e94e394c2e819a5b877accd9a9",
+    "firmware/ros2_zephyr_recovery/trace.conf": "7119c16955e1ee97f016d8b29cd882677f6eb6a4848124538418e4b907f23942",
+    "firmware/ros2_zephyr_recovery/a3-native.conf": "2dc0159bb40fe82bb9de177f07a69cb89fc321b58e53d2703ec93c476a8c0a51",
+    "firmware/ros2_zephyr_recovery/prj.conf": "f88b6727488e4d4282fbb49ed87aafd1bd642b2c348f99b1712991329923a0d7",
+    "firmware/ros2_zephyr_recovery/stacks.conf": "2f50f5cff445136362b4bfb45fb90d885fa973d55ce277031c29b60fdb5d2799",
+    "firmware/ros2_zephyr_recovery/Kconfig": "d75c58a5ee75b34f5327cc81bb50b5656f99b6f1198cb9068f2bc18fc63cde54",
+    "firmware/ros2_zephyr_recovery/src/heap_trace.c": "b548f4648bd2e0263b75119f21c7e3788b86236544e47bcc1a3af45b1987ea29",
+    "firmware/ros2_zephyr_recovery/src/main.c": "11d45c8ae1c45533ad307204950822620f3a183fb1071f7826c238ddc74fd12f",
+    "firmware/ros2_zephyr_recovery/src/vendor_stack.c": "2b2774b674a8a0aa46ee3ab002d9b983183b762484290e375c8290ce2008242b",
+    "firmware/a3_sync_regression/CMakeLists.txt": "8c8f5aa2556cdcd3d40451d8b3834f8de601dd89240bf05777ca9f0ab7745eb7",
+    "firmware/a3_sync_regression/prj.conf": "ebfc1d6ecefae1f470991c9a91744cb5eef68903a59b3523988c6271abe1d05b",
+    "firmware/a3_sync_regression/src/main.c": "fae1c1bcab9560114c020d173f4c309c2f636dbc2e2ae6cdb21cea6c7f7eae6e",
+    "firmware/a3_sync_regression/include/dds/export.h": "905188535bd7ce326199aa6cec0eff38e5531a4161ccc87a6c9202589085a470",
+    "firmware/a3_sync_regression/include/dds/config.h": "39763903f284f8a72b39d80badf5b9c25cd02e0a7f07c823adcc528bdc65b7b6",
+    "tests/log-profile/CMakeLists.txt": "a2abd5028d54f11114af9811942248d57390fa163bf30b393b9bd444a6e0b463",
+    "tests/cyclone_log_profile.c": "b4f535cdf07ef1d902ad3bc0eabf45f80f97ece698de67dd78b69a54c204a983",
+    "scripts/build_a_recovery.sh": "a82ea6518329b2cb6b2de8a1545e7d5bd3f777b08c9b5d04b1151e33a3534210",
+    "scripts/build_a3_recovery.sh": "e14d1413a36ab3819e6020834bb4578358809789cb8d6def768c019800cda035",
+    "scripts/test_a_logging.sh": "620be236d49860ce7e6f1e00756c57225d6ed81e43e2bcc592e106aae1f345e2",
+    "scripts/a_recovery_peer.py": "1ff22b9587d884cf562f694546f3de54ff98ca00767cf91a99b5634eddee1fb4",
+    "scripts/a_recovery_serial.py": "435320cccfc79f4aabd6d0b6fbd8486a1bfd21d0320b30576ab568be666c3757",
+    "scripts/qualify_a_lifecycle.py": "0522661649f9b4c0916f7809a418a55dea2e86df68f75e9ae67691f64c88e00a",
+    "scripts/verify_a_recovery.py": "1177c2c73bd596ea65c1f9d83c4c2b7485541d60bb6f02d4aa62af865a283787"
+  },
+  "native_sync_origin": "31e9ea8a255092eab29cea6d3ee6505410c903a5",
+  "settings": {
+    "log_capacity": 512,
+    "source_default_log_capacity": 2048,
+    "A2_libc_heap": 114176,
+    "A3_libc_heap": 119808,
+    "kernel_heap": 65536,
+    "threads": "POSIX, five Cyclone reserved slots",
+    "execution_budgets": "unchanged from A0"
+  },
+  "scope": "Overlay to frozen 72-repository lock. Intrusive diagnostics for qualification only. No qualified A pilot image."
+}

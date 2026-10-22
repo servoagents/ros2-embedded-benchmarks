@@ -1,0 +1,294 @@
+������������a=ESP-ROM:esp32c6-20220919
+Build:Sep 19 2022
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x40800000,len:0xea1c
+load:0x4080ea30,len:0x7414
+SHA-256 comparison failed:
+Calculated: 94c145ccd88bef4089dc20073e904e2e634e7569269ed0759bc745fc3752e77c
+Expected: 0000000090a10000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x408038c2
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Oct 22 2026 16:18:18
+I (soc_init): chip revision: v0.2
+I (flash_init): SPI Speed      : 80MHz
+I (flash_init): SPI Mode       : DIO
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=40800000h size=0ea1ch ( 59932)
+I (boot): DRAM	: lma=0000ea44h vma=4080ea30h size=07414h ( 29716)
+I (boot): IROM	: lma=00020000h vma=42800000h size=2a794h (173972)
+I (boot): IROM	: lma=00050000h vma=42000000h size=caa10h (829968)
+I (boot): libc heap size 74 kB.
+I (spi_flash): detected chip: generic
+I (spi_flash): flash io: dio
+*** Booting Zephyr OS build e91e655557e6 ***
+[00:00:00.006,000] <err> fs: mount point not found!!
+BENCH_WIFI_READY ip=192.168.0.99 power_save=disabled status_rc=0 rssi=-39 channel=7
+BENCH_HEAP phase=wifi arena=libc address=4082d2d0 capacity=119800 allocated=0 free=119708 peak=0 largest=119708 aligned=119696 blocks=0 free_blocks=1 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=wifi domain=0 payload=0 peak=0 calls=0 frees=0 reallocs=0 blocks=0
+BENCH_DOMAIN phase=wifi domain=1 payload=0 peak=0 calls=0 frees=0 reallocs=0 blocks=0
+BENCH_HEAP phase=wifi arena=kernel address=4084a6d0 capacity=65632 allocated=26888 free=38360 peak=29240 largest=38004 aligned=38000 blocks=70 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=wifi domain=0 payload=0 peak=0 calls=0 frees=0 reallocs=0 blocks=0
+BENCH_DOMAIN phase=wifi domain=1 payload=0 peak=0 calls=0 frees=0 reallocs=0 blocks=0
+BENCH_STACK_BEGIN phase=before-discovery count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=6408 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-discovery
+BENCH_HEAP phase=startup arena=libc address=4082d2d0 capacity=119800 allocated=67248 free=50036 peak=67248 largest=48748 aligned=48736 blocks=362 free_blocks=245 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=startup domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=startup domain=1 payload=60625 peak=60650 calls=749 frees=408 reallocs=9 blocks=332
+BENCH_HEAP phase=startup arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=29240 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=startup domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=startup domain=1 payload=60625 peak=60650 calls=749 frees=408 reallocs=9 blocks=332
+BENCH_STACK_BEGIN phase=startup count=14
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=unnamed size=11136 delta=2576 unused=8508 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=728 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=744 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=startup
+BENCH_ROS2Z_READY bytes=64 domain=73 depth=1
+[00:00:40.308,000] <err> fs: mount point not found!!
+[00:00:40.313,000] <err> fs: mount point not found!!
+[00:00:40.333,000] <err> os: tid 0x40861ca8 is in use!
+[00:00:40.333,000] <err> os: tid 0x40861e10 is in use!
+[00:00:40.333,000] <err> os: tid 0x40861f78 is in use!
+[00:00:40.334,000] <err> os: tid 0x408620e0 is in use!
+[00:00:40.334,000] <err> os: tid 0x40862248 is in use!
+[00:00:41.404,000] <err> esp32_wifi: Failed to send packet
+BENCH_HEAP phase=post-traffic arena=libc address=4082d2d0 capacity=119800 allocated=76664 free=40336 peak=99796 largest=15124 aligned=15112 blocks=400 free_blocks=278 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=69574 peak=90404 calls=1141 frees=757 reallocs=14 blocks=370
+BENCH_HEAP phase=post-traffic arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=35972 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=69574 peak=90404 calls=1141 frees=757 reallocs=14 blocks=370
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5304 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=744 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+BENCH_HEAP phase=quiescent arena=libc address=4082d2d0 capacity=119800 allocated=77020 free=39972 peak=99796 largest=15124 aligned=15112 blocks=401 free_blocks=279 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=69918 peak=90404 calls=1149 frees=764 reallocs=14 blocks=371
+BENCH_HEAP phase=quiescent arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=35972 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=69918 peak=90404 calls=1149 frees=764 reallocs=14 blocks=371
+[00:01:02.468,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.564,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.565,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.566,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.566,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.567,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.567,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.568,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.569,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.569,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.570,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.571,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.572,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.573,000] <err> esp32_wifi: Failed to send packet
+[00:01:02.573,000] <err> esp32_wifi: Failed to send packet
+BENCH_HEAP phase=post-traffic arena=libc address=4082d2d0 capacity=119800 allocated=79828 free=37020 peak=108628 largest=12708 aligned=12696 blocks=419 free_blocks=297 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=72510 peak=99062 calls=1521 frees=1113 reallocs=19 blocks=389
+BENCH_HEAP phase=post-traffic arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=72510 peak=99062 calls=1521 frees=1113 reallocs=19 blocks=389
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=744 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+BENCH_HEAP phase=quiescent arena=libc address=4082d2d0 capacity=119800 allocated=79600 free=37256 peak=108628 largest=12708 aligned=12696 blocks=416 free_blocks=298 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=72318 peak=99062 calls=1527 frees=1122 reallocs=19 blocks=386
+BENCH_HEAP phase=quiescent arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=72318 peak=99062 calls=1527 frees=1122 reallocs=19 blocks=386
+[00:01:23.505,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.506,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.506,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.506,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.508,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.509,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.509,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.509,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.511,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.512,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.514,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.514,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.523,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.600,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.600,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.602,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.603,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.603,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.604,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.604,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.605,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.606,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.606,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.607,000] <err> esp32_wifi: Failed to send packet
+[00:01:23.607,000] <err> esp32_wifi: Failed to send packet
+BENCH_HEAP phase=post-traffic arena=libc address=4082d2d0 capacity=119800 allocated=82408 free=34300 peak=108628 largest=10468 aligned=10456 blocks=434 free_blocks=317 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=74910 peak=99062 calls=1895 frees=1467 reallocs=24 blocks=404
+BENCH_HEAP phase=post-traffic arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=74910 peak=99062 calls=1895 frees=1467 reallocs=24 blocks=404
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=744 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+BENCH_HEAP phase=quiescent arena=libc address=4082d2d0 capacity=119800 allocated=82408 free=34300 peak=108628 largest=10468 aligned=10456 blocks=434 free_blocks=317 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=74910 peak=99062 calls=1901 frees=1473 reallocs=24 blocks=404
+BENCH_HEAP phase=quiescent arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=74910 peak=99062 calls=1901 frees=1473 reallocs=24 blocks=404
+BENCH_HEAP phase=post-traffic arena=libc address=4082d2d0 capacity=119800 allocated=85216 free=31360 peak=111844 largest=8244 aligned=8232 blocks=452 free_blocks=332 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=77502 peak=102010 calls=2273 frees=1822 reallocs=29 blocks=422
+BENCH_HEAP phase=post-traffic arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=post-traffic domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=post-traffic domain=1 payload=77502 peak=102010 calls=2273 frees=1822 reallocs=29 blocks=422
+BENCH_STACK_BEGIN phase=post-traffic count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=744 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=post-traffic
+BENCH_HEAP phase=quiescent arena=libc address=4082d2d0 capacity=119800 allocated=85216 free=31360 peak=111844 largest=8244 aligned=8232 blocks=452 free_blocks=332 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=77502 peak=102010 calls=2279 frees=1828 reallocs=29 blocks=422
+BENCH_HEAP phase=quiescent arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=quiescent domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=quiescent domain=1 payload=77502 peak=102010 calls=2279 frees=1828 reallocs=29 blocks=422
+BENCH_ROS2Z_ERROR_PROBE rejected=1 message=publisher pointer is invalid, at ${LAB_WORKSPACE}/benchmarks/benchmark-c6-v1/build/A3-native-sync-trace/modules/ros2_zephyr/ros2-zephyr/ros/src/micro_ros-rcl/rcl/src/rcl/publisher.c:444
+BENCH_HEAP phase=error-path arena=libc address=4082d2d0 capacity=119800 allocated=85216 free=31360 peak=111844 largest=8244 aligned=8232 blocks=452 free_blocks=332 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=error-path domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=error-path domain=1 payload=77502 peak=102010 calls=2279 frees=1828 reallocs=29 blocks=422
+BENCH_HEAP phase=error-path arena=kernel address=4084a6d0 capacity=65632 allocated=27200 free=38040 peak=38360 largest=37844 aligned=37840 blocks=72 free_blocks=4 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=error-path domain=0 payload=1012 peak=1012 calls=27 frees=3 reallocs=0 blocks=24
+BENCH_DOMAIN phase=error-path domain=1 payload=77502 peak=102010 calls=2279 frees=1828 reallocs=29 blocks=422
+BENCH_STACK_BEGIN phase=error-path count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=88 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=error-path
+BENCH_STACK_BEGIN phase=before-shutdown count=14
+BENCH_STACK name=recv size=11136 delta=2576 unused=4392 rc=0
+BENCH_STACK name=tev size=11136 delta=2576 unused=5176 rc=0
+BENCH_STACK name=dq.user size=11136 delta=2576 unused=8140 rc=0
+BENCH_STACK name=dq.builtins size=11136 delta=2576 unused=1016 rc=0
+BENCH_STACK name=gc size=11136 delta=2576 unused=7400 rc=0
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=88 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=before-shutdown
+BENCH_HEAP phase=shutdown arena=libc address=4082d2d0 capacity=119800 allocated=0 free=119708 peak=111844 largest=119708 aligned=119696 blocks=0 free_blocks=1 request=0 align=16 old_usable=0
+BENCH_DOMAIN phase=shutdown domain=0 payload=0 peak=1012 calls=27 frees=27 reallocs=0 blocks=0
+BENCH_DOMAIN phase=shutdown domain=1 payload=0 peak=102010 calls=2315 frees=2286 reallocs=29 blocks=0
+BENCH_HEAP phase=shutdown arena=kernel address=4084a6d0 capacity=65632 allocated=27236 free=38004 peak=38360 largest=37492 aligned=37488 blocks=71 free_blocks=5 request=0 align=8 old_usable=0
+BENCH_DOMAIN phase=shutdown domain=0 payload=0 peak=1012 calls=27 frees=27 reallocs=0 blocks=0
+BENCH_DOMAIN phase=shutdown domain=1 payload=0 peak=102010 calls=2315 frees=2286 reallocs=29 blocks=0
+BENCH_STACK_BEGIN phase=shutdown count=9
+BENCH_STACK name=rx_q[0] size=4352 delta=2576 unused=840 rc=0
+BENCH_STACK name=net_mgmt size=4352 delta=2576 unused=1320 rc=0
+BENCH_STACK name=tcp_work size=4352 delta=2576 unused=1548 rc=0
+BENCH_STACK name=wifi size=6528 delta=2576 unused=2168 rc=0
+BENCH_STACK name=sysworkq size=6016 delta=2576 unused=2824 rc=0
+BENCH_STACK name=esp_timer size=6016 delta=2576 unused=3152 rc=0
+BENCH_STACK name=logging size=3968 delta=2576 unused=568 rc=0
+BENCH_STACK name=idle size=3456 delta=2576 unused=664 rc=0
+BENCH_STACK name=main size=11136 delta=2576 unused=88 rc=0
+BENCH_STACK name=ISR0 size=2048 delta=0 unused=1708 rc=0
+BENCH_STACK_END phase=shutdown
+BENCH_ROS2Z_STOPPED

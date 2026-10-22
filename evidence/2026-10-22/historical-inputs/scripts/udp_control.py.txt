@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Environment control only. These results are never ROS benchmark samples."""
+import argparse, csv, socket, struct, time
+p=argparse.ArgumentParser()
+p.add_argument('address'); p.add_argument('output'); p.add_argument('--count',type=int,default=100)
+a=p.parse_args()
+with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sock, open(a.output,'x') as f:
+    sock.settimeout(.5); sock.connect((a.address,4242))
+    w=csv.writer(f); w.writerow(['seq','status','rtt_ns'])
+    for seq in range(1,a.count+1):
+        packet=struct.pack('<I',seq)+bytes((seq+i)%256 for i in range(60))
+        start=time.monotonic_ns(); sock.send(packet)
+        try:
+            reply=sock.recv(512); end=time.monotonic_ns()
+            w.writerow([seq,'received' if reply==packet else 'invalid',end-start if reply==packet else ''])
+        except socket.timeout: w.writerow([seq,'timeout',''])
+        time.sleep(max(0,.01-(time.monotonic_ns()-start)/1e9))

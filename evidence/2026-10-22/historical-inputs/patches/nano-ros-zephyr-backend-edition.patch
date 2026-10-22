@@ -1,0 +1,17 @@
+diff --git a/zephyr/CMakeLists.txt b/zephyr/CMakeLists.txt
+index ca9c02a..e6af13e 100644
+--- a/zephyr/CMakeLists.txt
++++ b/zephyr/CMakeLists.txt
+@@ -80,6 +80,12 @@ endforeach()
+ function(_nros_zephyr_api_cargo_build pkg features)
+     string(REPLACE "," ";" _list "${features}")
+     list(REMOVE_ITEM _list "")
++    # Match the official non-Zephyr image helper: edition reaches the backend too.
++    nros_rmw_dispatch("${_NROS_ZEPHYR_RMW}")
++    if(NROS_RMW_RLIB_DEP AND NROS_RMW_EDITION_FEATURE)
++        string(REPLACE "{edition}" "${_nros_ros_edition}" _ed "${NROS_RMW_EDITION_FEATURE}")
++        list(APPEND _list "${NROS_RMW_RLIB_DEP}/${_ed}")
++    endif()
+     if(pkg STREQUAL "nros-c")
+         set(_flavor c)
+     else()

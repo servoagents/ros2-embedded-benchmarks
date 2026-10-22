@@ -1,0 +1,1393 @@
+{
+  "status": "NOT_QUALIFIED",
+  "heap_snapshots": [
+    {
+      "phase": "wifi",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 0,
+      "free": 119708,
+      "peak": 0,
+      "largest": 119708,
+      "aligned": 119696,
+      "blocks": 0,
+      "free_blocks": 1,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "wifi",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 26888,
+      "free": 38360,
+      "peak": 29240,
+      "largest": 38004,
+      "aligned": 38000,
+      "blocks": 70,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "startup",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 67248,
+      "free": 50036,
+      "peak": 67248,
+      "largest": 48748,
+      "aligned": 48736,
+      "blocks": 362,
+      "free_blocks": 245,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "startup",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 29240,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 76664,
+      "free": 40336,
+      "peak": 99796,
+      "largest": 15124,
+      "aligned": 15112,
+      "blocks": 400,
+      "free_blocks": 278,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 35972,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 77020,
+      "free": 39972,
+      "peak": 99796,
+      "largest": 15124,
+      "aligned": 15112,
+      "blocks": 401,
+      "free_blocks": 279,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 35972,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 79828,
+      "free": 37020,
+      "peak": 108628,
+      "largest": 12708,
+      "aligned": 12696,
+      "blocks": 419,
+      "free_blocks": 297,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 79600,
+      "free": 37256,
+      "peak": 108628,
+      "largest": 12708,
+      "aligned": 12696,
+      "blocks": 416,
+      "free_blocks": 298,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 82408,
+      "free": 34300,
+      "peak": 108628,
+      "largest": 10468,
+      "aligned": 10456,
+      "blocks": 434,
+      "free_blocks": 317,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 82408,
+      "free": 34300,
+      "peak": 108628,
+      "largest": 10468,
+      "aligned": 10456,
+      "blocks": 434,
+      "free_blocks": 317,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 85216,
+      "free": 31360,
+      "peak": 111844,
+      "largest": 8244,
+      "aligned": 8232,
+      "blocks": 452,
+      "free_blocks": 332,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "post-traffic",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 85216,
+      "free": 31360,
+      "peak": 111844,
+      "largest": 8244,
+      "aligned": 8232,
+      "blocks": 452,
+      "free_blocks": 332,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "quiescent",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "error-path",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 85216,
+      "free": 31360,
+      "peak": 111844,
+      "largest": 8244,
+      "aligned": 8232,
+      "blocks": 452,
+      "free_blocks": 332,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "error-path",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27200,
+      "free": 38040,
+      "peak": 38360,
+      "largest": 37844,
+      "aligned": 37840,
+      "blocks": 72,
+      "free_blocks": 4,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    },
+    {
+      "phase": "shutdown",
+      "arena": "libc",
+      "address": "4082d2d0",
+      "capacity": 119800,
+      "allocated": 0,
+      "free": 119708,
+      "peak": 111844,
+      "largest": 119708,
+      "aligned": 119696,
+      "blocks": 0,
+      "free_blocks": 1,
+      "request": 0,
+      "align": 16,
+      "old_usable": 0
+    },
+    {
+      "phase": "shutdown",
+      "arena": "kernel",
+      "address": "4084a6d0",
+      "capacity": 65632,
+      "allocated": 27236,
+      "free": 38004,
+      "peak": 38360,
+      "largest": 37492,
+      "aligned": 37488,
+      "blocks": 71,
+      "free_blocks": 5,
+      "request": 0,
+      "align": 8,
+      "old_usable": 0
+    }
+  ],
+  "stack_snapshots": [
+    {
+      "phase": "before-discovery",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 728,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 6408,
+      "rc": 0
+    },
+    {
+      "phase": "before-discovery",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "unnamed",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8508,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "unnamed",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8508,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "unnamed",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8508,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "unnamed",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8508,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "unnamed",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8508,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 728,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 744,
+      "rc": 0
+    },
+    {
+      "phase": "startup",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5304,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 744,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5176,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 744,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5176,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 744,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5176,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 744,
+      "rc": 0
+    },
+    {
+      "phase": "post-traffic",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5176,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 88,
+      "rc": 0
+    },
+    {
+      "phase": "error-path",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "recv",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 4392,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "tev",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 5176,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "dq.user",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 8140,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "dq.builtins",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 1016,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "gc",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 7400,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 88,
+      "rc": 0
+    },
+    {
+      "phase": "before-shutdown",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "rx_q[0]",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 840,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "net_mgmt",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1320,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "tcp_work",
+      "size": 4352,
+      "tls_delta": 2576,
+      "unused": 1548,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "wifi",
+      "size": 6528,
+      "tls_delta": 2576,
+      "unused": 2168,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "sysworkq",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 2824,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "esp_timer",
+      "size": 6016,
+      "tls_delta": 2576,
+      "unused": 3152,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "logging",
+      "size": 3968,
+      "tls_delta": 2576,
+      "unused": 568,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "idle",
+      "size": 3456,
+      "tls_delta": 2576,
+      "unused": 664,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "main",
+      "size": 11136,
+      "tls_delta": 2576,
+      "unused": 88,
+      "rc": 0
+    },
+    {
+      "phase": "shutdown",
+      "name": "ISR0",
+      "size": 2048,
+      "tls_delta": 0,
+      "unused": 1708,
+      "rc": 0
+    }
+  ],
+  "minimum_observed_stack_unused": 88,
+  "allocation_failures": []
+}

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+candidate="${1:?A|B|C}"; output="${2:?new output directory}"; mode="${3:-smoke}"
+image=sha256:47972ec319374a667244c0e611e92e3ebf5f1e1c788f57ad8b5f95c626bef7a8
+rmw=rmw_cyclonedds_cpp
+network_args=()
+case "$candidate" in
+ A) network_args+=(-e CYCLONEDDS_URI=file:///bench/config/host-cyclone-A.xml);;
+ B) ;;
+ C) image=sha256:dd70c4f18f05db12826b79f500895b193efece6abb887f95f930ca3c0db02e17; rmw=rmw_zenoh_cpp;;
+ *) exit 2;;
+esac
+args=()
+case "$mode" in
+ smoke) ;;
+ pilot) python3 scripts/freeze_pilot.py --verify "$candidate"; args+=(--pilot --candidate "$candidate");;
+ *) echo 'Full campaigns remain gated' >&2;exit 2;;
+esac
+[[ "$(iw dev wlp0s20f3 get power_save)" == 'Power save: off' ]] || { echo 'Laptop power saving must be OFF';exit 2; }
+set +e
+docker run --rm --network host --user "$(id -u):$(id -g)" -e HOME=/tmp \
+ -e RMW_IMPLEMENTATION="$rmw" -e ROS_DOMAIN_ID=73 \
+ -e 'ZENOH_CONFIG_OVERRIDE=mode="client";connect/endpoints=["tcp/127.0.0.1:7447"];scouting/multicast/enabled=false' \
+ "${network_args[@]}" -v "$PWD:/bench" -w /bench --entrypoint bash "$image" -lc '
+ source /opt/ros/kilted/setup.bash
+ source build/install64/local_setup.bash
+ exec python3 scripts/run_peer.py build/install64/bench_peer/lib/bench_peer/bench_peer "$@"
+ ' benchmark-peer "$output" "${args[@]}"
+
+rc=$?
+set -e
+if [[ -f "$output/run.json" ]]; then
+  python3 scripts/stamp_run.py "$candidate" "$output" "$image" "$rc"
+  python3 scripts/summarize.py "$output" > "$output/summary.stdout.json"
+  if [[ "$mode" == pilot ]]; then
+    python3 scripts/freeze_pilot.py --verify "$candidate" > "$output/freeze-after.txt"
+  fi
+fi
+exit "$rc"
