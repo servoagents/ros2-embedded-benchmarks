@@ -65,6 +65,17 @@ def main():
                 ["git", "-C", str(path), "remote", "set-url", "origin", item["url"]],
                 check=True,
             )
+            # Some forks rewrite their branches, so a pinned commit can stop being
+            # reachable from any branch while remaining fetchable by hash.
+            known = subprocess.run(
+                ["git", "-C", str(path), "cat-file", "-e", item["revision"] + "^{commit}"],
+                capture_output=True,
+            )
+            if known.returncode:
+                subprocess.run(
+                    ["git", "-C", str(path), "fetch", "--quiet", "origin", item["revision"]],
+                    check=True,
+                )
             subprocess.run(
                 [
                     "git",
